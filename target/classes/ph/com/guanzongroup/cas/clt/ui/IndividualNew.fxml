@@ -1,0 +1,486 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import de.jensd.fx.glyphs.fontawesome.FontAwesomeIconView?>
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.Tooltip?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Client window on the standard form layout (cas-clt genform.py): label column 130 px, two pairs a row,
+     checkboxes in one row, add buttons at the end of their field, table under the fields, buttons in the footer. -->
+<AnchorPane xmlns="http://javafx.com/javafx/8.0.141" xmlns:fx="http://javafx.com/fxml/1" fx:id="AnchorMain" prefWidth="900" prefHeight="760" styleClass="client-form">
+    <stylesheets>
+        <URL value="@../css/StyleSheet.css"/>
+        <URL value="@../css/Tables.css"/>
+        <URL value="@../css/Form.css"/>
+    </stylesheets>
+    <children>
+        <BorderPane AnchorPane.topAnchor="0.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
+            <top>
+                <AnchorPane fx:id="draggablePane" styleClass="form-header">
+                    <children>
+                        <HBox alignment="CENTER_LEFT" spacing="8.0" AnchorPane.topAnchor="0.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="6.0" AnchorPane.rightAnchor="6.0">
+                            <children>
+                                <ImageView fitHeight="18.0" fitWidth="18.0" pickOnBounds="true" preserveRatio="true" smooth="true">
+                                    <image>
+                                        <Image url="@../images/guanzon-logo-64.png"/>
+                                    </image>
+                                </ImageView>
+                                <Label styleClass="form-title" text="Client Information"/>
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Button fx:id="btnExit" mnemonicParsing="false" styleClass="form-close" focusTraversable="false">
+                                    <graphic>
+                                        <FontAwesomeIconView fx:id="glyphExit" glyphName="TIMES"/>
+                                    </graphic>
+                                </Button>
+                            </children>
+                        </HBox>
+                    </children>
+                </AnchorPane>
+            </top>
+            <center>
+                <VBox spacing="6.0" styleClass="form-body">
+                    <padding>
+                        <Insets top="6.0" right="6.0" bottom="6.0" left="6.0"/>
+                    </padding>
+                    <children>
+                        <GridPane hgap="8.0" vgap="4.0">
+                            <columnConstraints>
+                                <ColumnConstraints halignment="RIGHT" hgrow="NEVER" minWidth="130.0" prefWidth="130.0"/>
+                                <ColumnConstraints hgrow="ALWAYS" minWidth="160.0" prefWidth="220.0"/>
+                                <ColumnConstraints halignment="RIGHT" hgrow="NEVER" minWidth="130.0" prefWidth="130.0"/>
+                                <ColumnConstraints hgrow="ALWAYS" minWidth="160.0" prefWidth="220.0"/>
+                            </columnConstraints>
+                            <children>
+                                <Label styleClass="form-label" text="Client ID" minWidth="-Infinity" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                                <TextField fx:id="txtField01" editable="false" focusTraversable="false" styleClass="text-field-Id" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                                                   </TextField>
+                                <Label fx:id="lblClientStatus" text="***NEW CLIENT" GridPane.columnIndex="3" GridPane.rowIndex="0">
+                                                   </Label>
+                                <Label styleClass="form-label" text="Client name" minWidth="-Infinity" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                                <TextField fx:id="txtField02" editable="false" focusTraversable="false" styleClass="text-field-Id2" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="1" GridPane.columnSpan="3">
+                                                                        </TextField>
+                                <Label styleClass="form-label" text="Address" minWidth="-Infinity" GridPane.columnIndex="0" GridPane.rowIndex="2" GridPane.valignment="TOP"/>
+                                <TextArea fx:id="txtField03" disable="true" editable="false" focusTraversable="false" styleClass="text-area" wrapText="true" maxWidth="Infinity" prefRowCount="2" prefHeight="60.0" GridPane.columnIndex="1" GridPane.rowIndex="2" GridPane.columnSpan="3">
+                                                   </TextArea>
+                            </children>
+                        </GridPane>
+                        <TabPane fx:id="TabPane" tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
+                            <tabs>
+                                <Tab fx:id="PersonalInfo" text="Personal Info" closable="false">
+                                    <content>
+                                        <AnchorPane styleClass="form-tab" fx:id="anchorPersonal">
+                                            <children>
+                                                <VBox spacing="6.0" AnchorPane.topAnchor="0.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
+                                                    <padding>
+                                                        <Insets top="6.0" right="6.0" bottom="6.0" left="6.0"/>
+                                                    </padding>
+                                                    <children>
+                                                        <GridPane hgap="8.0" vgap="4.0">
+                                                            <columnConstraints>
+                                                                <ColumnConstraints halignment="RIGHT" hgrow="NEVER" minWidth="130.0" prefWidth="130.0"/>
+                                                                <ColumnConstraints hgrow="ALWAYS" minWidth="160.0" prefWidth="220.0"/>
+                                                                <ColumnConstraints halignment="RIGHT" hgrow="NEVER" minWidth="130.0" prefWidth="130.0"/>
+                                                                <ColumnConstraints hgrow="ALWAYS" minWidth="160.0" prefWidth="220.0"/>
+                                                            </columnConstraints>
+                                                            <children>
+                                                                <Label styleClass="form-label" text="Last name" minWidth="-Infinity" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                                                                <TextField fx:id="txtPersonal02" styleClass="text-field" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                                                                           </TextField>
+                                                                <Label styleClass="form-label" text="Citizenship" minWidth="-Infinity" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+                                                                <TextField fx:id="txtPersonal06" promptText="Press F3 to search" styleClass="text-field" maxWidth="Infinity" GridPane.columnIndex="3" GridPane.rowIndex="0">
+                                                                           </TextField>
+                                                                <Label styleClass="form-label" text="First name" minWidth="-Infinity" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                                                                <TextField fx:id="txtPersonal03" styleClass="text-field" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                                                                           </TextField>
+                                                                <Label styleClass="form-label" text="Birth date" minWidth="-Infinity" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+                                                                <DatePicker fx:id="txtPersonal07" promptText="YYYY-MM-DD" maxWidth="Infinity" GridPane.columnIndex="3" GridPane.rowIndex="1">
+                                                                           </DatePicker>
+                                                                <Label styleClass="form-label" text="Middle name" minWidth="-Infinity" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                                                                <TextField fx:id="txtPersonal04" styleClass="text-field" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                                                                           </TextField>
+                                                                <Label styleClass="form-label" text="Birth place" minWidth="-Infinity" GridPane.columnIndex="2" GridPane.rowIndex="2"/>
+                                                                <TextField fx:id="txtPersonal08" promptText="Press F3 to search" styleClass="text-field" maxWidth="Infinity" GridPane.columnIndex="3" GridPane.rowIndex="2">
+                                                                           </TextField>
+                                                                <Label styleClass="form-label" text="Suffix" minWidth="-Infinity" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                                                                <TextField fx:id="txtPersonal05" styleClass="text-field" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="3">
+                                                                           </TextField>
+                                                                <Label styleClass="form-label" text="Years at address" minWidth="-Infinity" GridPane.columnIndex="2" GridPane.rowIndex="3"/>
+                                                                <TextField fx:id="txtPersonal16" alignment="CENTER_RIGHT" promptText="0" styleClass="text-field" maxWidth="Infinity" GridPane.columnIndex="3" GridPane.rowIndex="3">
+                                                                           </TextField>
+                                                                <Separator GridPane.rowIndex="4" GridPane.columnSpan="4"/>
+                                                                <Label styleClass="form-label" text="Gender" minWidth="-Infinity" GridPane.columnIndex="0" GridPane.rowIndex="5"/>
+                                                                <ComboBox fx:id="cmbPersonal09" style="-fx-min-height: 26;" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="5">
+                                                                           </ComboBox>
+                                                                <Label styleClass="form-label" text="Spouse" minWidth="-Infinity" GridPane.columnIndex="2" GridPane.rowIndex="5"/>
+                                                                <TextField fx:id="txtPersonal11" disable="true" promptText="Press F3 to search" styleClass="text-field" maxWidth="Infinity" GridPane.columnIndex="3" GridPane.rowIndex="5">
+                                                                           </TextField>
+                                                                <Label styleClass="form-label" text="Civil status" minWidth="-Infinity" GridPane.columnIndex="0" GridPane.rowIndex="6"/>
+                                                                <ComboBox fx:id="cmbPersonal10" style="-fx-min-height: 26;" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="6">
+                                                                           </ComboBox>
+                                                                <Label styleClass="form-label" text="Mother's maiden name" minWidth="-Infinity" GridPane.columnIndex="2" GridPane.rowIndex="6"/>
+                                                                <TextField fx:id="txtPersonal12" styleClass="text-field" maxWidth="Infinity" GridPane.columnIndex="3" GridPane.rowIndex="6">
+                                                                           </TextField>
+                                                                <Separator GridPane.rowIndex="7" GridPane.columnSpan="4"/>
+                                                                <Label styleClass="form-label" text="TIN no." minWidth="-Infinity" GridPane.columnIndex="0" GridPane.rowIndex="8"/>
+                                                                <TextField fx:id="txtPersonal13" promptText="XXX-XXX-XXX-XXX" styleClass="text-field" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="8">
+                                                                           </TextField>
+                                                                <Label styleClass="form-label" text="National ID" minWidth="-Infinity" GridPane.columnIndex="2" GridPane.rowIndex="8"/>
+                                                                <TextField fx:id="txtPersonal15" promptText="XXX-XX-XXXXXX" styleClass="text-field" maxWidth="Infinity" GridPane.columnIndex="3" GridPane.rowIndex="8">
+                                                                           </TextField>
+                                                                <Label styleClass="form-label" text="LTO ID" minWidth="-Infinity" GridPane.columnIndex="2" GridPane.rowIndex="9"/>
+                                                                <TextField fx:id="txtPersonal14" promptText="XXX-XX-XXXXXX" styleClass="text-field" visible="false" maxWidth="Infinity" GridPane.columnIndex="3" GridPane.rowIndex="9">
+                                                                           </TextField>
+                                                                <Separator GridPane.rowIndex="10" GridPane.columnSpan="4"/>
+                                                                <Label styleClass="form-label" text="Source of income" minWidth="-Infinity" GridPane.columnIndex="0" GridPane.rowIndex="11"/>
+                                                                <TextField fx:id="txtPersonal17" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="11">
+                                                                           </TextField>
+                                                                <Label styleClass="form-label" text="Employer / business" minWidth="-Infinity" GridPane.columnIndex="2" GridPane.rowIndex="11"/>
+                                                                <TextField fx:id="txtPersonal20" maxWidth="Infinity" GridPane.columnIndex="3" GridPane.rowIndex="11">
+                                                                           </TextField>
+                                                                <Label styleClass="form-label" text="Position" minWidth="-Infinity" GridPane.columnIndex="0" GridPane.rowIndex="12"/>
+                                                                <TextField fx:id="txtPersonal18" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="12">
+                                                                           </TextField>
+                                                                <Label styleClass="form-label" text="Office address" minWidth="-Infinity" GridPane.columnIndex="2" GridPane.rowIndex="12"/>
+                                                                <TextField fx:id="txtPersonal21" maxWidth="Infinity" GridPane.columnIndex="3" GridPane.rowIndex="12">
+                                                                           </TextField>
+                                                                <Label styleClass="form-label" text="Years at work" minWidth="-Infinity" GridPane.columnIndex="0" GridPane.rowIndex="13"/>
+                                                                <TextField fx:id="txtPersonal23" alignment="CENTER_RIGHT" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="13">
+                                                                           </TextField>
+                                                                <Label styleClass="form-label" text="Office email" minWidth="-Infinity" GridPane.columnIndex="2" GridPane.rowIndex="13"/>
+                                                                <TextField fx:id="txtPersonal22" maxWidth="Infinity" GridPane.columnIndex="3" GridPane.rowIndex="13">
+                                                                           </TextField>
+                                                                <Label styleClass="form-label" text="Gross income" minWidth="-Infinity" GridPane.columnIndex="0" GridPane.rowIndex="14"/>
+                                                                <TextField fx:id="txtPersonal24" alignment="CENTER_RIGHT" styleClass="text-field" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="14">
+                                                                           </TextField>
+                                                                <Label styleClass="form-label" text="No. of dependents" minWidth="-Infinity" GridPane.columnIndex="2" GridPane.rowIndex="14"/>
+                                                                <TextField fx:id="txtPersonal19" alignment="CENTER_RIGHT" styleClass="text-field" maxWidth="Infinity" GridPane.columnIndex="3" GridPane.rowIndex="14">
+                                                                           </TextField>
+                                                            </children>
+                                                        </GridPane>
+                                                    </children>
+                                                </VBox>
+                                            </children>
+                                        </AnchorPane>
+                                    </content>
+                                </Tab>
+                                <Tab fx:id="Address" text="Address" closable="false">
+                                    <content>
+                                        <AnchorPane styleClass="form-tab" fx:id="anchorAddress">
+                                            <children>
+                                                <VBox spacing="6.0" AnchorPane.topAnchor="0.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
+                                                    <padding>
+                                                        <Insets top="6.0" right="6.0" bottom="6.0" left="6.0"/>
+                                                    </padding>
+                                                    <children>
+                                                        <GridPane hgap="8.0" vgap="4.0" fx:id="gridAddress">
+                                                            <columnConstraints>
+                                                                <ColumnConstraints halignment="RIGHT" hgrow="NEVER" minWidth="130.0" prefWidth="130.0"/>
+                                                                <ColumnConstraints hgrow="ALWAYS" minWidth="160.0" prefWidth="220.0"/>
+                                                                <ColumnConstraints halignment="RIGHT" hgrow="NEVER" minWidth="130.0" prefWidth="130.0"/>
+                                                                <ColumnConstraints hgrow="ALWAYS" minWidth="160.0" prefWidth="220.0"/>
+                                                            </columnConstraints>
+                                                            <children>
+                                                                <Label styleClass="form-label" text="Province" minWidth="-Infinity" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                                                                <TextField fx:id="txtAddress03" promptText="Press F3: Search" styleClass="text-field" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                                                                           </TextField>
+                                                                <HBox alignment="CENTER_LEFT" spacing="6.0" GridPane.columnIndex="3" GridPane.rowIndex="0">
+                                                                    <children>
+                                                                        <CheckBox fx:id="cbAddress01" mnemonicParsing="false" selected="true" text="Active">
+                                                                     </CheckBox>
+                                                                        <CheckBox fx:id="cbAddress02" mnemonicParsing="false" text="Primary">
+                                                                     </CheckBox>
+                                                                    </children>
+                                                                </HBox>
+                                                                <Label styleClass="form-label" text="City" minWidth="-Infinity" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                                                                <TextField fx:id="txtAddress04" promptText="Press F3: Search" styleClass="text-field" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                                                                           </TextField>
+                                                                <Label styleClass="form-label" text="Latitude" minWidth="-Infinity" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+                                                                <TextField fx:id="txtAddress06" styleClass="text-field" maxWidth="Infinity" GridPane.columnIndex="3" GridPane.rowIndex="1">
+                                                                           </TextField>
+                                                                <Label styleClass="form-label" text="Barangay" minWidth="-Infinity" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                                                                <TextField fx:id="txtAddress05" promptText="Press F3: Search" styleClass="text-field" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                                                                           </TextField>
+                                                                <Label styleClass="form-label" text="Longitude" minWidth="-Infinity" GridPane.columnIndex="2" GridPane.rowIndex="2"/>
+                                                                <TextField fx:id="txtAddress07" styleClass="text-field" maxWidth="Infinity" GridPane.columnIndex="3" GridPane.rowIndex="2">
+                                                                           </TextField>
+                                                                <Label styleClass="form-label" text="Address" minWidth="-Infinity" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                                                                <HBox alignment="CENTER_LEFT" spacing="8.0" GridPane.columnIndex="1" GridPane.rowIndex="3" GridPane.columnSpan="3">
+                                                                    <children>
+                                                                        <TextField fx:id="txtAddress01" promptText="House #" styleClass="text-field" maxWidth="90" prefWidth="90" minWidth="90">
+                                                                           </TextField>
+                                                                        <TextField fx:id="txtAddress02" promptText="Lot No./Building/Floor/Sitio/Purok" styleClass="text-field" maxWidth="Infinity" HBox.hgrow="ALWAYS">
+                                                                           </TextField>
+                                                                        <Button fx:id="btnAddAddress" contentDisplay="CENTER" mnemonicParsing="false" styleClass="button_process" wrapText="true">
+                                                                            <graphic>
+                                                                                <FontAwesomeIconView glyphName="PLUS" size="15" textAlignment="CENTER"/>
+                                                                            </graphic>
+                                                                            <tooltip>
+                                                                                <Tooltip text="Add new row for address"/>
+                                                                            </tooltip>
+                                                                        </Button>
+                                                                    </children>
+                                                                </HBox>
+                                                                <Label styleClass="form-label" text="Use for" minWidth="-Infinity" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+                                                                <HBox alignment="CENTER_LEFT" spacing="6.0" GridPane.columnIndex="1" GridPane.rowIndex="4" GridPane.columnSpan="3">
+                                                                    <children>
+                                                                        <CheckBox fx:id="cbAddress07" mnemonicParsing="false" text="Current">
+                                                                     </CheckBox>
+                                                                        <CheckBox fx:id="cbAddress04" mnemonicParsing="false" text="Province">
+                                                                     </CheckBox>
+                                                                        <CheckBox fx:id="cbAddress06" mnemonicParsing="false" text="Shipping">
+                                                                     </CheckBox>
+                                                                        <CheckBox fx:id="cbAddress05" mnemonicParsing="false" text="Billing">
+                                                                     </CheckBox>
+                                                                        <CheckBox fx:id="cbAddress03" mnemonicParsing="false" text="Office">
+                                                                     </CheckBox>
+                                                                        <CheckBox fx:id="cbAddress08" mnemonicParsing="false" text="LTMS" visible="false">
+                                                                     </CheckBox>
+                                                                    </children>
+                                                                </HBox>
+                                                            </children>
+                                                        </GridPane>
+                                                        <TableView fx:id="tblAddress" VBox.vgrow="ALWAYS" prefHeight="190.0" minHeight="120.0">
+                                                            <columns>
+                                                                <TableColumn fx:id="indexAddress01" maxWidth="1.7976931348623157E308" minWidth="-1.0" prefWidth="35.0" text="No."/>
+                                                                <TableColumn fx:id="indexAddress02" prefWidth="75.0" text="House No."/>
+                                                                <TableColumn fx:id="indexAddress03" maxWidth="1.7976931348623157E308" minWidth="-1.0" prefWidth="180.0" text="Address"/>
+                                                                <TableColumn fx:id="indexAddress04" maxWidth="1.7976931348623157E308" minWidth="-1.0" prefWidth="141.0" text="Town"/>
+                                                                <TableColumn fx:id="indexAddress05" maxWidth="1.7976931348623157E308" minWidth="-1.0" prefWidth="213.0" text="Barangay"/>
+                                                            </columns>
+                                                        </TableView>
+                                                    </children>
+                                                </VBox>
+                                            </children>
+                                        </AnchorPane>
+                                    </content>
+                                </Tab>
+                                <Tab fx:id="Mobile" text="Mobile" closable="false">
+                                    <content>
+                                        <AnchorPane styleClass="form-tab" fx:id="anchorMobile">
+                                            <children>
+                                                <VBox spacing="6.0" AnchorPane.topAnchor="0.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
+                                                    <padding>
+                                                        <Insets top="6.0" right="6.0" bottom="6.0" left="6.0"/>
+                                                    </padding>
+                                                    <children>
+                                                        <GridPane hgap="8.0" vgap="4.0" fx:id="gridMobile">
+                                                            <columnConstraints>
+                                                                <ColumnConstraints halignment="RIGHT" hgrow="NEVER" minWidth="130.0" prefWidth="130.0"/>
+                                                                <ColumnConstraints hgrow="ALWAYS" minWidth="160.0" prefWidth="220.0"/>
+                                                                <ColumnConstraints halignment="RIGHT" hgrow="NEVER" minWidth="130.0" prefWidth="130.0"/>
+                                                                <ColumnConstraints hgrow="ALWAYS" minWidth="160.0" prefWidth="220.0"/>
+                                                            </columnConstraints>
+                                                            <children>
+                                                                <Label styleClass="form-label" text="Owner" minWidth="-Infinity" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                                                                <ComboBox fx:id="cmbMobile01" style="-fx-min-height: 26;" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                                                                                       </ComboBox>
+                                                                <HBox alignment="CENTER_LEFT" spacing="6.0" GridPane.columnIndex="3" GridPane.rowIndex="0">
+                                                                    <children>
+                                                                        <CheckBox fx:id="cbMobileNo01" mnemonicParsing="false" selected="true" text="Active">
+                                                                                       </CheckBox>
+                                                                        <CheckBox fx:id="cbMobileNo02" mnemonicParsing="false" text="Primary">
+                                                                                       </CheckBox>
+                                                                    </children>
+                                                                </HBox>
+                                                                <Label styleClass="form-label" text="Mobile type" minWidth="-Infinity" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                                                                <ComboBox fx:id="cmbMobile02" style="-fx-min-height: 26;" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                                                                                       </ComboBox>
+                                                                <Label styleClass="form-label" text="Mobile no." minWidth="-Infinity" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+                                                                <HBox alignment="CENTER_LEFT" spacing="8.0" GridPane.columnIndex="3" GridPane.rowIndex="1">
+                                                                    <children>
+                                                                        <TextField fx:id="txtMobile01" styleClass="text-field" maxWidth="Infinity" HBox.hgrow="ALWAYS">
+                                                                                       </TextField>
+                                                                        <Button fx:id="btnAddMobile" contentDisplay="CENTER" mnemonicParsing="false" styleClass="button_process" wrapText="true">
+                                                                            <graphic>
+                                                                                <FontAwesomeIconView glyphName="PLUS" size="15" textAlignment="CENTER"/>
+                                                                            </graphic>
+                                                                            <tooltip>
+                                                                                <Tooltip text="Add new row for contact number"/>
+                                                                            </tooltip>
+                                                                        </Button>
+                                                                    </children>
+                                                                </HBox>
+                                                            </children>
+                                                        </GridPane>
+                                                        <TableView fx:id="tblMobile" VBox.vgrow="ALWAYS" prefHeight="190.0" minHeight="120.0">
+                                                            <columns>
+                                                                <TableColumn fx:id="indexMobileNo01" maxWidth="1.7976931348623157E308" minWidth="-1.0" prefWidth="35.0" text="No."/>
+                                                                <TableColumn fx:id="indexMobileNo02" maxWidth="1.7976931348623157E308" minWidth="-1.0" prefWidth="160.0" text="Mobile No."/>
+                                                                <TableColumn fx:id="indexMobileNo03" maxWidth="1.7976931348623157E308" minWidth="-1.0" prefWidth="180.0" text="Owner"/>
+                                                                <TableColumn fx:id="indexMobileNo04" maxWidth="1.7976931348623157E308" minWidth="-1.0" prefWidth="268.0" text="Mobile Type"/>
+                                                            </columns>
+                                                        </TableView>
+                                                    </children>
+                                                </VBox>
+                                            </children>
+                                        </AnchorPane>
+                                    </content>
+                                </Tab>
+                                <Tab fx:id="Email" text="Email" closable="false">
+                                    <content>
+                                        <AnchorPane styleClass="form-tab" fx:id="anchorEmail">
+                                            <children>
+                                                <VBox spacing="6.0" AnchorPane.topAnchor="0.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
+                                                    <padding>
+                                                        <Insets top="6.0" right="6.0" bottom="6.0" left="6.0"/>
+                                                    </padding>
+                                                    <children>
+                                                        <GridPane hgap="8.0" vgap="4.0" fx:id="gridEmail">
+                                                            <columnConstraints>
+                                                                <ColumnConstraints halignment="RIGHT" hgrow="NEVER" minWidth="130.0" prefWidth="130.0"/>
+                                                                <ColumnConstraints hgrow="ALWAYS" minWidth="160.0" prefWidth="220.0"/>
+                                                                <ColumnConstraints halignment="RIGHT" hgrow="NEVER" minWidth="130.0" prefWidth="130.0"/>
+                                                                <ColumnConstraints hgrow="ALWAYS" minWidth="160.0" prefWidth="220.0"/>
+                                                            </columnConstraints>
+                                                            <children>
+                                                                <Label styleClass="form-label" text="Owner" minWidth="-Infinity" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                                                                <ComboBox fx:id="cmbEmail01" style="-fx-min-height: 26;" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                                                                                       </ComboBox>
+                                                                <HBox alignment="CENTER_LEFT" spacing="6.0" GridPane.columnIndex="3" GridPane.rowIndex="0">
+                                                                    <children>
+                                                                        <CheckBox fx:id="cbEmail01" mnemonicParsing="false" selected="true" text="Active">
+                                                                                       </CheckBox>
+                                                                        <CheckBox fx:id="cbEmail02" mnemonicParsing="false" text="Primary">
+                                                                                       </CheckBox>
+                                                                    </children>
+                                                                </HBox>
+                                                                <Label styleClass="form-label" text="Email" minWidth="-Infinity" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                                                                <HBox alignment="CENTER_LEFT" spacing="8.0" GridPane.columnIndex="1" GridPane.rowIndex="1" GridPane.columnSpan="3">
+                                                                    <children>
+                                                                        <TextField fx:id="txtEmail01" styleClass="text-field" maxWidth="Infinity" HBox.hgrow="ALWAYS">
+                                                                                       </TextField>
+                                                                        <Button fx:id="btnAddEmail" contentDisplay="CENTER" mnemonicParsing="false" styleClass="button_process" wrapText="true">
+                                                                            <graphic>
+                                                                                <FontAwesomeIconView glyphName="PLUS" size="15" text="" textAlignment="CENTER"/>
+                                                                            </graphic>
+                                                                            <tooltip>
+                                                                                <Tooltip text="Add new row for email address"/>
+                                                                            </tooltip>
+                                                                        </Button>
+                                                                    </children>
+                                                                </HBox>
+                                                            </children>
+                                                        </GridPane>
+                                                        <TableView fx:id="tblEmail" VBox.vgrow="ALWAYS" prefHeight="190.0" minHeight="120.0">
+                                                            <columns>
+                                                                <TableColumn fx:id="indexEmail01" maxWidth="1.7976931348623157E308" minWidth="-1.0" prefWidth="35.0" text="No."/>
+                                                                <TableColumn fx:id="indexEmail02" maxWidth="1.7976931348623157E308" minWidth="-1.0" prefWidth="233.0" text="Owner"/>
+                                                                <TableColumn fx:id="indexEmail03" maxWidth="-1.0" minWidth="376.0" prefWidth="-1.0" text="Email"/>
+                                                            </columns>
+                                                        </TableView>
+                                                    </children>
+                                                </VBox>
+                                            </children>
+                                        </AnchorPane>
+                                    </content>
+                                </Tab>
+                                <Tab fx:id="SocialMedia" text="Social Media" closable="false">
+                                    <content>
+                                        <AnchorPane styleClass="form-tab" fx:id="anchorSocMed">
+                                            <children>
+                                                <VBox spacing="6.0" AnchorPane.topAnchor="0.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
+                                                    <padding>
+                                                        <Insets top="6.0" right="6.0" bottom="6.0" left="6.0"/>
+                                                    </padding>
+                                                    <children>
+                                                        <GridPane hgap="8.0" vgap="4.0" fx:id="gridSocMed">
+                                                            <columnConstraints>
+                                                                <ColumnConstraints halignment="RIGHT" hgrow="NEVER" minWidth="130.0" prefWidth="130.0"/>
+                                                                <ColumnConstraints hgrow="ALWAYS" minWidth="160.0" prefWidth="220.0"/>
+                                                                <ColumnConstraints halignment="RIGHT" hgrow="NEVER" minWidth="130.0" prefWidth="130.0"/>
+                                                                <ColumnConstraints hgrow="ALWAYS" minWidth="160.0" prefWidth="220.0"/>
+                                                            </columnConstraints>
+                                                            <children>
+                                                                <Label styleClass="form-label" text="Social media" minWidth="-Infinity" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                                                                <ComboBox fx:id="cmbSocMed01" style="-fx-min-height: 26;" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                                                                                       </ComboBox>
+                                                                <HBox alignment="CENTER_LEFT" spacing="6.0" GridPane.columnIndex="3" GridPane.rowIndex="0">
+                                                                    <children>
+                                                                        <CheckBox fx:id="cbSocMed01" mnemonicParsing="false" selected="true" text="Active">
+                                                                                       </CheckBox>
+                                                                    </children>
+                                                                </HBox>
+                                                                <Label styleClass="form-label" text="Account" minWidth="-Infinity" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                                                                <TextField fx:id="txtSocial01" styleClass="text-field" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="1" GridPane.columnSpan="3">
+                                                                                       </TextField>
+                                                                <Label styleClass="form-label" text="Remarks" minWidth="-Infinity" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                                                                <HBox alignment="CENTER_LEFT" spacing="8.0" GridPane.columnIndex="1" GridPane.rowIndex="2" GridPane.columnSpan="3">
+                                                                    <children>
+                                                                        <TextArea fx:id="txtSocial02" maxWidth="Infinity" prefRowCount="2" prefHeight="60.0" wrapText="true" HBox.hgrow="ALWAYS">
+                                                                                       </TextArea>
+                                                                        <Button fx:id="btnAddSocMed" contentDisplay="CENTER" mnemonicParsing="false" styleClass="button_process" wrapText="true">
+                                                                            <graphic>
+                                                                                <FontAwesomeIconView glyphName="PLUS" size="15" textAlignment="CENTER"/>
+                                                                            </graphic>
+                                                                            <tooltip>
+                                                                                <Tooltip text="Add new row for social media"/>
+                                                                            </tooltip>
+                                                                        </Button>
+                                                                    </children>
+                                                                </HBox>
+                                                            </children>
+                                                        </GridPane>
+                                                        <TableView fx:id="tblSocMed" VBox.vgrow="ALWAYS" prefHeight="190.0" minHeight="120.0">
+                                                            <columns>
+                                                                <TableColumn fx:id="indexSocMed01" maxWidth="1.7976931348623157E308" minWidth="-1.0" prefWidth="35.0" text="No."/>
+                                                                <TableColumn fx:id="indexSocMed02" maxWidth="1.7976931348623157E308" minWidth="-1.0" prefWidth="160.0" text="Account"/>
+                                                                <TableColumn fx:id="indexSocMed03" maxWidth="1.7976931348623157E308" minWidth="-1.0" prefWidth="140.0" text="Social Media"/>
+                                                                <TableColumn fx:id="indexSocMed04" maxWidth="1.7976931348623157E308" minWidth="-1.0" prefWidth="310.0" text="Remarks"/>
+                                                            </columns>
+                                                        </TableView>
+                                                    </children>
+                                                </VBox>
+                                            </children>
+                                        </AnchorPane>
+                                    </content>
+                                </Tab>
+                            </tabs>
+                        </TabPane>
+                    </children>
+                </VBox>
+            </center>
+            <bottom>
+                <AnchorPane>
+                    <children>
+                        <HBox fx:id="hbButtons" alignment="CENTER_LEFT" spacing="8.0" styleClass="screen-footer" AnchorPane.topAnchor="0.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
+                            <children>
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Button fx:id="btnSave" ellipsisString="" graphicTextGap="7.0" mnemonicParsing="false" styleClass="button_process_dark" text="Okay">
+                                    <graphic>
+                                        <FontAwesomeIconView glyphName="SAVE" size="20"/>
+                                    </graphic>
+                                </Button>
+                                <Button fx:id="btnCancel" ellipsisString="" graphicTextGap="7.0" mnemonicParsing="false" styleClass="button_process_dark" text="Cancel">
+                                    <graphic>
+                                        <FontAwesomeIconView glyphName="CLOSE" size="20"/>
+                                    </graphic>
+                                </Button>
+                            </children>
+                        </HBox>
+                    </children>
+                </AnchorPane>
+            </bottom>
+        </BorderPane>
+    </children>
+</AnchorPane>

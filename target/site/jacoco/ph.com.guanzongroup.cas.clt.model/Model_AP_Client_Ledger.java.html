@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Model_AP_Client_Ledger.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">cas-clt</a> &gt; <a href="index.source.html" class="el_package">ph.com.guanzongroup.cas.clt.model</a> &gt; <span class="el_source">Model_AP_Client_Ledger.java</span></div><h1>Model_AP_Client_Ledger.java</h1><pre class="source lang-java linenums">package ph.com.guanzongroup.cas.clt.model;
+
+import java.math.BigDecimal;
+import java.sql.SQLException;
+import java.util.Date;
+import org.guanzon.appdriver.agent.services.Model;
+import org.guanzon.appdriver.base.GuanzonException;
+import org.guanzon.appdriver.base.MiscUtil;
+import org.guanzon.appdriver.constant.EditMode;
+import org.guanzon.appdriver.agent.services.ReferenceCache;
+import ph.com.guanzongroup.cas.param.model.Model_xxxTransactionSource;
+import org.json.simple.JSONObject;
+
+<span class="nc" id="L14">public class Model_AP_Client_Ledger extends Model {</span>
+    //reference objects
+    Model_xxxTransactionSource poTransactionSource;
+
+    @Override
+    public void initialize() {
+        try {
+<span class="nc" id="L21">            poEntity = MiscUtil.xml2ResultSet(System.getProperty(&quot;sys.default.path.metadata&quot;) + XML, getTable());</span>
+
+<span class="nc" id="L23">            poEntity.last();</span>
+<span class="nc" id="L24">            poEntity.moveToInsertRow();</span>
+
+<span class="nc" id="L26">            MiscUtil.initRowSet(poEntity);</span>
+
+<span class="nc" id="L28">            poEntity.insertRow();</span>
+<span class="nc" id="L29">            poEntity.moveToCurrentRow();</span>
+
+<span class="nc" id="L31">            poEntity.absolute(1);</span>
+
+            //assign default values  
+<span class="nc" id="L34">            poEntity.updateNull(&quot;dTransact&quot;);</span>
+<span class="nc" id="L35">            poEntity.updateNull(&quot;dPostedxx&quot;);</span>
+<span class="nc" id="L36">            poEntity.updateObject(&quot;nLedgerNo&quot;, &quot;0&quot;);</span>
+<span class="nc" id="L37">            poEntity.updateObject(&quot;nAmountIn&quot;, 0.00d);</span>
+<span class="nc" id="L38">            poEntity.updateObject(&quot;nAmountOt&quot;, 0.00d);</span>
+<span class="nc" id="L39">            poEntity.updateObject(&quot;dModified&quot;, poGRider.getServerDate());</span>
+            //end - assign default values
+
+<span class="nc" id="L42">            ID = &quot;sClientID&quot;;</span>
+<span class="nc" id="L43">            ID2 = &quot;nLedgerNo&quot;;</span>
+<span class="nc" id="L44">            ID3 = &quot;sSourceCd&quot;;</span>
+<span class="nc" id="L45">            ID4 = &quot;sSourceNo&quot;;</span>
+
+            //poTransactionSource is intentionally NOT constructed here - see TransactionSource()
+            //below, which builds it lazily on first access so opening this record never touches
+            //the xxxTransactionSource table.
+<span class="nc" id="L50">            pnEditMode = EditMode.UNKNOWN;</span>
+<span class="nc" id="L51">        } catch (SQLException e) {</span>
+<span class="nc" id="L52">            logwrapr.severe(e.getMessage());</span>
+<span class="nc" id="L53">            System.exit(1);</span>
+<span class="nc" id="L54">        }</span>
+<span class="nc" id="L55">    }</span>
+
+    public JSONObject setClientId(String clientId) {
+<span class="nc" id="L58">        return setValue(&quot;sClientID&quot;, clientId);</span>
+    }
+
+    public String getClientId() {
+<span class="nc" id="L62">        return (String) getValue(&quot;sClientID&quot;);</span>
+    }
+
+    public JSONObject setLedgerNo(String ledgerNo) {
+<span class="nc" id="L66">        return setValue(&quot;nLedgerNo&quot;, ledgerNo);</span>
+    }
+
+    public String getLedgerNo() {
+<span class="nc" id="L70">        return (String) getValue(&quot;nLedgerNo&quot;);</span>
+    }
+
+    public JSONObject setTransactionDate(Date transactionDate) {
+<span class="nc" id="L74">        return setValue(&quot;dTransact&quot;, transactionDate);</span>
+    }
+
+    public Date getTransactionDate() {
+<span class="nc" id="L78">        return (Date) getValue(&quot;dTransact&quot;);</span>
+    }
+
+    public JSONObject setSourceCode(String sourceCode) {
+<span class="nc" id="L82">        return setValue(&quot;sSourceCd&quot;, sourceCode);</span>
+    }
+
+    public String getSourceCode() {
+<span class="nc" id="L86">        return (String) getValue(&quot;sSourceCd&quot;);</span>
+    }
+
+    public JSONObject setSourceNo(String sourceNo) {
+<span class="nc" id="L90">        return setValue(&quot;sSourceNo&quot;, sourceNo);</span>
+    }
+
+    public String getSourceNo() {
+<span class="nc" id="L94">        return (String) getValue(&quot;sSourceNo&quot;);</span>
+    }
+
+    public double getAmountIn() {
+<span class="nc" id="L98">        Object value = getValue(&quot;nAmountIn&quot;);</span>
+<span class="nc bnc" id="L99" title="All 2 branches missed.">        if (value instanceof BigDecimal) {</span>
+<span class="nc" id="L100">            return ((BigDecimal) value).doubleValue(); // ✅ Convert BigDecimal to Double</span>
+<span class="nc bnc" id="L101" title="All 2 branches missed.">        } else if (value instanceof Double) {</span>
+<span class="nc" id="L102">            return (Double) value; // ✅ Already Double, return as is</span>
+        } else {
+<span class="nc" id="L104">            return 0.0; // ✅ Default value if null or unexpected type</span>
+        }
+    }
+
+    public JSONObject setAmountIn(Object amountIn) {
+<span class="nc bnc" id="L109" title="All 2 branches missed.">        if (amountIn instanceof BigDecimal) {</span>
+<span class="nc" id="L110">            return setValue(&quot;nAmountIn&quot;, ((BigDecimal) amountIn).doubleValue()); // Convert to Double</span>
+<span class="nc bnc" id="L111" title="All 2 branches missed.">        } else if (amountIn instanceof Double) {</span>
+<span class="nc" id="L112">            return setValue(&quot;nAmountIn&quot;, amountIn);</span>
+        } else {
+<span class="nc" id="L114">            return setValue(&quot;nAmountIn&quot;, 0.0); // Default value</span>
+        }
+    }
+
+    public Double getAmountOt() {
+<span class="nc" id="L119">        Object value = getValue(&quot;nAmountOt&quot;);</span>
+<span class="nc bnc" id="L120" title="All 2 branches missed.">        if (value instanceof BigDecimal) {</span>
+<span class="nc" id="L121">            return ((BigDecimal) value).doubleValue(); // ✅ Convert BigDecimal to Double</span>
+<span class="nc bnc" id="L122" title="All 2 branches missed.">        } else if (value instanceof Double) {</span>
+<span class="nc" id="L123">            return (Double) value; // ✅ Already Double, return as is</span>
+        } else {
+<span class="nc" id="L125">            return 0.0; // ✅ Default value if null or unexpected type</span>
+        }
+    }
+
+    public JSONObject setAmountOt(Object amountIn) {
+<span class="nc bnc" id="L130" title="All 2 branches missed.">        if (amountIn instanceof BigDecimal) {</span>
+<span class="nc" id="L131">            return setValue(&quot;nAmountOt&quot;, ((BigDecimal) amountIn).doubleValue()); // Convert to Double</span>
+<span class="nc bnc" id="L132" title="All 2 branches missed.">        } else if (amountIn instanceof Double) {</span>
+<span class="nc" id="L133">            return setValue(&quot;nAmountOt&quot;, amountIn);</span>
+        } else {
+<span class="nc" id="L135">            return setValue(&quot;nAmountOt&quot;, 0.0); // Default value</span>
+        }
+    }
+    
+        public Model_xxxTransactionSource TransactionSource() throws SQLException, GuanzonException {
+<span class="nc bnc" id="L140" title="All 2 branches missed.">        if (this.poTransactionSource == null) {</span>
+<span class="nc" id="L141">            this.poTransactionSource = new Model_xxxTransactionSource();</span>
+<span class="nc" id="L142">            this.poTransactionSource.setApplicationDriver(poGRider);</span>
+<span class="nc" id="L143">            this.poTransactionSource.setXML(&quot;Model_xxxTransactionSource&quot;);</span>
+<span class="nc" id="L144">            this.poTransactionSource.setTableName(&quot;xxxTransactionSource&quot;);</span>
+<span class="nc" id="L145">            this.poTransactionSource.initialize();</span>
+        }
+
+<span class="nc" id="L148">        String sourceCode = (String) getValue(&quot;sSourceCd&quot;);</span>
+
+<span class="nc bnc" id="L150" title="All 2 branches missed.">        if (!&quot;&quot;.equals(sourceCode)) {</span>
+<span class="nc bnc" id="L151" title="All 2 branches missed.">            if (this.poTransactionSource.getEditMode() == 1 &amp;&amp; this.poTransactionSource</span>
+<span class="nc bnc" id="L152" title="All 2 branches missed.">                    .getSourceCode().equals(sourceCode)) {</span>
+<span class="nc" id="L153">                return this.poTransactionSource;</span>
+            }
+<span class="nc bnc" id="L155" title="All 2 branches missed.">            if (ReferenceCache.tryLoad(&quot;xxxTransactionSource&quot;, sourceCode, this.poTransactionSource)) {</span>
+<span class="nc" id="L156">                return this.poTransactionSource;</span>
+            }
+<span class="nc" id="L158">            this.poJSON = this.poTransactionSource.openRecord(sourceCode);</span>
+<span class="nc bnc" id="L159" title="All 2 branches missed.">            if (&quot;success&quot;.equals(this.poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L160">                ReferenceCache.store(&quot;xxxTransactionSource&quot;, sourceCode, this.poTransactionSource);</span>
+<span class="nc" id="L161">                return this.poTransactionSource;</span>
+            }
+<span class="nc" id="L163">            this.poTransactionSource.initialize();</span>
+<span class="nc" id="L164">            return this.poTransactionSource;</span>
+        }
+<span class="nc" id="L166">        this.poTransactionSource.initialize();</span>
+<span class="nc" id="L167">        return this.poTransactionSource;</span>
+    }
+
+
+
+    public JSONObject setDatePosted(Date datePosted) {
+<span class="nc" id="L173">        return setValue(&quot;dPostedxx&quot;, datePosted);</span>
+    }
+
+    public Date getDatePosted() {
+<span class="nc" id="L177">        return (Date) getValue(&quot;dPostedxx&quot;);</span>
+    }
+
+    public JSONObject setModifiedDate(Date modifiedDate) {
+<span class="nc" id="L181">        return setValue(&quot;dModified&quot;, modifiedDate);</span>
+    }
+
+    public Date getModifiedDate() {
+<span class="nc" id="L185">        return (Date) getValue(&quot;dModified&quot;);</span>
+    }
+
+    @Override
+    public String getNextCode() {
+<span class="nc" id="L190">        return &quot;&quot;;</span>
+    }
+
+    @Override
+    public JSONObject openRecord(String id) {
+<span class="nc" id="L195">        JSONObject loJSON = new JSONObject();</span>
+<span class="nc" id="L196">        loJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L197">        loJSON.put(&quot;message&quot;, &quot;This feature is not supported.&quot;);</span>
+<span class="nc" id="L198">        return loJSON;</span>
+    }
+
+//    @Override
+//    public JSONObject openRecord(String Id1, Object Id2) {
+//        JSONObject loJSON = new JSONObject();
+//        loJSON.put(&quot;result&quot;, &quot;error&quot;);
+//        loJSON.put(&quot;message&quot;, &quot;This feature is not supported.&quot;);
+//        return loJSON;
+//    }
+    
+    @Override
+    public JSONObject openRecord(String Id1, Object Id2, Object Id3) {
+<span class="nc" id="L211">        JSONObject loJSON = new JSONObject();</span>
+<span class="nc" id="L212">        loJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L213">        loJSON.put(&quot;message&quot;, &quot;This feature is not supported.&quot;);</span>
+<span class="nc" id="L214">        return loJSON;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

@@ -1,0 +1,161 @@
+/*
+ * The standard form layout (client windows and the accreditation screens): white body, labels in one
+ * right-aligned 130 px column, 30 px controls, a white header with the Guanzon logo (like the message box).
+ * Loaded after StyleSheet.css. No font on .root (it would break the FontAwesome icons).
+ */
+.client-form {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #8E959F;
+    -fx-border-width: 1;
+}
+.form-body, .form-tab {
+    -fx-background-color: #FFFFFF;
+}
+.form-label {
+    -fx-font-size: 12px;
+    -fx-text-fill: #3A414B;
+}
+.form-section {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #5B6370;
+    -fx-padding: 4 0 0 0;
+}
+.form-card {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #C3C8CF;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 14 16 14 16;
+}
+
+/* header: logo, title, close */
+.form-header {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: transparent transparent #A3A9B2 transparent;
+    -fx-min-height: 40;
+    -fx-pref-height: 40;
+    -fx-cursor: move;
+}
+.form-title {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1F2328;
+}
+.form-close {
+    -fx-background-color: transparent;
+    -fx-background-radius: 6;
+    -fx-padding: 6 10 6 10;
+    -fx-cursor: hand;
+}
+.form-close .glyph-icon { -fx-fill: #5B6370; }
+.form-close:hover { -fx-background-color: #E81123; }
+.form-close:hover .glyph-icon { -fx-fill: #FFFFFF; }
+
+.client-form .text-field, .client-form .combo-box, .client-form .date-picker {
+    -fx-min-height: 30;
+    -fx-pref-height: 30;
+}
+.client-form .check-box { -fx-font-size: 12px; }
+.client-form .tab-pane > .tab-content-area { -fx-background-color: #FFFFFF; }
+
+/*
+ * Darker lines (2026-11-27, user's request: the screens looked too light).
+ * Separators and tab lines #A3A9B2, field / button outlines #A9AFB8, table grid #A9AFB8 with a light grey header.
+ * Overrides the theme in StyleSheet.css / Tables.css wherever Form.css is loaded.
+ */
+.separator *.line {
+    -fx-border-color: #A3A9B2;
+    -fx-border-width: 1 0 0 0;
+    -fx-border-insets: 0;
+    -fx-background-color: transparent;
+}
+.separator:vertical *.line {
+    -fx-border-width: 0 0 0 1;
+}
+.tab-pane *.tab-header-area *.tab-header-background {
+    -fx-border-color: transparent transparent #A3A9B2 transparent;
+}
+HBox.screen-footer {
+    -fx-border-color: #A3A9B2 transparent transparent transparent;
+}
+.footer-divider {
+    -fx-background-color: #A3A9B2;
+}
+.text-field, .text-area, .combo-box, .date-picker {
+    -fx-background-color: #A9AFB8, #FFFFFF;
+}
+.date-picker > .text-field {
+    -fx-background-color: transparent;
+}
+.text-field:focused, .text-area:focused, .combo-box:focused, .date-picker:focused {
+    -fx-background-color: #FF8201, #FFFFFF;
+}
+.text-field:disabled {
+    -fx-background-color: #B8BDC5, #F4F5F7;
+}
+.DisabledTextField {
+    -fx-border-color: #B8BDC5;
+}
+.button.button_process {
+    -fx-border-color: #A9AFB8;
+}
+.button.button_process:hover, .button.button_process:focused {
+    -fx-border-color: #FF8201;
+}
+#btnSave.button_process, #btnConfirm.button_process, #btnApprove.button_process, #btnOkay.button_process {
+    -fx-border-color: #FF8201;
+}
+.check-box > .box {
+    -fx-border-color: #8E959F;
+    -fx-border-radius: 3;
+    -fx-background-color: #FFFFFF;
+}
+.table-view {
+    -fx-border-color: #A9AFB8;
+}
+.table-view .column-header-background {
+    -fx-background-color: #E6E9ED;
+    -fx-border-color: transparent transparent #A9AFB8 transparent;
+}
+.table-view .column-header {
+    -fx-border-color: transparent #C3C8CF transparent transparent;
+}
+.table-row-cell {
+    -fx-background-color: #D3D7DC, #FFFFFF;
+}
+.table-row-cell:odd {
+    -fx-background-color: #D3D7DC, #FBFBFC;
+}
+.table-row-cell:hover {
+    -fx-background-color: #D3D7DC, #F2F4F6;
+}
+.table-row-cell:selected, .table-row-cell:filled:selected {
+    -fx-background-color: #FFC88A, #FFE3C4;
+}
+
+/* attachments: the preview area */
+.attachment-viewer {
+    -fx-background-color: #F7F8F9;
+    -fx-border-color: #A9AFB8;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+}
+
+/* STANDARD SCREEN LOOK (2026-11-27): inside a screen (accreditation, AP client) the tab body is the light
+   grey body with white cards; the client windows (.client-form) keep a white body. */
+.screen-body .form-tab {
+    -fx-background-color: #F4F5F7;
+}
+.form-card {
+    -fx-border-color: #C3C8CF;
+}
+
+/* COMPACT SCREENS (2026-11-29): client windows use the same 24 px fields and tighter spacing */
+.text-field, .date-picker, .combo-box { -fx-min-height: 24; -fx-pref-height: 24; }
+.date-picker > .text-field, .combo-box > .text-field, .table-view .text-field { -fx-min-height: 0; -fx-pref-height: -1; }
+.table-row-cell { -fx-cell-size: 24px; }
+.client-form .text-field, .client-form .combo-box, .client-form .date-picker { -fx-min-height: 24; -fx-pref-height: 24; }
+.client-form .date-picker > .text-field, .client-form .combo-box > .text-field { -fx-min-height: 0; -fx-pref-height: -1; }
+.form-card { -fx-padding: 8 10 8 10; -fx-border-radius: 6; -fx-background-radius: 6; }
+.form-header { -fx-min-height: 34; -fx-pref-height: 34; }

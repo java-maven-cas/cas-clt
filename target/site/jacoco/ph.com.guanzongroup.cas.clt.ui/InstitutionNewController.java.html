@@ -1,0 +1,683 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>InstitutionNewController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">cas-clt</a> &gt; <a href="index.source.html" class="el_package">ph.com.guanzongroup.cas.clt.ui</a> &gt; <span class="el_source">InstitutionNewController.java</span></div><h1>InstitutionNewController.java</h1><pre class="source lang-java linenums">package ph.com.guanzongroup.cas.clt.ui;
+
+import de.jensd.fx.glyphs.fontawesome.FontAwesomeIconView;
+import java.net.URL;
+import java.sql.SQLException;
+import java.util.ResourceBundle;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import javafx.beans.property.ReadOnlyBooleanPropertyBase;
+import javafx.beans.value.ChangeListener;
+import javafx.beans.value.ObservableValue;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
+import ph.com.guanzongroup.cas.clt.ui.utility.JFXUtil;
+import javafx.fxml.Initializable;
+import javafx.geometry.Rectangle2D;
+import javafx.scene.control.Button;
+import javafx.scene.control.CheckBox;
+import javafx.scene.control.Label;
+import javafx.scene.control.Tab;
+import javafx.scene.control.TabPane;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
+import javafx.scene.control.TextArea;
+import javafx.scene.control.TextField;
+import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.input.KeyCode;
+import static javafx.scene.input.KeyCode.DOWN;
+import static javafx.scene.input.KeyCode.ENTER;
+import static javafx.scene.input.KeyCode.F3;
+import static javafx.scene.input.KeyCode.UP;
+import javafx.scene.input.KeyEvent;
+import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.GridPane;
+import javafx.scene.layout.HBox;
+import javafx.stage.Screen;
+import javafx.stage.Stage;
+import org.guanzon.appdriver.agent.ShowMessageFX;
+import org.guanzon.appdriver.base.CommonUtils;
+import org.guanzon.appdriver.base.GRiderCAS;
+import org.guanzon.appdriver.base.GuanzonException;
+import org.guanzon.appdriver.base.LogWrapper;
+import org.guanzon.appdriver.base.MiscUtil;
+import org.guanzon.appdriver.constant.ClientType;
+import org.guanzon.appdriver.constant.EditMode;
+import ph.com.guanzongroup.cas.clt.ui.ClientGUI;
+import ph.com.guanzongroup.cas.clt.controller.ClientInfo;
+import ph.com.guanzongroup.cas.clt.services.ClientControllers;
+import ph.com.guanzongroup.cas.clt.ui.model.ModelAddress;
+import org.json.simple.JSONObject;
+import ph.com.guanzongroup.cas.clt.ui.model.ModelContactPerson;
+
+<span class="nc" id="L56">public class InstitutionNewController implements Initializable {</span>
+    //the parts split out of this screen (same package)
+    private InstitutionAddressTab poInstitutionAddressTab;
+
+    InstitutionAddressTab addressTab() {
+<span class="nc bnc" id="L61" title="All 2 branches missed.">        if (poInstitutionAddressTab == null) {</span>
+<span class="nc" id="L62">            poInstitutionAddressTab = new InstitutionAddressTab(this);</span>
+        }
+<span class="nc" id="L64">        return poInstitutionAddressTab;</span>
+    }
+
+    private InstitutionContactTab poInstitutionContactTab;
+
+    InstitutionContactTab contactTab() {
+<span class="nc bnc" id="L70" title="All 2 branches missed.">        if (poInstitutionContactTab == null) {</span>
+<span class="nc" id="L71">            poInstitutionContactTab = new InstitutionContactTab(this);</span>
+        }
+<span class="nc" id="L73">        return poInstitutionContactTab;</span>
+    }
+
+
+
+    @FXML
+    AnchorPane AnchorMain;
+
+    @FXML
+    TextField txtField01;
+
+    @FXML
+    TextField txtField02;
+
+    @FXML
+    TextArea txtField03;
+
+    @FXML
+    TabPane TabPane;
+
+    @FXML
+    Tab Company;
+
+    @FXML
+    AnchorPane anchorAddress;
+    @FXML
+    GridPane gridAddress;
+
+    @FXML
+    TableView&lt;ModelAddress&gt; tblAddress;
+
+    @FXML
+    TableColumn&lt;ModelAddress, String&gt; indexAddress01;
+
+    @FXML
+    TableColumn&lt;ModelAddress, String&gt; indexAddress02;
+
+    @FXML
+    TableColumn&lt;ModelAddress, String&gt; indexAddress03;
+
+    @FXML
+    TableColumn&lt;ModelAddress, String&gt; indexAddress04;
+
+    @FXML
+    TableColumn&lt;ModelAddress, String&gt; indexAddress05;
+
+    @FXML
+    TextField txtAddress03;
+
+    @FXML
+    TextField txtAddress04;
+
+    @FXML
+    TextField txtAddress05;
+
+    @FXML
+    TextField txtAddress01;
+
+    @FXML
+    TextField txtAddress02;
+
+    @FXML
+    TextField txtAddress06;
+
+    @FXML
+    CheckBox cbAddress01;
+
+    @FXML
+    CheckBox cbAddress02;
+
+    @FXML
+    CheckBox cbAddress08;
+
+    @FXML
+    Button btnAddAddress;
+
+    @FXML
+    Label lblClientStatus;
+    @FXML
+    TextField txtAddress00;
+
+    @FXML
+    Tab Contact;
+
+    @FXML
+    AnchorPane anchorSocMed;
+    @FXML
+    GridPane gridSocMed;
+
+    @FXML
+    CheckBox cbContact01;
+
+    @FXML
+    CheckBox cbContact02;
+
+    @FXML
+    CheckBox cbContact00; //payee
+
+    @FXML
+    Button btnAddContact, btnAddClient, btnAddRole;
+
+    @FXML
+    TextField txtContact00; //fullname
+
+    @FXML
+    TextField txtContact01; //position
+
+    @FXML
+    TextField txtContact02; //mobile no
+
+    @FXML
+    TextField txtContact03; //landline
+
+    @FXML
+    TextField txtContact04; //fax no
+
+    @FXML
+    TextField txtContact05; //email
+
+    @FXML
+    TextField txtContact06; //job title
+
+    @FXML
+    TextField txtContact07; //department
+
+    @FXML
+    TextField txtContact08; //role
+
+    @FXML
+    TableView&lt;ModelContactPerson&gt; tblSocMed;
+
+    @FXML
+    TableColumn&lt;ModelContactPerson, String&gt; indexSocMed01; //index
+
+    @FXML
+    TableColumn&lt;ModelContactPerson, String&gt; indexSocMed02; //name
+
+    @FXML
+    TableColumn&lt;ModelContactPerson, String&gt; indexSocMed03; //role
+
+    @FXML
+    TableColumn&lt;ModelContactPerson, String&gt; indexSocMed04; //status
+
+    @FXML
+    HBox hbButtons;
+
+    @FXML
+    Button btnSave;
+
+    @FXML
+    Button btnCancel;
+
+    @FXML
+    AnchorPane draggablePane;
+
+    @FXML
+    Button btnExit;
+
+    @FXML
+    FontAwesomeIconView glyphExit;
+
+<span class="nc" id="L234">    final String MODULE = &quot;Institution Controller&quot;;</span>
+    GRiderCAS poGRider;
+    LogWrapper poWrapper;
+
+    ClientInfo poClient;
+    String psClientID;
+
+    int pnEditMode;
+    int pnCompany;
+    int pnContactPerson;
+
+<span class="nc" id="L245">    ObservableList&lt;ModelAddress&gt; company_data = FXCollections.observableArrayList();</span>
+<span class="nc" id="L246">    ObservableList&lt;ModelContactPerson&gt; contactPerson_data = FXCollections.observableArrayList();</span>
+
+    JSONObject poJSON;
+    boolean pbLoaded;
+    boolean pbCancelled;
+    boolean pbLoadingData;
+
+    String psCategory;
+
+    public void setGRider(GRiderCAS griderCAS) {
+<span class="nc" id="L256">        poGRider = griderCAS;</span>
+<span class="nc" id="L257">    }</span>
+
+    public void setLogWrapper(LogWrapper wrapper) {
+<span class="nc" id="L260">        poWrapper = wrapper;</span>
+<span class="nc" id="L261">    }</span>
+
+    public void setClientId(String clientId) {
+<span class="nc" id="L264">        psClientID = clientId;</span>
+<span class="nc" id="L265">    }</span>
+
+    public String getClientId() {
+<span class="nc" id="L268">        return psClientID;</span>
+    }
+
+    public ClientInfo getClient() {
+<span class="nc" id="L272">        return poClient;</span>
+    }
+
+    public boolean isCancelled() {
+<span class="nc" id="L276">        return pbCancelled;</span>
+    }
+
+    public void setCategoryCode(String categoryCd) {
+<span class="nc" id="L280">        psCategory = categoryCd;</span>
+<span class="nc" id="L281">    }</span>
+
+    @Override
+    public void initialize(URL url, ResourceBundle rb) {
+        try {
+<span class="nc bnc" id="L286" title="All 2 branches missed.">            if (poGRider == null) {</span>
+<span class="nc" id="L287">                ShowMessageFX.Warning(getStage(), &quot;Application driver is not set.&quot;, &quot;Warning&quot;, MODULE);</span>
+<span class="nc" id="L288">                getStage().close();</span>
+            }
+
+<span class="nc" id="L291">            initFields();</span>
+
+<span class="nc" id="L293">            poClient = new ClientControllers(poGRider, poWrapper).ClientInfo();</span>
+<span class="nc" id="L294">            poClient.setClientType(ClientType.INSTITUTION);</span>
+<span class="nc" id="L295">            poClient.setCategory(psCategory);</span>
+<span class="nc" id="L296">            poClient.setRecordStatus(&quot;1&quot;);</span>
+
+<span class="nc" id="L298">            loadRecord();</span>
+
+<span class="nc" id="L300">            pbLoaded = true;</span>
+<span class="nc" id="L301">        } catch (SQLException | GuanzonException e) {</span>
+<span class="nc" id="L302">            ShowMessageFX.Error(getStage(), e.getMessage(), &quot;Error&quot;, MODULE);</span>
+<span class="nc" id="L303">            getStage().close();</span>
+<span class="nc" id="L304">        }</span>
+<span class="nc" id="L305">    }</span>
+
+    void cmdButton_Click(ActionEvent event) {
+        try {
+<span class="nc bnc" id="L309" title="All 8 branches missed.">            switch (((Button) event.getSource()).getId()) {</span>
+                case &quot;btnExit&quot;:
+                case &quot;btnCancel&quot;:
+<span class="nc" id="L312">                    psClientID = &quot;&quot;;</span>
+<span class="nc" id="L313">                    pbCancelled = true;</span>
+<span class="nc" id="L314">                    getStage().close();</span>
+<span class="nc" id="L315">                    break;</span>
+                case &quot;btnSave&quot;:
+<span class="nc bnc" id="L317" title="All 4 branches missed.">                    if (pnEditMode == EditMode.ADDNEW || pnEditMode == EditMode.UPDATE) {</span>
+<span class="nc" id="L318">                        poJSON = poClient.saveRecord();</span>
+<span class="nc bnc" id="L319" title="All 2 branches missed.">                        if (!&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L320">                            ShowMessageFX.Warning(getStage(), (String) poJSON.get(&quot;message&quot;), &quot;Warning&quot;, MODULE);</span>
+                        } else {
+<span class="nc" id="L322">                            ShowMessageFX.Information(getStage(), (String) poJSON.get(&quot;message&quot;), &quot;Success&quot;, MODULE);</span>
+<span class="nc" id="L323">                            psClientID = poClient.getModel().getClientId();</span>
+<span class="nc" id="L324">                            pbCancelled = false;</span>
+<span class="nc" id="L325">                            getStage().close();</span>
+                        }
+                    }
+                    break;
+                case &quot;btnAddAddress&quot;:
+
+                    JSONObject addObjAddress;
+<span class="nc" id="L332">                    addObjAddress = poClient.addAddress();</span>
+
+<span class="nc bnc" id="L334" title="All 2 branches missed.">                    if (&quot;error&quot;.equals((String) addObjAddress.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L335">                        ShowMessageFX.Information(getStage(), (String) addObjAddress.get(&quot;message&quot;), &quot;Computerized Acounting System&quot;, MODULE);</span>
+<span class="nc" id="L336">                        break;</span>
+                    } else {
+<span class="nc" id="L338">                        poClient.Address(pnCompany).setClientId(poClient.getModel().getClientId());</span>
+<span class="nc" id="L339">                        pnCompany = poClient.getAddressCount() - 1;</span>
+<span class="nc" id="L340">                        tblAddress.getSelectionModel().select(pnCompany + 1);</span>
+
+<span class="nc" id="L342">                        addressTab().loadRecordAddress();</span>
+
+<span class="nc" id="L344">                        txtAddress03.requestFocus();</span>
+                    }
+<span class="nc" id="L346">                    break;</span>
+                case &quot;btnDelMobile&quot;:
+<span class="nc" id="L348">                    break;</span>
+                case &quot;btnAddClient&quot;:
+<span class="nc" id="L350">                    contactTab().addContactPerson();</span>
+<span class="nc" id="L351">                    break;</span>
+                case &quot;btnAddRole&quot;:
+<span class="nc" id="L353">                    contactTab().addContactRole();</span>
+<span class="nc" id="L354">                    break;</span>
+                case &quot;btnAddContact&quot;:
+
+<span class="nc" id="L357">                    JSONObject addObj = poClient.addInstiContact();</span>
+
+<span class="nc bnc" id="L359" title="All 2 branches missed.">                    if (&quot;error&quot;.equals((String) addObj.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L360">                        ShowMessageFX.Information(getStage(), (String) addObj.get(&quot;message&quot;), &quot;Computerized Acounting System&quot;, MODULE);</span>
+<span class="nc" id="L361">                        break;</span>
+                    } else {
+
+<span class="nc" id="L364">                        poClient.InstiContact(pnContactPerson).setCategoryCode(psCategory);</span>
+<span class="nc" id="L365">                        poClient.InstiContact(pnContactPerson).setClientId(poClient.getModel().getClientId());</span>
+<span class="nc" id="L366">                        pnContactPerson = poClient.getInstiContactCount() - 1;</span>
+
+<span class="nc" id="L368">                        tblSocMed.getSelectionModel().select(pnContactPerson + 1);</span>
+
+<span class="nc" id="L370">                        contactTab().loadContactPerson();</span>
+
+<span class="nc" id="L372">                        txtContact00.requestFocus();</span>
+                    }
+                    break;
+
+            }
+
+<span class="nc" id="L378">        } catch (CloneNotSupportedException | SQLException ex) {</span>
+<span class="nc" id="L379">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(ex), ex);</span>
+<span class="nc" id="L380">            ShowMessageFX.Error(getStage(), MiscUtil.getException(ex), &quot;Warning&quot;, MODULE);</span>
+<span class="nc" id="L381">        } catch (Exception e) {</span>
+<span class="nc" id="L382">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(e), e);</span>
+<span class="nc" id="L383">            ShowMessageFX.Error(getStage(), MiscUtil.getException(e), &quot;Warning&quot;, MODULE);</span>
+<span class="nc" id="L384">        }</span>
+
+<span class="nc" id="L386">    }</span>
+
+    void company_Clicked(MouseEvent event) {
+<span class="nc" id="L389">        pnCompany = tblAddress.getSelectionModel().getSelectedIndex();</span>
+<span class="nc bnc" id="L390" title="All 2 branches missed.">        if (pnCompany &gt;= 0) {</span>
+<span class="nc" id="L391">            addressTab().getSelectedAddress();</span>
+        }
+<span class="nc" id="L393">    }</span>
+
+    void contactPerson_Clicked(MouseEvent event) {
+<span class="nc" id="L396">        pnContactPerson = tblSocMed.getSelectionModel().getSelectedIndex();</span>
+<span class="nc bnc" id="L397" title="All 2 branches missed.">        if (pnContactPerson &gt;= 0) {</span>
+<span class="nc" id="L398">            contactTab().getSelectedContactPerson();</span>
+        }
+<span class="nc" id="L400">    }</span>
+
+
+
+
+
+
+
+    void initFields() {
+<span class="nc" id="L409">        applyMask(&quot;XXX-XXX-XXX-XXX&quot;, txtAddress06);</span>
+<span class="nc" id="L410">        txtAddress00.focusedProperty().addListener(addressTab().txtAddress_Focus);</span>
+<span class="nc" id="L411">        txtAddress01.focusedProperty().addListener(addressTab().txtAddress_Focus);</span>
+<span class="nc" id="L412">        txtAddress02.focusedProperty().addListener(addressTab().txtAddress_Focus);</span>
+<span class="nc" id="L413">        txtAddress03.focusedProperty().addListener(addressTab().txtAddress_Focus);</span>
+<span class="nc" id="L414">        txtAddress04.focusedProperty().addListener(addressTab().txtAddress_Focus);</span>
+<span class="nc" id="L415">        txtAddress05.focusedProperty().addListener(addressTab().txtAddress_Focus);</span>
+<span class="nc" id="L416">        txtAddress06.focusedProperty().addListener(addressTab().txtAddress_Focus);</span>
+
+<span class="nc" id="L418">        txtAddress01.setOnKeyPressed(addressTab()::txtAddress_KeyPressed);</span>
+<span class="nc" id="L419">        txtAddress02.setOnKeyPressed(addressTab()::txtAddress_KeyPressed);</span>
+<span class="nc" id="L420">        txtAddress03.setOnKeyPressed(addressTab()::txtAddress_KeyPressed);</span>
+<span class="nc" id="L421">        txtAddress04.setOnKeyPressed(addressTab()::txtAddress_KeyPressed);</span>
+<span class="nc" id="L422">        txtAddress05.setOnKeyPressed(addressTab()::txtAddress_KeyPressed);</span>
+
+<span class="nc" id="L424">        txtContact02.focusedProperty().addListener(contactTab().txtContactPerson_Focus);</span>
+<span class="nc" id="L425">        txtContact03.focusedProperty().addListener(contactTab().txtContactPerson_Focus);</span>
+<span class="nc" id="L426">        txtContact04.focusedProperty().addListener(contactTab().txtContactPerson_Focus);</span>
+<span class="nc" id="L427">        txtContact05.focusedProperty().addListener(contactTab().txtContactPerson_Focus);</span>
+<span class="nc" id="L428">        txtContact06.focusedProperty().addListener(contactTab().txtContactPerson_Focus);</span>
+<span class="nc" id="L429">        txtContact01.focusedProperty().addListener(contactTab().txtContactPerson_Focus);</span>
+<span class="nc" id="L430">        txtContact07.focusedProperty().addListener(contactTab().txtContactPerson_Focus);</span>
+<span class="nc" id="L431">        txtContact08.focusedProperty().addListener(contactTab().txtContactPerson_Focus);</span>
+
+<span class="nc" id="L433">        txtContact00.setOnKeyPressed(contactTab()::txtContactPerson_KeyPressed);</span>
+<span class="nc" id="L434">        txtContact02.setOnKeyPressed(contactTab()::txtContactPerson_KeyPressed);</span>
+<span class="nc" id="L435">        txtContact03.setOnKeyPressed(contactTab()::txtContactPerson_KeyPressed);</span>
+<span class="nc" id="L436">        txtContact04.setOnKeyPressed(contactTab()::txtContactPerson_KeyPressed);</span>
+<span class="nc" id="L437">        txtContact05.setOnKeyPressed(contactTab()::txtContactPerson_KeyPressed);</span>
+<span class="nc" id="L438">        txtContact06.setOnKeyPressed(contactTab()::txtContactPerson_KeyPressed);</span>
+<span class="nc" id="L439">        txtContact01.setOnKeyPressed(contactTab()::txtContactPerson_KeyPressed);</span>
+<span class="nc" id="L440">        txtContact07.setOnKeyPressed(contactTab()::txtContactPerson_KeyPressed);</span>
+<span class="nc" id="L441">        txtContact08.setOnKeyPressed(contactTab()::txtContactPerson_KeyPressed);</span>
+
+<span class="nc" id="L443">        btnExit.setOnAction(this::cmdButton_Click);</span>
+<span class="nc" id="L444">        btnCancel.setOnAction(this::cmdButton_Click);</span>
+<span class="nc" id="L445">        btnSave.setOnAction(this::cmdButton_Click);</span>
+<span class="nc" id="L446">        btnAddAddress.setOnAction(this::cmdButton_Click);</span>
+<span class="nc" id="L447">        btnAddContact.setOnAction(this::cmdButton_Click);</span>
+<span class="nc" id="L448">        btnAddClient.setOnAction(this::cmdButton_Click);</span>
+<span class="nc" id="L449">        btnAddRole.setOnAction(this::cmdButton_Click);</span>
+
+<span class="nc" id="L451">        tblAddress.setOnMouseClicked(this::company_Clicked);</span>
+<span class="nc" id="L452">        tblSocMed.setOnMouseClicked(this::contactPerson_Clicked);</span>
+
+<span class="nc" id="L454">        addressTab().initCompanyCheckbox();</span>
+<span class="nc" id="L455">        contactTab().initContactPersonCheckbox();</span>
+
+<span class="nc" id="L457">        clearfields();</span>
+<span class="nc" id="L458">    }</span>
+
+    void clearfields() {
+<span class="nc" id="L461">        txtField01.setText(&quot;&quot;);</span>
+<span class="nc" id="L462">        txtField02.setText(&quot;&quot;);</span>
+<span class="nc" id="L463">        txtField03.setText(&quot;&quot;);</span>
+
+<span class="nc" id="L465">        txtAddress00.setText(&quot;&quot;);</span>
+<span class="nc" id="L466">        txtAddress01.setText(&quot;&quot;);</span>
+<span class="nc" id="L467">        txtAddress02.setText(&quot;&quot;);</span>
+<span class="nc" id="L468">        txtAddress03.setText(&quot;&quot;);</span>
+<span class="nc" id="L469">        txtAddress04.setText(&quot;&quot;);</span>
+<span class="nc" id="L470">        txtAddress05.setText(&quot;&quot;);</span>
+<span class="nc" id="L471">        txtAddress06.setText(&quot;&quot;);</span>
+
+<span class="nc" id="L473">        cbAddress01.selectedProperty().set(false);</span>
+<span class="nc" id="L474">        cbAddress02.selectedProperty().set(false);</span>
+<span class="nc" id="L475">        cbAddress08.selectedProperty().set(false);</span>
+
+<span class="nc" id="L477">        txtContact00.setText(&quot;&quot;);</span>
+<span class="nc" id="L478">        txtContact01.setText(&quot;&quot;);</span>
+<span class="nc" id="L479">        txtContact02.setText(&quot;&quot;);</span>
+<span class="nc" id="L480">        txtContact03.setText(&quot;&quot;);</span>
+<span class="nc" id="L481">        txtContact04.setText(&quot;&quot;);</span>
+<span class="nc" id="L482">        txtContact05.setText(&quot;&quot;);</span>
+<span class="nc" id="L483">        txtContact06.setText(&quot;&quot;);</span>
+<span class="nc" id="L484">        txtContact07.setText(&quot;&quot;);</span>
+<span class="nc" id="L485">        txtContact08.setText(&quot;&quot;);</span>
+<span class="nc" id="L486">        cbContact01.selectedProperty().set(false);</span>
+<span class="nc" id="L487">        cbContact02.selectedProperty().set(false);</span>
+<span class="nc" id="L488">        cbContact00.selectedProperty().set(false);</span>
+
+<span class="nc" id="L490">        pnCompany = 0;</span>
+<span class="nc" id="L491">        pnContactPerson = 0;</span>
+
+<span class="nc" id="L493">        addressTab().initCompanyGrid();</span>
+<span class="nc" id="L494">        contactTab().initContactPersonGrid();</span>
+<span class="nc" id="L495">    }</span>
+
+    void loadRecord() {
+        try {
+
+<span class="nc bnc" id="L500" title="All 2 branches missed.">            if (psClientID.isEmpty()) {</span>
+<span class="nc" id="L501">                poJSON = poClient.newRecord();</span>
+<span class="nc bnc" id="L502" title="All 2 branches missed.">                if (!&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L503">                    ShowMessageFX.Error(getStage(), (String) poJSON.get(&quot;message&quot;), &quot;Warning&quot;, MODULE);</span>
+<span class="nc" id="L504">                    return;</span>
+                }
+
+<span class="nc" id="L507">                anchorAddress.setDisable(false);</span>
+<span class="nc" id="L508">                gridAddress.setDisable(false);</span>
+<span class="nc" id="L509">                anchorSocMed.setDisable(false);</span>
+<span class="nc" id="L510">                gridSocMed.setDisable(false);</span>
+
+//                poClient.getModel().setCompanyName(psClientID);
+//                txtField02.setText(psClientID);
+//                txtAddress00.setText(psClientID);
+<span class="nc" id="L515">                lblClientStatus.setText(&quot;***NEW INSTITUTION&quot;);</span>
+            } else {
+<span class="nc" id="L517">                poJSON = poClient.openClientRecord(psClientID);</span>
+<span class="nc bnc" id="L518" title="All 2 branches missed.">                if (!&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L519">                    ShowMessageFX.Error(getStage(), (String) poJSON.get(&quot;message&quot;), &quot;Warning&quot;, MODULE);</span>
+<span class="nc" id="L520">                    return;</span>
+                }
+
+                //for update record, add new row to avoid null pointer exception on missing records from old entries -Guillier 2026/03/24
+<span class="nc" id="L524">                poJSON = poClient.updateRecord();</span>
+<span class="nc bnc" id="L525" title="All 2 branches missed.">                if (!&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L526">                    ShowMessageFX.Error(getStage(), (String) poJSON.get(&quot;message&quot;), &quot;Warning&quot;, MODULE);</span>
+<span class="nc" id="L527">                    return;</span>
+                }
+<span class="nc" id="L529">                pnEditMode = poClient.getEditMode();</span>
+<span class="nc bnc" id="L530" title="All 4 branches missed.">                boolean lbShow = pnEditMode == EditMode.ADDNEW || pnEditMode == EditMode.UPDATE;//allow to modify contact on update</span>
+<span class="nc bnc" id="L531" title="All 2 branches missed.">                anchorSocMed.setDisable(!lbShow);</span>
+<span class="nc bnc" id="L532" title="All 2 branches missed.">                gridSocMed.setDisable(!lbShow);</span>
+
+                //allow to modify address on update
+<span class="nc bnc" id="L535" title="All 2 branches missed.">                anchorAddress.setDisable(!lbShow);</span>
+<span class="nc bnc" id="L536" title="All 2 branches missed.">                gridAddress.setDisable(!lbShow);</span>
+<span class="nc" id="L537">                lblClientStatus.setText(&quot;***REPEAT INSTITUTION&quot;);</span>
+            }
+
+<span class="nc" id="L540">            txtField01.setText(poClient.getModel().getClientId());</span>
+<span class="nc" id="L541">            txtField02.setText(poClient.getModel().getCompanyName());</span>
+<span class="nc" id="L542">            txtAddress00.setText(poClient.getModel().getCompanyName());</span>
+<span class="nc" id="L543">            txtAddress06.setText(poClient.getModel().getTaxIdNumber());</span>
+<span class="nc" id="L544">            txtField03.setText(&quot;&quot;); //todo: put full address here      </span>
+
+<span class="nc" id="L546">            addressTab().loadRecordAddress();</span>
+<span class="nc" id="L547">            contactTab().loadContactPerson();</span>
+
+<span class="nc bnc" id="L549" title="All 4 branches missed.">            if (pnEditMode == EditMode.ADDNEW || pnEditMode == EditMode.UPDATE) {</span>
+<span class="nc" id="L550">                txtAddress00.requestFocus();</span>
+<span class="nc" id="L551">                txtAddress00.selectAll();</span>
+            } else {
+<span class="nc" id="L553">                btnSave.requestFocus();</span>
+            }
+<span class="nc" id="L555">        } catch (SQLException | GuanzonException | CloneNotSupportedException e) {</span>
+<span class="nc" id="L556">            e.printStackTrace();</span>
+<span class="nc" id="L557">            ShowMessageFX.Error(getStage(), e.getMessage(), &quot;Error&quot;, MODULE);</span>
+<span class="nc" id="L558">            getStage().close();</span>
+<span class="nc" id="L559">        }</span>
+<span class="nc" id="L560">    }</span>
+
+
+
+
+
+
+
+
+
+
+
+
+    public Stage getStage() {
+<span class="nc" id="L574">        return (Stage) AnchorMain.getScene().getWindow();</span>
+    }
+
+    public static void applyMask(final String format,
+            final TextField textField) {
+
+<span class="nc" id="L580">        final boolean[] isUpdating = {false};</span>
+
+        /*
+     * Backspace handling
+         */
+<span class="nc" id="L585">        textField.setOnKeyPressed(event -&gt; {</span>
+<span class="nc bnc" id="L586" title="All 2 branches missed.">            if (event.getCode() == KeyCode.BACK_SPACE) {</span>
+<span class="nc" id="L587">                int caret = textField.getCaretPosition();</span>
+<span class="nc" id="L588">                String text = textField.getText();</span>
+<span class="nc bnc" id="L589" title="All 4 branches missed.">                if (caret &gt; 0 &amp;&amp; caret &lt;= text.length()) {</span>
+<span class="nc bnc" id="L590" title="All 2 branches missed.">                    if (text.charAt(caret - 1) == '-') {</span>
+<span class="nc" id="L591">                        int newPos = caret - 1;</span>
+<span class="nc" id="L592">                        StringBuilder sb = new StringBuilder(text);</span>
+<span class="nc" id="L593">                        sb.deleteCharAt(caret - 1);</span>
+<span class="nc bnc" id="L594" title="All 2 branches missed.">                        if (newPos - 1 &gt;= 0) {</span>
+<span class="nc" id="L595">                            sb.deleteCharAt(newPos - 1);</span>
+<span class="nc" id="L596">                            newPos--;</span>
+                        }
+
+<span class="nc" id="L599">                        isUpdating[0] = true;</span>
+<span class="nc" id="L600">                        textField.setText(formatText(sb.toString(), format));</span>
+<span class="nc" id="L601">                        textField.positionCaret(Math.max(newPos, 0));</span>
+<span class="nc" id="L602">                        isUpdating[0] = false;</span>
+<span class="nc" id="L603">                        event.consume();</span>
+                    }
+                }
+            }
+<span class="nc" id="L607">        });</span>
+
+        /*
+     * Realtime formatting
+         */
+<span class="nc" id="L612">        textField.textProperty().addListener((obs,</span>
+                oldValue,
+                newValue) -&gt; {
+
+<span class="nc bnc" id="L616" title="All 2 branches missed.">            if (isUpdating[0]) {</span>
+<span class="nc" id="L617">                return;</span>
+            }
+
+<span class="nc" id="L620">            String formatted = formatText(newValue, format);</span>
+
+<span class="nc bnc" id="L622" title="All 2 branches missed.">            if (!formatted.equals(newValue)) {</span>
+<span class="nc" id="L623">                int caret = textField.getCaretPosition();</span>
+<span class="nc" id="L624">                isUpdating[0] = true;</span>
+<span class="nc" id="L625">                textField.setText(formatted);</span>
+
+<span class="nc bnc" id="L627" title="All 2 branches missed.">                if (caret &gt; formatted.length()) {</span>
+<span class="nc" id="L628">                    caret = formatted.length();</span>
+                }
+
+<span class="nc" id="L631">                textField.positionCaret(caret);</span>
+
+<span class="nc" id="L633">                isUpdating[0] = false;</span>
+            }
+<span class="nc" id="L635">        });</span>
+
+        /*
+     * Lost focus formatting
+     * ONLY THIS TEXTFIELD WILL TRIGGER
+         */
+<span class="nc" id="L641">        textField.focusedProperty().addListener((obs,</span>
+                oldFocused,
+                newFocused) -&gt; {
+            /*
+         * Trigger only when THIS field lost focus
+             */
+<span class="nc bnc" id="L647" title="All 4 branches missed.">            if (oldFocused &amp;&amp; !newFocused) {</span>
+<span class="nc" id="L648">                String formatted = formatText(textField.getText(), format);</span>
+<span class="nc" id="L649">                isUpdating[0] = true;</span>
+<span class="nc" id="L650">                textField.setText(formatted);</span>
+<span class="nc" id="L651">                isUpdating[0] = false;</span>
+            }
+<span class="nc" id="L653">        });</span>
+<span class="nc" id="L654">    }</span>
+
+    static String formatText(String value,
+            String format) {
+
+<span class="nc" id="L659">        String digitsOnly = value.replaceAll(&quot;[^0-9]&quot;, &quot;&quot;);</span>
+
+<span class="nc" id="L661">        StringBuilder formatted = new StringBuilder();</span>
+
+<span class="nc" id="L663">        int digitIndex = 0;</span>
+<span class="nc bnc" id="L664" title="All 2 branches missed.">        for (int i = 0; i &lt; format.length(); i++) {</span>
+<span class="nc" id="L665">            char maskChar = format.charAt(i);</span>
+<span class="nc bnc" id="L666" title="All 2 branches missed.">            if (maskChar == 'X') {</span>
+<span class="nc bnc" id="L667" title="All 2 branches missed.">                if (digitIndex &lt; digitsOnly.length()) {</span>
+<span class="nc" id="L668">                    formatted.append(digitsOnly.charAt(digitIndex));</span>
+<span class="nc" id="L669">                    digitIndex++;</span>
+                } else {
+                    break;
+                }
+
+<span class="nc bnc" id="L674" title="All 2 branches missed.">            } else if (maskChar == '-') {</span>
+<span class="nc bnc" id="L675" title="All 4 branches missed.">                if (digitIndex &gt; 0 &amp;&amp; digitIndex &lt; digitsOnly.length()) {</span>
+<span class="nc" id="L676">                    formatted.append(&quot;-&quot;);</span>
+                }
+            }
+        }
+<span class="nc" id="L680">        return formatted.toString();</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

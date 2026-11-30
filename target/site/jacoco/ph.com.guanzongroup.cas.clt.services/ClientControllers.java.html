@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ClientControllers.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">cas-clt</a> &gt; <a href="index.source.html" class="el_package">ph.com.guanzongroup.cas.clt.services</a> &gt; <span class="el_source">ClientControllers.java</span></div><h1>ClientControllers.java</h1><pre class="source lang-java linenums">package ph.com.guanzongroup.cas.clt.services;
+
+import java.sql.SQLException;
+import org.guanzon.appdriver.agent.services.Parameter;
+import org.guanzon.appdriver.base.GRiderCAS;
+import org.guanzon.appdriver.base.GuanzonException;
+import org.guanzon.appdriver.base.LogWrapper;
+import ph.com.guanzongroup.cas.clt.controller.Client_Master;
+import ph.com.guanzongroup.cas.clt.controller.AP_Client_Master;
+import ph.com.guanzongroup.cas.clt.controller.Account_Accreditation;
+import ph.com.guanzongroup.cas.clt.controller.ClientInfo;
+import ph.com.guanzongroup.cas.clt.controller.Client_Role;
+
+/**
+ * Creates the client controllers.
+ *
+ * &lt;p&gt;
+ * Same method names as cas-client's ClientControllers, except: no Payee()
+ * (cas-fund owns the payee), no Client() (the older client controller;
+ * ClientInfo replaces it) and no AccountAccreditationTransaction() (not used
+ * by any screen). Each call gives a new controller (cas-client cached one per
+ * factory). ClientInfo() still starts a new record, as before.&lt;/p&gt;
+ */
+public class ClientControllers {
+
+    private final GRiderCAS poGRider;
+    private final LogWrapper poLogWrapper;
+
+<span class="fc" id="L29">    public ClientControllers(GRiderCAS foGRider, LogWrapper foLogWrapper) {</span>
+<span class="fc" id="L30">        poGRider = foGRider;</span>
+<span class="fc" id="L31">        poLogWrapper = foLogWrapper;</span>
+<span class="fc" id="L32">    }</span>
+
+    public ClientInfo ClientInfo() throws SQLException, GuanzonException {
+<span class="nc" id="L35">        ClientInfo loClient = init(new ClientInfo());</span>
+<span class="nc" id="L36">        loClient.newRecord();</span>
+<span class="nc" id="L37">        return loClient;</span>
+    }
+
+    public Client_Role ClientRole() throws SQLException, GuanzonException {
+<span class="nc" id="L41">        return init(new Client_Role());</span>
+    }
+
+    public Account_Accreditation AccountAccreditation() throws SQLException, GuanzonException {
+<span class="nc" id="L45">        return init(new Account_Accreditation());</span>
+    }
+
+    public AP_Client_Master APClientMaster() throws SQLException, GuanzonException {
+<span class="nc" id="L49">        return init(new AP_Client_Master());</span>
+    }
+
+    /**
+     * The client master on its own (added 2026-11-29): what cas-client's
+     * Client().Master() gave, e.g. to search a supplier (setClientType(&quot;1&quot;)).
+     */
+    public Client_Master ClientMaster() throws SQLException, GuanzonException {
+<span class="nc" id="L57">        return init(new Client_Master());</span>
+    }
+
+    private &lt;T extends Parameter&gt; T init(T foRecord) throws SQLException, GuanzonException {
+<span class="pc bpc" id="L61" title="1 of 2 branches missed.">        if (poGRider == null) {</span>
+<span class="fc" id="L62">            throw new IllegalStateException(&quot;ClientControllers: the application driver is not set.&quot;);</span>
+        }
+<span class="nc" id="L64">        foRecord.setApplicationDriver(poGRider);</span>
+<span class="nc" id="L65">        foRecord.setWithParentClass(false);</span>
+<span class="nc" id="L66">        foRecord.setLogWrapper(poLogWrapper);</span>
+<span class="nc" id="L67">        foRecord.initialize();</span>
+<span class="nc" id="L68">        return foRecord;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

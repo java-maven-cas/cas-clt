@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ClientEntryRules.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">cas-clt</a> &gt; <a href="index.source.html" class="el_package">ph.com.guanzongroup.cas.clt.controller</a> &gt; <span class="el_source">ClientEntryRules.java</span></div><h1>ClientEntryRules.java</h1><pre class="source lang-java linenums">package ph.com.guanzongroup.cas.clt.controller;
+
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+import org.guanzon.appdriver.agent.ShowDialogFX;
+import org.guanzon.appdriver.agent.services.Parameter;
+import org.guanzon.appdriver.base.CommonUtils;
+import org.guanzon.appdriver.base.GuanzonException;
+import org.guanzon.appdriver.base.MiscUtil;
+import org.guanzon.appdriver.base.SQLUtil;
+import org.guanzon.appdriver.constant.ClientType;
+import org.guanzon.appdriver.constant.EditMode;
+import org.guanzon.appdriver.constant.Logical;
+import ph.com.guanzongroup.cas.clt.model.Model_Client_Address;
+import ph.com.guanzongroup.cas.clt.model.Model_Client_Employment;
+import ph.com.guanzongroup.cas.clt.model.Model_Client_Institution_Contact;
+import ph.com.guanzongroup.cas.clt.model.Model_Client_Mail;
+import ph.com.guanzongroup.cas.clt.model.Model_Client_Master;
+import ph.com.guanzongroup.cas.clt.model.Model_Client_Mobile;
+import ph.com.guanzongroup.cas.clt.model.Model_Client_Social_Media;
+import ph.com.guanzongroup.cas.clt.services.ClientControllers;
+import ph.com.guanzongroup.cas.clt.services.ClientModels;
+import ph.com.guanzongroup.cas.param.controller.Barangay;
+import ph.com.guanzongroup.cas.param.controller.Country;
+import ph.com.guanzongroup.cas.param.controller.Province;
+import ph.com.guanzongroup.cas.param.controller.TownCity;
+import ph.com.guanzongroup.cas.param.services.ParamControllers;
+import org.json.simple.JSONObject;
+
+/**
+ * The entry rules of ClientInfo (split out of it; same code and messages):
+ * required names, addresses, mobile numbers, e-mails, social media and contact
+ * persons per client type, empty last rows removed, duplicates refused, and the
+ * full name / modified-by set before saving.
+ */
+final class ClientEntryRules {
+
+    private final ClientInfo c;
+    private JSONObject poJSON;
+
+<span class="nc" id="L45">    ClientEntryRules(ClientInfo foOwner) {</span>
+<span class="nc" id="L46">        c = foOwner;</span>
+<span class="nc" id="L47">    }</span>
+
+    private org.guanzon.appdriver.base.GRiderCAS app() {
+<span class="nc" id="L50">        return c.app();</span>
+    }
+
+    JSONObject isEntryOkay() throws SQLException, GuanzonException, CloneNotSupportedException {
+<span class="nc" id="L54">        poJSON = new JSONObject();</span>
+
+        //validate master                        
+<span class="nc bnc" id="L57" title="All 4 branches missed.">        if (c.getEditMode() == EditMode.ADDNEW || c.getEditMode() == EditMode.UPDATE) {</span>
+            
+<span class="nc" id="L59">            poJSON = c.poClient.setClientType(c.psClientTp);</span>
+            
+            //remove empty address
+<span class="nc bnc" id="L62" title="All 2 branches missed.">            if (c.paAddress.get(c.paAddress.size() - 1).getAddress().isEmpty()</span>
+<span class="nc bnc" id="L63" title="All 2 branches missed.">                &amp;&amp; c.paAddress.get(c.paAddress.size() - 1).getTownId().isEmpty() ) {</span>
+<span class="nc" id="L64">                c.paAddress.remove(c.paAddress.size() - 1);</span>
+            }
+            
+            //validate address
+<span class="nc bnc" id="L68" title="All 3 branches missed.">            switch (c.paAddress.size()) {</span>
+                case 0:
+<span class="nc" id="L70">                    c.addAddress();</span>
+                case 1:
+                    //check last row's town id if set
+<span class="nc bnc" id="L73" title="All 2 branches missed.">                    if (c.paAddress.get(c.paAddress.size() - 1).getTownId().isEmpty()) {</span>
+<span class="nc" id="L74">                        poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L75">                        poJSON.put(&quot;message&quot;, &quot;Town must have a value.&quot;);</span>
+<span class="nc" id="L76">                        return poJSON;</span>
+                    }
+                    //check last row's address if set
+<span class="nc bnc" id="L79" title="All 2 branches missed.">                    if (c.paAddress.get(c.paAddress.size() - 1).getAddress().isEmpty()) {</span>
+<span class="nc" id="L80">                        poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L81">                        poJSON.put(&quot;message&quot;, &quot;Address must have a value.&quot;);</span>
+<span class="nc" id="L82">                        return poJSON;</span>
+                    }
+            }
+
+<span class="nc bnc" id="L86" title="All 2 branches missed.">            if (c.poClient.getClientType().equals(ClientType.INDIVIDUAL)) {</span>
+                
+<span class="nc bnc" id="L88" title="All 2 branches missed.">                if (c.poClient.getLastName().isEmpty()) {</span>
+<span class="nc" id="L89">                    poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L90">                    poJSON.put(&quot;message&quot;, &quot;Last name must not be empty.&quot;);</span>
+<span class="nc" id="L91">                    return poJSON;</span>
+                }
+
+<span class="nc bnc" id="L94" title="All 2 branches missed.">                if (c.poClient.getFirstName().isEmpty()) {</span>
+<span class="nc" id="L95">                    poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L96">                    poJSON.put(&quot;message&quot;, &quot;First name must not be empty.&quot;);</span>
+<span class="nc" id="L97">                    return poJSON;</span>
+                }
+                
+<span class="nc" id="L100">                String lsName = ClientInfo.formatFullName( c.poClient.getLastName(),c.poClient.getFirstName(),c.poClient.getSuffixName(),c.poClient.getMiddleName());</span>
+<span class="nc" id="L101">                lsName = lsName.trim();</span>
+            
+<span class="nc" id="L103">                c.poClient.setCompanyName(lsName);</span>
+                
+                //remove empty mobile
+<span class="nc bnc" id="L106" title="All 2 branches missed.">                if (c.paMobile.get(c.paMobile.size() - 1).getMobileNo().isEmpty()) {</span>
+<span class="nc" id="L107">                    c.paMobile.remove(c.paMobile.size() - 1);</span>
+                }
+
+                //validate mobile
+<span class="nc bnc" id="L111" title="All 3 branches missed.">                switch (c.paMobile.size()) {</span>
+                    case 0:
+<span class="nc" id="L113">                        c.addMobile();</span>
+                    case 1:
+                        //check last row's mobile if set
+<span class="nc bnc" id="L116" title="All 2 branches missed.">                        if (c.paMobile.get(c.paMobile.size() - 1).getMobileNo().isEmpty()) {</span>
+<span class="nc" id="L117">                            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L118">                            poJSON.put(&quot;message&quot;, &quot;Client must have a mobile number.&quot;);</span>
+<span class="nc" id="L119">                            return poJSON;</span>
+                        }
+                }
+                
+                //remove empty email address
+<span class="nc bnc" id="L124" title="All 2 branches missed.">                if (c.paMail.get(c.paMail.size() - 1).getMailAddress().isEmpty()) {</span>
+<span class="nc" id="L125">                    c.paMail.remove(c.paMail.size() - 1);</span>
+                }
+                
+                //validate email address
+<span class="nc bnc" id="L129" title="All 3 branches missed.">                switch (c.paMail.size()) {</span>
+                   case 0:
+<span class="nc" id="L131">                       c.addMail();</span>
+                   case 1:
+                       //check last row's email address if set
+<span class="nc bnc" id="L134" title="All 2 branches missed.">                       if (c.Mail(c.paMail.size() - 1).getMailAddress().isEmpty()) {</span>
+<span class="nc" id="L135">                           poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L136">                           poJSON.put(&quot;message&quot;, &quot;Email Address must have a value.&quot;);</span>
+<span class="nc" id="L137">                           return poJSON;</span>
+                       }
+               }
+                
+                //remove empty social medias
+<span class="nc bnc" id="L142" title="All 2 branches missed.">                if (c.paSocMed.get(c.paSocMed.size() - 1).getAccount().isEmpty()) {</span>
+<span class="nc" id="L143">                    c.paSocMed.remove(c.paSocMed.size() - 1);</span>
+                }
+                
+                //validate social medias
+<span class="nc bnc" id="L147" title="All 3 branches missed.">                switch (c.paSocMed.size()) {</span>
+                   case 0:
+<span class="nc" id="L149">                       c.addSocMed();</span>
+                   case 1:
+                       //check last row's social media if set
+<span class="nc bnc" id="L152" title="All 2 branches missed.">                       if (c.SocMed(c.paSocMed.size() - 1).getAccount().isEmpty()) {</span>
+<span class="nc" id="L153">                           poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L154">                           poJSON.put(&quot;message&quot;, &quot;Social Media must have a value.&quot;);</span>
+<span class="nc" id="L155">                           return poJSON;</span>
+                       }
+               }
+                    
+<span class="nc" id="L159">            } else {</span>
+                
+<span class="nc" id="L161">                c.poClient.setLastName(&quot;&quot;);</span>
+<span class="nc" id="L162">                c.poClient.setFirstName(&quot;&quot;);</span>
+<span class="nc" id="L163">                c.poClient.setMiddleName(&quot;&quot;);</span>
+<span class="nc" id="L164">                c.poClient.setSuffixName(&quot;&quot;);</span>
+
+                //check company name
+<span class="nc bnc" id="L167" title="All 2 branches missed.">                if (c.poClient.getCompanyName().isEmpty()) {</span>
+<span class="nc" id="L168">                    poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L169">                    poJSON.put(&quot;message&quot;, &quot;Company name must not be empty.&quot;);</span>
+<span class="nc" id="L170">                    return poJSON;</span>
+                }
+                
+                //check category paramter value
+<span class="nc bnc" id="L174" title="All 4 branches missed.">                if (c.getCategory() == null || c.getCategory().isEmpty()) {</span>
+<span class="nc" id="L175">                    poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L176">                    poJSON.put(&quot;message&quot;, &quot;Invalid category code!&quot;);</span>
+<span class="nc" id="L177">                    return poJSON;</span>
+                }
+                
+                //remove empty contact person
+<span class="nc bnc" id="L181" title="All 2 branches missed.">                if(c.paContact.size() &gt; 0){</span>
+<span class="nc bnc" id="L182" title="All 2 branches missed.">                    if (c.paContact.get(c.paContact.size() - 1).getContactPersonName().isEmpty() &amp;&amp;</span>
+<span class="nc bnc" id="L183" title="All 2 branches missed.">                            c.paContact.get(c.paContact.size() - 1).getMobileNo().isEmpty() &amp;&amp;</span>
+<span class="nc bnc" id="L184" title="All 2 branches missed.">                            c.paContact.size() &gt; 1) {</span>
+<span class="nc" id="L185">                        c.paContact.remove(c.paContact.size() - 1);</span>
+                    }
+                    
+                    //check last row's full name and mobile no if set
+<span class="nc bnc" id="L189" title="All 2 branches missed.">                    if (c.InstiContact(c.paContact.size() - 1).getContactPersonName().isEmpty() &amp;&amp;</span>
+<span class="nc bnc" id="L190" title="All 2 branches missed.">                            c.InstiContact(c.paContact.size() - 1).getMobileNo().isEmpty()) {</span>
+<span class="nc" id="L191">                        poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L192">                        poJSON.put(&quot;message&quot;, &quot;Contact person name and mobile number must have a value.&quot;);</span>
+<span class="nc" id="L193">                        return poJSON;</span>
+                    }
+
+                    //check last row's full name if set
+<span class="nc bnc" id="L197" title="All 2 branches missed.">                    if (c.InstiContact(c.paContact.size() - 1).getsRoleIDxx().isEmpty()) {</span>
+<span class="nc" id="L198">                        poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L199">                        poJSON.put(&quot;message&quot;, &quot;Contact person role must have a value.&quot;);</span>
+<span class="nc" id="L200">                        return poJSON;</span>
+                    }
+                } else {
+<span class="nc" id="L203">                    poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L204">                    poJSON.put(&quot;message&quot;, &quot;Please add atleast one primary contact!&quot;);</span>
+<span class="nc" id="L205">                    return poJSON;</span>
+                }
+            }
+
+<span class="nc bnc" id="L209" title="All 2 branches missed.">            if (&quot;error&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L210">                return poJSON;</span>
+            }
+            
+            //Check Duplicate
+            //Added by Arsiela 05-26-2026 09:30 AM
+<span class="nc" id="L215">            poJSON = c.checkExistingCompanyName();</span>
+<span class="nc bnc" id="L216" title="All 2 branches missed.">            if (&quot;error&quot;.equals((String) poJSON.get(&quot;result&quot;))){</span>
+<span class="nc" id="L217">                return poJSON;</span>
+            }
+            
+<span class="nc" id="L220">            poJSON = c.checkExistingAddress();</span>
+<span class="nc bnc" id="L221" title="All 2 branches missed.">            if (&quot;error&quot;.equals((String) poJSON.get(&quot;result&quot;))){</span>
+<span class="nc" id="L222">                return poJSON;</span>
+            }
+            
+<span class="nc bnc" id="L225" title="All 2 branches missed.">            if(ClientType.INDIVIDUAL.equals(c.poClient.getClientType())){</span>
+<span class="nc" id="L226">                poJSON = c.checkExistingContact();</span>
+<span class="nc bnc" id="L227" title="All 2 branches missed.">                if (&quot;error&quot;.equals((String) poJSON.get(&quot;result&quot;))){</span>
+<span class="nc" id="L228">                    return poJSON;</span>
+                }
+
+<span class="nc" id="L231">                poJSON = c.checkExistingEmail();</span>
+<span class="nc bnc" id="L232" title="All 2 branches missed.">                if (&quot;error&quot;.equals((String) poJSON.get(&quot;result&quot;))){</span>
+<span class="nc" id="L233">                    return poJSON;</span>
+                }
+
+<span class="nc" id="L236">                poJSON = c.checkExistingSocMed();</span>
+<span class="nc bnc" id="L237" title="All 2 branches missed.">                if (&quot;error&quot;.equals((String) poJSON.get(&quot;result&quot;))){</span>
+<span class="nc" id="L238">                    return poJSON;</span>
+                }
+<span class="nc bnc" id="L240" title="All 2 branches missed.">            } else if (ClientType.INSTITUTION.equals(c.poClient.getClientType())){</span>
+<span class="nc" id="L241">                poJSON = c.checkExistingContactPerson(&quot;&quot;);</span>
+<span class="nc bnc" id="L242" title="All 2 branches missed.">                if (&quot;error&quot;.equals((String) poJSON.get(&quot;result&quot;))){</span>
+<span class="nc" id="L243">                    return poJSON;</span>
+                }
+            }
+
+<span class="nc" id="L247">            c.poClient.setModifyingId(app().Encrypt(app().getUserID()));</span>
+<span class="nc" id="L248">            c.poClient.setModifiedDate(app().getServerDate());</span>
+        }
+
+<span class="nc" id="L251">        poJSON = new JSONObject();</span>
+<span class="nc" id="L252">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+<span class="nc" id="L253">        return poJSON;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

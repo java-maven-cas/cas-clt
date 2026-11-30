@@ -1,0 +1,369 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ClientDuplicateChecks.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">cas-clt</a> &gt; <a href="index.source.html" class="el_package">ph.com.guanzongroup.cas.clt.controller</a> &gt; <span class="el_source">ClientDuplicateChecks.java</span></div><h1>ClientDuplicateChecks.java</h1><pre class="source lang-java linenums">package ph.com.guanzongroup.cas.clt.controller;
+
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+import org.guanzon.appdriver.agent.ShowDialogFX;
+import org.guanzon.appdriver.agent.services.Parameter;
+import org.guanzon.appdriver.base.CommonUtils;
+import org.guanzon.appdriver.base.GuanzonException;
+import org.guanzon.appdriver.base.MiscUtil;
+import org.guanzon.appdriver.base.SQLUtil;
+import org.guanzon.appdriver.constant.ClientType;
+import org.guanzon.appdriver.constant.EditMode;
+import org.guanzon.appdriver.constant.Logical;
+import ph.com.guanzongroup.cas.clt.model.Model_Client_Address;
+import ph.com.guanzongroup.cas.clt.model.Model_Client_Employment;
+import ph.com.guanzongroup.cas.clt.model.Model_Client_Institution_Contact;
+import ph.com.guanzongroup.cas.clt.model.Model_Client_Mail;
+import ph.com.guanzongroup.cas.clt.model.Model_Client_Master;
+import ph.com.guanzongroup.cas.clt.model.Model_Client_Mobile;
+import ph.com.guanzongroup.cas.clt.model.Model_Client_Social_Media;
+import ph.com.guanzongroup.cas.clt.services.ClientControllers;
+import ph.com.guanzongroup.cas.clt.services.ClientModels;
+import ph.com.guanzongroup.cas.param.controller.Barangay;
+import ph.com.guanzongroup.cas.param.controller.Country;
+import ph.com.guanzongroup.cas.param.controller.Province;
+import ph.com.guanzongroup.cas.param.controller.TownCity;
+import ph.com.guanzongroup.cas.param.services.ParamControllers;
+import org.json.simple.JSONObject;
+
+/**
+ * The duplicate checks of the client entry (split out of ClientInfo; same code
+ * and messages): company / client name already on file, and repeated
+ * addresses, mobile numbers, e-mails, social media accounts and contact
+ * persons in the rows being entered. ClientInfo keeps the public methods and
+ * calls these.
+ */
+final class ClientDuplicateChecks {
+
+    private final ClientInfo c;
+    private JSONObject poJSON;
+
+<span class="fc" id="L46">    ClientDuplicateChecks(ClientInfo foOwner) {</span>
+<span class="fc" id="L47">        c = foOwner;</span>
+<span class="fc" id="L48">    }</span>
+
+    private org.guanzon.appdriver.base.GRiderCAS app() {
+<span class="fc" id="L51">        return c.app();</span>
+    }
+
+    private org.guanzon.appdriver.base.LogWrapper log() {
+<span class="fc" id="L55">        return c.log();</span>
+    }
+
+    /**
+     * Check Existing Company Name
+     * @return
+     * @throws SQLException
+     * @throws GuanzonException 
+     */
+    JSONObject checkExistingCompanyName() throws SQLException, GuanzonException{
+<span class="fc" id="L65">        poJSON = new JSONObject();</span>
+<span class="fc" id="L66">        String lsPTownAdd = &quot;&quot;;</span>
+<span class="fc" id="L67">        String lsPBrgyAdd = &quot;&quot;;</span>
+<span class="pc bpc" id="L68" title="1 of 2 branches missed.">        for(int lnCtr = 0; lnCtr &lt; c.getAddressCount(); lnCtr++){</span>
+<span class="pc bpc" id="L69" title="1 of 2 branches missed.">            if(c.Address(lnCtr).isPrimaryAddress()){</span>
+<span class="fc" id="L70">                lsPTownAdd = c.Address(lnCtr).getTownId();</span>
+<span class="fc" id="L71">                lsPBrgyAdd = c.Address(lnCtr).getBarangayId();</span>
+<span class="fc" id="L72">                break;</span>
+            }
+        }
+        
+<span class="fc" id="L76">        String lsSQL = &quot; SELECT &quot; +</span>
+                        &quot;a.sClientID &quot; +
+                        &quot;, a.cClientTp &quot; +
+                        &quot;, a.sCompnyNm xFullName &quot; +
+                        &quot;, a.cGenderCd &quot; +
+                        &quot;, a.cCvilStat &quot; +
+                        &quot;, a.sCitizenx &quot; +
+                        &quot;, a.dBirthDte &quot; +
+//                        &quot;, TRIM(CONCAT(a.sLastName, ', ', a.sFrstName, IF(a.sSuffixNm &lt;&gt; '', CONCAT(' ', a.sSuffixNm, ''), ''), ' ', a.sMiddName)) xFullName  &quot; +
+                        &quot;, TRIM(CONCAT(a.sLastName, ', ',a.sFrstName, &quot; +
+                        &quot;     CASE  &quot; +
+                        &quot;         WHEN a.sSuffixNm IS NOT NULL AND TRIM(a.sSuffixNm) &lt;&gt; ''  &quot; +
+                        &quot;         THEN CONCAT(' ', TRIM(a.sSuffixNm))  &quot; +
+                        &quot;         ELSE '' &quot; +
+                        &quot;     END, &quot; +
+                        &quot;     ' ', &quot; +
+                        &quot;     a.sMiddName &quot; +
+                        &quot;  )) AS xFullName &quot; +
+                        &quot;, IFNULL(b.sTownIDxx, '') xTownIDxx &quot; +
+                        &quot;, IFNULL(b.sBrgyIDxx, '') xBrgyIDxx &quot; +
+                        &quot;FROM Client_Master a &quot; +
+                        &quot;LEFT JOIN Client_Address b ON b.sClientID = a.sClientID AND b.cPrimaryx = '1' &quot;;
+<span class="fc" id="L98">        lsSQL = MiscUtil.addCondition(lsSQL, &quot; TRIM(a.sCompnyNm) LIKE &quot; + SQLUtil.toSQL(c.getModel().getCompanyName().trim())</span>
+<span class="fc" id="L99">                                                + &quot; AND a.sClientID != &quot; + SQLUtil.toSQL(c.getModel().getClientId())</span>
+                                                );
+        
+<span class="fc" id="L102">        String lsCondition = &quot;&quot;;</span>
+<span class="pc bpc" id="L103" title="4 of 8 branches missed.">        if(lsPTownAdd != null &amp;&amp; !&quot;&quot;.equals(lsPTownAdd) &amp;&amp; lsPBrgyAdd != null &amp;&amp; !&quot;&quot;.equals(lsPBrgyAdd)){</span>
+<span class="fc" id="L104">           lsCondition = &quot; AND b.sTownIDxx = &quot;  + SQLUtil.toSQL(lsPTownAdd) + &quot; AND b.sBrgyIDxx = &quot;  + SQLUtil.toSQL(lsPBrgyAdd);</span>
+        }
+        
+<span class="fc bfc" id="L107" title="All 2 branches covered.">        if(ClientType.INDIVIDUAL.equals(c.poClient.getClientType())){</span>
+            //fix 2026-11-27: added to the address condition (it replaced it, so the town / barangay was ignored)
+<span class="fc" id="L109">            lsCondition += &quot; AND a.dBirthDte = &quot;  + SQLUtil.toSQL(xsDateShort(c.getModel().getBirthDate()));</span>
+        } 
+        
+<span class="pc bpc" id="L112" title="2 of 4 branches missed.">        if(lsCondition != null &amp;&amp; !&quot;&quot;.equals(lsCondition)){</span>
+<span class="fc" id="L113">            lsSQL = lsSQL + lsCondition;</span>
+        }
+        
+<span class="fc" id="L116">        ResultSet loRS = app().executeQuery(lsSQL);</span>
+        try {
+<span class="pc bpc" id="L118" title="1 of 2 branches missed.">            if (MiscUtil.RecordCount(loRS) &gt; 0) {</span>
+<span class="nc bnc" id="L119" title="All 2 branches missed.">                if(loRS.next()){</span>
+<span class="nc bnc" id="L120" title="All 4 branches missed.">                    if(loRS.getString(&quot;sClientID&quot;) != null &amp;&amp; !&quot;&quot;.equals(loRS.getString(&quot;sClientID&quot;))){</span>
+<span class="nc" id="L121">                        poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc bnc" id="L122" title="All 2 branches missed.">                        if(ClientType.INDIVIDUAL.equals(c.poClient.getClientType())){</span>
+<span class="nc" id="L123">                            poJSON.put(&quot;message&quot;, &quot;Client name already exist.&quot;);</span>
+                        } else {
+<span class="nc" id="L125">                            poJSON.put(&quot;message&quot;, &quot;Company name already exist.&quot;);</span>
+                        }
+                    }
+                }
+            }
+<span class="fc" id="L130">            MiscUtil.close(loRS);</span>
+<span class="nc" id="L131">        } catch (SQLException e) {</span>
+            //fix 2026-11-27: a failed check was ignored and the save went on
+<span class="nc" id="L133">            return sqlError(e);</span>
+<span class="fc" id="L134">        }</span>
+<span class="fc" id="L135">        return poJSON;</span>
+    }
+
+    private static String xsDateShort(Date fdValue) {
+<span class="fc" id="L139">        SimpleDateFormat sdf = new SimpleDateFormat(&quot;yyyy-MM-dd&quot;);</span>
+<span class="fc" id="L140">        String date = sdf.format(fdValue);</span>
+<span class="fc" id="L141">        return date;</span>
+    }
+
+    JSONObject checkExistingAddress() throws SQLException, GuanzonException{
+<span class="nc" id="L145">        poJSON = new JSONObject();</span>
+<span class="nc" id="L146">        String lsValue = &quot;&quot;;</span>
+<span class="nc" id="L147">        List&lt;String&gt; laValue = new ArrayList&lt;&gt;();</span>
+<span class="nc bnc" id="L148" title="All 2 branches missed.">        for(int lnCtr = 0; lnCtr &lt; c.getAddressCount(); lnCtr++){</span>
+<span class="nc" id="L149">            lsValue = getFullAddress(lnCtr);</span>
+<span class="nc bnc" id="L150" title="All 4 branches missed.">            if(lsValue != null &amp;&amp; !&quot;&quot;.equals(lsValue)){</span>
+<span class="nc bnc" id="L151" title="All 2 branches missed.">                if(laValue.contains(lsValue)){</span>
+<span class="nc" id="L152">                    poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L153">                    poJSON.put(&quot;message&quot;, &quot;Duplicate address at row &quot; +(lnCtr+1)+&quot;.&quot;);</span>
+<span class="nc" id="L154">                    return poJSON;</span>
+                }
+<span class="nc" id="L156">                laValue.add(lsValue);</span>
+            }
+        }
+    
+<span class="nc" id="L160">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+<span class="nc" id="L161">        poJSON.put(&quot;message&quot;, &quot;success&quot;);</span>
+<span class="nc" id="L162">        return poJSON;</span>
+    }
+
+    String getFullAddress(int row) throws SQLException, GuanzonException{
+//        Address(row).getHouseNo() == null || Address(row).getHouseNo().isEmpty() ? &quot;&quot; : Address(row).getHouseNo() + &quot; &quot;
+//        + Address(row).getAddress() == null || Address(row).getAddress().isEmpty() ? &quot;&quot; : Address(row).getAddress() + &quot; &quot;
+//        + Address(row).Barangay().getBarangayName() == null || Address(row).Barangay().getBarangayName().isEmpty() ? &quot;&quot; : Address(row).Barangay().getBarangayName() + &quot; &quot;
+//        + Address(row).Town().getDescription() == null || Address(row).Town().getDescription().isEmpty() ? &quot;&quot; : Address(row).Town().getDescription() + &quot;, &quot;
+//        + Address(row).Town().Province().getDescription() == null || Address(row).Town().Province().getDescription().isEmpty() ? &quot;&quot; : Address(row).Town().Province().getDescription();
+
+<span class="nc bnc" id="L172" title="All 4 branches missed.">        String lsHouseNo = c.Address(row).getHouseNo() == null || c.Address(row).getHouseNo().isEmpty() ? &quot;&quot; : c.Address(row).getHouseNo();</span>
+<span class="nc bnc" id="L173" title="All 4 branches missed.">        String lsAddress = c.Address(row).getAddress() == null || c.Address(row).getAddress().isEmpty() ? &quot;&quot; : c.Address(row).getAddress();</span>
+<span class="nc bnc" id="L174" title="All 4 branches missed.">        String lsBrgy = c.Address(row).Barangay().getBarangayName() == null || c.Address(row).Barangay().getBarangayName().isEmpty() ? &quot;&quot; : c.Address(row).Barangay().getBarangayName();</span>
+<span class="nc bnc" id="L175" title="All 4 branches missed.">        String lsTown = c.Address(row).Town().getDescription() == null || c.Address(row).Town().getDescription().isEmpty() ? &quot;&quot; : c.Address(row).Town().getDescription();</span>
+<span class="nc bnc" id="L176" title="All 4 branches missed.">        String lsProvince = c.Address(row).Town().Province().getDescription() == null || c.Address(row).Town().Province().getDescription().isEmpty() ? &quot;&quot; : c.Address(row).Town().Province().getDescription();</span>
+        
+//        System.out.println(&quot;House no : &quot; + lsHouseNo);
+//        System.out.println(&quot;Address : &quot; + lsAddress);
+//        System.out.println(&quot;Brgy : &quot; + lsBrgy);
+//        System.out.println(&quot;Town : &quot; + lsTown);
+//        System.out.println(&quot;Province : &quot; + lsProvince);
+        
+<span class="nc" id="L184">        String lsFullAddress = &quot;&quot;;</span>
+<span class="nc bnc" id="L185" title="All 2 branches missed.">        if(!lsHouseNo.isEmpty()){</span>
+<span class="nc" id="L186">            lsFullAddress = lsHouseNo;</span>
+        }
+<span class="nc bnc" id="L188" title="All 2 branches missed.">        if(!lsAddress.isEmpty()){</span>
+<span class="nc bnc" id="L189" title="All 2 branches missed.">            if(!lsFullAddress.isEmpty()){</span>
+<span class="nc" id="L190">                lsFullAddress = lsFullAddress + &quot; &quot; + lsAddress;</span>
+            } else {
+<span class="nc" id="L192">                lsFullAddress = lsAddress;</span>
+            }
+        }
+<span class="nc bnc" id="L195" title="All 2 branches missed.">        if(!lsBrgy.isEmpty()){</span>
+<span class="nc bnc" id="L196" title="All 2 branches missed.">            if(!lsFullAddress.isEmpty()){</span>
+<span class="nc" id="L197">                lsFullAddress = lsFullAddress + &quot; &quot; + lsBrgy;</span>
+            } else {
+<span class="nc" id="L199">                lsFullAddress = lsBrgy;</span>
+            }
+        }
+<span class="nc bnc" id="L202" title="All 2 branches missed.">        if(!lsTown.isEmpty()){</span>
+<span class="nc bnc" id="L203" title="All 2 branches missed.">            if(!lsFullAddress.isEmpty()){</span>
+<span class="nc" id="L204">                lsFullAddress = lsFullAddress + &quot; &quot; + lsTown;</span>
+            } else {
+<span class="nc" id="L206">                lsFullAddress = lsTown;</span>
+            }
+        }
+<span class="nc bnc" id="L209" title="All 2 branches missed.">        if(!lsProvince.isEmpty()){</span>
+<span class="nc bnc" id="L210" title="All 2 branches missed.">            if(!lsFullAddress.isEmpty()){</span>
+<span class="nc" id="L211">                lsFullAddress = lsFullAddress + &quot;, &quot; + lsProvince;</span>
+            } else {
+<span class="nc" id="L213">                lsFullAddress = lsProvince;</span>
+            }
+        }
+        
+<span class="nc bnc" id="L217" title="All 2 branches missed.">        if(lsFullAddress == null){</span>
+<span class="nc" id="L218">            lsFullAddress = &quot;&quot;;</span>
+        } else {
+<span class="nc" id="L220">            lsFullAddress = lsFullAddress.trim();</span>
+        }
+<span class="nc" id="L222">        return lsFullAddress;</span>
+    }
+
+    JSONObject checkExistingContact() throws SQLException, GuanzonException{
+<span class="fc" id="L226">        poJSON = new JSONObject();</span>
+<span class="fc" id="L227">        String lsValue = &quot;&quot;;</span>
+<span class="fc" id="L228">        List&lt;String&gt; laValue = new ArrayList&lt;&gt;();</span>
+<span class="pc bpc" id="L229" title="1 of 2 branches missed.">        for(int lnCtr = 0; lnCtr &lt; c.getMobileCount(); lnCtr++){</span>
+<span class="fc" id="L230">            lsValue = c.Mobile(lnCtr).getMobileNo();</span>
+<span class="pc bpc" id="L231" title="1 of 4 branches missed.">            if(lsValue != null &amp;&amp; !&quot;&quot;.equals(lsValue)){</span>
+<span class="fc bfc" id="L232" title="All 2 branches covered.">                if(laValue.contains(lsValue)){</span>
+<span class="fc" id="L233">                    poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="fc" id="L234">                    poJSON.put(&quot;message&quot;, &quot;Duplicate contact number at row &quot; +(lnCtr+1)+&quot;.&quot;);</span>
+<span class="fc" id="L235">                    return poJSON;</span>
+                }
+<span class="fc" id="L237">                laValue.add(lsValue);</span>
+            }
+        }
+    
+<span class="nc" id="L241">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+<span class="nc" id="L242">        poJSON.put(&quot;message&quot;, &quot;success&quot;);</span>
+<span class="nc" id="L243">        return poJSON;</span>
+    }
+
+    JSONObject checkExistingEmail() throws SQLException, GuanzonException{
+<span class="fc" id="L247">        poJSON = new JSONObject();</span>
+<span class="fc" id="L248">        String lsValue = &quot;&quot;;</span>
+<span class="fc" id="L249">        List&lt;String&gt; laValue = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L250" title="All 2 branches covered.">        for(int lnCtr = 0; lnCtr &lt; c.getMailCount(); lnCtr++){</span>
+<span class="fc" id="L251">            lsValue = c.Mail(lnCtr).getMailAddress();</span>
+<span class="pc bpc" id="L252" title="2 of 4 branches missed.">            if(lsValue != null &amp;&amp; !&quot;&quot;.equals(lsValue)){</span>
+<span class="pc bpc" id="L253" title="1 of 2 branches missed.">                if(laValue.contains(lsValue)){</span>
+<span class="nc" id="L254">                    poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L255">                    poJSON.put(&quot;message&quot;, &quot;Duplicate email address at row &quot; +(lnCtr+1)+&quot;.&quot;);</span>
+<span class="nc" id="L256">                    return poJSON;</span>
+                }
+<span class="fc" id="L258">                laValue.add(lsValue);</span>
+            }
+        }
+    
+<span class="fc" id="L262">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+<span class="fc" id="L263">        poJSON.put(&quot;message&quot;, &quot;success&quot;);</span>
+<span class="fc" id="L264">        return poJSON;</span>
+    }
+
+    JSONObject checkExistingSocMed() throws SQLException, GuanzonException{
+<span class="nc" id="L268">        poJSON = new JSONObject();</span>
+<span class="nc" id="L269">        String lsValue = &quot;&quot;;</span>
+<span class="nc" id="L270">        List&lt;String&gt; laValue = new ArrayList&lt;&gt;();</span>
+<span class="nc bnc" id="L271" title="All 2 branches missed.">        for(int lnCtr = 0; lnCtr &lt; c.getSocMedCount(); lnCtr++){</span>
+<span class="nc" id="L272">            lsValue = c.SocMed(lnCtr).getAccount();</span>
+<span class="nc bnc" id="L273" title="All 4 branches missed.">            if(lsValue != null &amp;&amp; !&quot;&quot;.equals(lsValue)){</span>
+<span class="nc bnc" id="L274" title="All 2 branches missed.">                if(laValue.contains(lsValue)){</span>
+<span class="nc" id="L275">                    poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L276">                    poJSON.put(&quot;message&quot;, &quot;Duplicate social media account at row &quot; +(lnCtr+1)+&quot;.&quot;);</span>
+<span class="nc" id="L277">                    return poJSON;</span>
+                }
+<span class="nc" id="L279">                laValue.add(lsValue);</span>
+            }
+        }
+    
+<span class="nc" id="L283">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+<span class="nc" id="L284">        poJSON.put(&quot;message&quot;, &quot;success&quot;);</span>
+<span class="nc" id="L285">        return poJSON;</span>
+    }
+
+    JSONObject checkExistingContactPerson(String fsClientId) throws SQLException, GuanzonException{
+<span class="fc" id="L289">        poJSON = new JSONObject();</span>
+<span class="fc" id="L290">        String lsValue = &quot;&quot;;</span>
+<span class="fc" id="L291">        List&lt;String&gt; laValue = new ArrayList&lt;&gt;();</span>
+<span class="pc bpc" id="L292" title="2 of 4 branches missed.">        if(fsClientId != null &amp;&amp; !&quot;&quot;.equals(fsClientId)){</span>
+<span class="fc" id="L293">            laValue.add(fsClientId);</span>
+        }
+<span class="pc bpc" id="L295" title="1 of 2 branches missed.">        for(int lnCtr = 0; lnCtr &lt; c.getInstiContactCount(); lnCtr++){</span>
+<span class="fc" id="L296">            lsValue = c.InstiContact(lnCtr).getcCPrsonID();</span>
+<span class="pc bpc" id="L297" title="2 of 4 branches missed.">            if(lsValue != null &amp;&amp; !&quot;&quot;.equals(lsValue)){</span>
+<span class="pc bpc" id="L298" title="1 of 2 branches missed.">                if(laValue.contains(lsValue)){</span>
+<span class="fc" id="L299">                    poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="pc bpc" id="L300" title="2 of 4 branches missed.">                    if(fsClientId != null &amp;&amp; !&quot;&quot;.equals(fsClientId)){</span>
+<span class="fc" id="L301">                        poJSON.put(&quot;message&quot;, &quot;Contact person already exist at row &quot; +(lnCtr+1)+&quot;.&quot;);</span>
+                    } else {
+<span class="nc" id="L303">                        poJSON.put(&quot;message&quot;, &quot;Duplicate contact person at row &quot; +(lnCtr+1)+&quot;.&quot;);</span>
+                    }
+<span class="fc" id="L305">                    return poJSON;</span>
+                }
+<span class="nc" id="L307">                laValue.add(lsValue);</span>
+            }
+        }
+    
+<span class="nc" id="L311">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+<span class="nc" id="L312">        poJSON.put(&quot;message&quot;, &quot;success&quot;);</span>
+<span class="nc" id="L313">        return poJSON;</span>
+    }
+
+    JSONObject checkExistingCPSupplier(String fsClientId) throws SQLException, GuanzonException{
+<span class="fc" id="L317">        poJSON = new JSONObject();</span>
+        //fix 2026-11-27: started false and was never set true, so every contact person was refused
+<span class="fc" id="L319">        boolean lbSuccess = true;</span>
+<span class="fc" id="L320">        Model_Client_Master loClient = new ClientModels(app()).ClientMaster();</span>
+<span class="fc" id="L321">        Model_Client_Institution_Contact loObj = new ClientModels(app()).ClientInstitutionContact();</span>
+<span class="fc" id="L322">        loObj.initialize();</span>
+<span class="fc" id="L323">        String lsSQL = MiscUtil.addCondition(MiscUtil.makeSelect(loObj), &quot; cCPrsonID = &quot; + SQLUtil.toSQL(fsClientId)</span>
+<span class="fc" id="L324">                                                + &quot; AND sClientID != &quot; + SQLUtil.toSQL(c.getModel().getClientId())</span>
+                                                );
+        
+<span class="fc" id="L327">        ResultSet loRS = app().executeQuery(lsSQL);</span>
+        try {
+<span class="fc bfc" id="L329" title="All 2 branches covered.">            if (MiscUtil.RecordCount(loRS) &gt; 0) {</span>
+<span class="pc bpc" id="L330" title="1 of 2 branches missed.">                if(loRS.next()){</span>
+<span class="pc bpc" id="L331" title="2 of 4 branches missed.">                    if(loRS.getString(&quot;sClientID&quot;) != null &amp;&amp; !&quot;&quot;.equals(loRS.getString(&quot;sClientID&quot;))){</span>
+<span class="fc" id="L332">                        loClient.initialize();</span>
+<span class="fc" id="L333">                        loClient.openRecord(loRS.getString(&quot;sClientID&quot;));</span>
+<span class="fc" id="L334">                        lbSuccess = false;</span>
+                    }
+                }
+            }
+<span class="fc" id="L338">            MiscUtil.close(loRS);</span>
+<span class="fc" id="L339">        } catch (SQLException e) {</span>
+            //fix 2026-11-27: a failed check now stops instead of passing
+<span class="fc" id="L341">            return sqlError(e);</span>
+<span class="fc" id="L342">        }</span>
+<span class="fc bfc" id="L343" title="All 2 branches covered.">        if(lbSuccess){</span>
+<span class="fc" id="L344">            poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+<span class="fc" id="L345">            poJSON.put(&quot;message&quot;, &quot;success&quot;);</span>
+        } else {
+<span class="fc" id="L347">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="pc bpc" id="L348" title="1 of 2 branches missed.">            if(loClient.getEditMode() == EditMode.READY){</span>
+<span class="fc" id="L349">                poJSON.put(&quot;message&quot;, &quot;Select contact person already connected to the supplier.\n&quot;</span>
+<span class="fc" id="L350">                                        + &quot;&lt;&quot; + loClient.getCompanyName() + &quot;&gt; Contact system administrator for assistance.&quot;);</span>
+            } else { 
+<span class="nc" id="L352">                poJSON.put(&quot;message&quot;, &quot;Select contact person already connected to the supplier&quot;);</span>
+            }
+        }
+<span class="fc" id="L355">        return poJSON;</span>
+    }
+
+    @SuppressWarnings(&quot;unchecked&quot;)
+    private JSONObject sqlError(SQLException foError) {
+<span class="pc bpc" id="L360" title="1 of 2 branches missed.">        if (log() != null) {</span>
+<span class="nc" id="L361">            log().severe(foError.getMessage());</span>
+        }
+<span class="fc" id="L363">        poJSON = new JSONObject();</span>
+<span class="fc" id="L364">        poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="fc" id="L365">        poJSON.put(&quot;message&quot;, foError.getMessage());</span>
+<span class="fc" id="L366">        return poJSON;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

@@ -1,0 +1,307 @@
+* {
+    -fx-primary-color: #F88222;
+    -fx-secondary-color: #F88222;
+    -fx-light-grey-color: gray;
+
+    -fx-focus-color: -fx-secondary-color;
+    -c-fg: #222222;       /* For Custom checkbox */
+    -c-border: #cccccc;   /* For Custom checkbox */
+    -material-design-color: #77797A;
+    -material-design-color-transparent-24: transparent;
+
+}
+
+.table-view{
+   -fx-background-color: transparent;;
+}
+
+.table-view:focused{
+    -fx-background-color: transparent;
+}
+
+.table-view .column-header-background{
+    -fx-background-color: -fx-table-cell-border-color, #c9c6b8;
+}
+
+.table-view .column-header-background .label{
+    -fx-background-color: transparent;
+    -fx-text-fill: #000000;
+}
+
+.table-view .filler, .table-view .column-header {
+    -fx-background-color: transparent;
+    -fx-size: 23px;
+}
+
+.table-view .table-cell{
+    -fx-text-fill: black;
+    -fx-font-size: 12px;
+    -fx-font-weight: 300;
+    -fx-font-family: 'Open Sans','Helvetica Neue', Arial,sans-serif;
+}
+.table-row-cell{
+    -fx-background-color: -fx-table-cell-border-color, #f4f4f4;
+    -fx-padding: 0.0em;
+    -fx-cell-size: 23px;
+}
+
+.table-row-cell:odd{
+    -fx-background-color: -fx-table-cell-border-color, #e9e9e9;
+    -fx-padding: 0.0em; 
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #b4ccee;
+    -fx-background-insets: 0;
+    -fx-background-radius: 1;
+}
+
+.table-view > .virtual-flow > .scroll-bar:vertical,
+.table-view > .virtual-flow > .scroll-bar:vertical > .track,
+.table-view > .virtual-flow > .scroll-bar:vertical > .track-background, 
+.table-view > .virtual-flow > .scroll-bar:horizontal,
+.table-view > .virtual-flow > .scroll-bar:horizontal > .track,
+.table-view > .virtual-flow > .scroll-bar:horizontal > .track-background {
+    -fx-background-color: transparent;
+}
+
+#btnExit{
+    -fx-border-width: 0px 0px 0px 5px;
+    -fx-border-radius: 0px;
+    -fx-background-radius: 0px;
+    -fx-background-color: #293955;
+}
+
+#glyphExit{
+    -fx-fill: #929292;
+}
+
+#btnExit:hover #glyphExit{
+    -fx-fill: #ffffff;
+}
+
+#anchorHeader{
+    -fx-background-color: #293955;
+    -fx-background-radius: 5 5 0 0;
+}
+
+#anchorTop{
+    -fx-background-color: #c4cdda;
+}
+
+#anchorBody{
+    -fx-background-color: #c4cdda;
+    -fx-background-radius: 0 0 5 5;
+    -fx-border: 5 5 5 5;
+}
+
+
+#AnchorPane #StackPane #BorderPane{
+    -fx-background-color: transparent;
+    -fx-background-radius: 5 5 0 0;
+}
+
+/* Default TextField style */
+/*.text-field{
+    -fx-pref-height: 25px;            Preferred height 
+    -fx-background-color: #ffffff;    Light gray background 
+    -fx-background-radius: 5;         Rounded corners 
+    -fx-border-color: #cccccc;        Light gray border 
+    -fx-border-radius: 5;             Match background radius 
+    -fx-font-size: 12px;              Font size 
+    -fx-text-fill: #333333;           Dark gray text color 
+}*/
+
+/*.text-field-Id{
+    -fx-font-weight: bold;
+    -fx-pref-height: 25px;            Preferred height 
+    -fx-background-color: #ffffff;    Light gray background 
+    -fx-background-radius: 5;         Rounded corners 
+    -fx-border-color: #cccccc;        Light gray border 
+    -fx-border-radius: 5;             Match background radius 
+    -fx-font-size: 12px;              Font size 
+    -fx-text-fill: #333333;           Dark gray text color 
+}*/
+
+/* Focused TextField style */
+/*.text-field:focused {
+    -fx-background-color: #ffffff;   White background 
+      Blue border 
+    -fx-border-width: 1;             Thicker border when focused 
+}
+
+ Disabled TextField style 
+.text-field:disabled {
+    -fx-background-color: #f0f0f0;   Light gray background 
+    -fx-border-color: #cccccc;       Gray border 
+    -fx-text-fill: #a6a6a6;          Light gray text color 
+}*/
+
+/* Error state (use in combination with a style class like "error") */
+/*.text-field.error {
+    -fx-background-color: #ffe6e6;   Light red background 
+    -fx-border-color: #ff0000;       Red border 
+    -fx-border-width: 2;             Thicker border 
+    -fx-text-fill: #ff0000;          Red text color 
+}
+
+ Placeholder (prompt text) style 
+.text-field .text {
+    -fx-fill: #aaaaaa;               Gray placeholder text color 
+    -fx-font-style: italic;          Italic placeholder text 
+}*/
+
+.text-field .text {
+    -fx-fill: #aaaaaa;              
+    -fx-font-style: italic;          
+}
+.text-field:disabled {
+    -fx-background-color: #f0f0f0;  
+    -fx-border-color: #cccccc;     
+    -fx-text-fill: #a6a6a6;        
+}
+
+.text-field:disabled {
+    -fx-background-color: #f7f7f7;     
+}
+
+/*.text-field:focused {
+    -fx-background-color: #ffffff;   
+    -fx-border-color: #0078d7;        
+    -fx-border-width: 1;    
+     -fx-border-radius: 3;  
+}*/
+
+.text-area{
+    -fx-pref-height: 50;           /* Preferred height */
+    -fx-background-color: #ffffff;   /* Light gray background */
+    -fx-background-radius: 5;        /* Rounded corners */
+    -fx-border-color: #cccccc;       /* Light gray border */
+    -fx-border-radius: 5;            /* Match background radius */
+    -fx-font-size: 12px;             /* Font size */
+    -fx-text-fill: #333333;          /* Dark gray text color */
+}
+
+.text-area:focused {
+    -fx-background-color: #ffffff;  /* White background */
+    -fx-border-color: #0078d7;      /* Blue border */
+    -fx-border-width: 2;            /* Thicker border when focused */
+}
+
+.text-area:disabled {
+    -fx-background-color: #f0f0f0;  /* Light gray background */
+    -fx-border-color: #cccccc;      /* Gray border */
+    -fx-text-fill: #a6a6a6;         /* Light gray text color */
+}
+
+.text-area.error {
+    -fx-background-color: #ffe6e6;  /* Light red background */
+    -fx-border-color: #ff0000;      /* Red border */
+    -fx-border-width: 2;            /* Thicker border */
+    -fx-text-fill: #ff0000;         /* Red text color */
+}
+
+.text-area .text {
+    -fx-fill: #aaaaaa;              /* Gray placeholder text color */
+    -fx-font-style: italic;         /* Italic placeholder text */
+}
+
+.label{
+    -fx-font-family: "SansSerif";
+    -fx-font-size: 12px;
+    -fx-text-fill: #000000; /* Optional: Dark gray text color */
+}
+
+.label-header{
+    -fx-font-weight: bold;
+    -fx-font-family: "SansSerif";
+    -fx-font-size: 14px;
+    -fx-text-fill: #ffffff; /* Optional: Dark gray text color */
+}
+
+.label-new{
+    -fx-font-family: "SansSerif";
+    -fx-font-size: 12px;
+    -fx-text-fill: #00ff1b; /* Optional: Dark gray text color */
+}
+
+.date-picker{
+    -fx-pref-height: 25px;           /* Preferred height */
+    -fx-background-color: #ffffff;   /* Light gray background */
+    -fx-background-radius: 5;        /* Rounded corners */
+    -fx-border-color: #cccccc;       /* Light gray border */
+    -fx-border-radius: 5;            /* Match background radius */
+    -fx-font-size: 12px;             /* Font size */
+    -fx-text-fill: #333333;          /* Dark gray text color */
+}
+
+.combo-box{
+    -fx-pref-height: 25px;           /* Preferred height */
+    -fx-background-color: #ffffff;   /* Light gray background */
+    -fx-background-radius: 5;        /* Rounded corners */
+    -fx-border-color: #cccccc;       /* Light gray border */
+    -fx-border-radius: 5;            /* Match background radius */
+    -fx-font-size: 12px;             /* Font size */
+    -fx-text-fill: #333333;          /* Dark gray text color */
+}
+
+.check-box{
+    -fx-pref-height: 25px;           /* Preferred height */
+    -fx-font-size: 12px;             /* Font size */
+    -fx-text-fill: #333333;          /* Dark gray text color */
+}
+.check-box > .box > .mark {
+    -fx-background-color: null;
+    -fx-padding: 0.416667em 0.416667em 0.5em 0.5em; /* 5 5 6 6 */
+    -fx-shape: "M-0.25,6.083c0.843-0.758,4.583,4.833,5.75,4.833S14.5-1.5,15.917-0.917c1.292,0.532-8.75,17.083-10.5,17.083C3,16.167-1.083,6.833-0.25,6.083z";
+}
+
+.check-box > .box > .mark {
+    -fx-background-color: null;
+    -fx-padding: 0.45em;
+    -fx-scale-x: 1.1;
+    -fx-scale-y: 0.8;
+    -fx-shape: "M9.998,13.946L22.473,1.457L26.035,5.016L10.012,21.055L0.618,11.688L4.178,8.127L9.998,13.946Z";
+    -fx-fill: white;
+}
+.check-box:selected > .box > .mark {
+    -fx-background-color: white;
+}
+.check-box > .box {
+    -fx-background-color: white;
+    -fx-background-insets: 0;
+    -fx-border-color: #0000008a;
+    -fx-border-width: 1px;
+    -fx-border-radius: 2px;
+    -fx-padding: 0.083333em; /* 1px */
+    -fx-alignment: CENTER;
+    -fx-content-display: LEFT;
+}
+
+.check-box:selected > .box {
+    -fx-background-color: -material-design-color;
+    -fx-background-radius: 2px;
+    -fx-background-insets: 0;
+    -fx-border-color: transparent;
+}
+
+
+.check-box:hover  {
+    -fx-cursor: hand;
+}
+
+/* Default cursor when checkbox is disabled (even if hovered) */
+.check-box:disabled:hover {
+    -fx-cursor: default;
+}
+
+.check-box:disabled {
+    -fx-opacity: 1.0;
+    -fx-cursor: default;
+}
+.check-box:selected > .box {
+    -fx-background-color: -material-design-color-transparent-24, -material-design-color;
+    -fx-background-insets: -5, 0;
+    -fx-background-radius: 1024, 2px;
+    -fx-border-color: transparent;
+}

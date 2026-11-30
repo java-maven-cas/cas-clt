@@ -1,0 +1,266 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Model_Client_Institution_Contact.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">cas-clt</a> &gt; <a href="index.source.html" class="el_package">ph.com.guanzongroup.cas.clt.model</a> &gt; <span class="el_source">Model_Client_Institution_Contact.java</span></div><h1>Model_Client_Institution_Contact.java</h1><pre class="source lang-java linenums">package ph.com.guanzongroup.cas.clt.model;
+
+import java.sql.SQLException;
+import java.util.Date;
+import org.guanzon.appdriver.agent.services.Model;
+import org.guanzon.appdriver.base.GuanzonException;
+import org.guanzon.appdriver.base.MiscUtil;
+import org.guanzon.appdriver.constant.EditMode;
+import org.guanzon.appdriver.constant.Logical;
+import org.guanzon.appdriver.agent.services.ReferenceCache;
+import org.guanzon.appdriver.constant.RecordStatus;
+import org.json.simple.JSONObject;
+
+<span class="fc" id="L14">public class Model_Client_Institution_Contact extends Model{</span>
+    
+    Model_Client_Master poClient;
+    Model_Corporate_Role poRole;
+    
+    @Override
+    public void initialize() {
+        try {
+<span class="nc" id="L22">            poEntity = MiscUtil.xml2ResultSet(System.getProperty(&quot;sys.default.path.metadata&quot;) + XML, getTable());</span>
+            
+<span class="nc" id="L24">            poEntity.last();</span>
+<span class="nc" id="L25">            poEntity.moveToInsertRow();</span>
+
+<span class="nc" id="L27">            MiscUtil.initRowSet(poEntity);</span>
+            
+            //assign default values
+<span class="nc" id="L30">            poEntity.updateString(&quot;cPayeexxx&quot;, Logical.NO);</span>
+<span class="nc" id="L31">            poEntity.updateString(&quot;cPrimaryx&quot;, Logical.NO);</span>
+<span class="nc" id="L32">            poEntity.updateString(&quot;cRecdStat&quot;, RecordStatus.ACTIVE);</span>
+            //end - assign default values
+
+<span class="nc" id="L35">            poEntity.insertRow();</span>
+<span class="nc" id="L36">            poEntity.moveToCurrentRow();</span>
+
+<span class="nc" id="L38">            poEntity.absolute(1);</span>
+
+<span class="nc" id="L40">            ID = poEntity.getMetaData().getColumnLabel(1);</span>
+            
+            //poClient/poRole are intentionally NOT constructed here - see the matching accessor
+            //methods below, which build each lazily on first access so opening this record never
+            //touches those tables.
+            
+<span class="nc" id="L46">            pnEditMode = EditMode.UNKNOWN;</span>
+<span class="nc" id="L47">        } catch (SQLException e) {</span>
+<span class="nc" id="L48">            logwrapr.severe(e.getMessage());</span>
+<span class="nc" id="L49">            System.exit(1);</span>
+<span class="nc" id="L50">        }</span>
+<span class="nc" id="L51">    }</span>
+        
+    public JSONObject setContactPId(String contactPersionId){
+<span class="nc" id="L54">        return setValue(&quot;sContctID&quot;, contactPersionId);</span>
+    }
+
+    public String getContactPId(){
+<span class="nc" id="L58">        return (String) getValue(&quot;sContctID&quot;);</span>
+    }
+    
+    public JSONObject setClientId(String clientId){
+<span class="nc" id="L62">        return setValue(&quot;sClientID&quot;, clientId);</span>
+    }
+
+    public String getClientId(){
+<span class="nc" id="L66">        return (String) getValue(&quot;sClientID&quot;);</span>
+    }
+    
+    public JSONObject setcCPrsonID(String cCPrsonID){
+<span class="nc" id="L70">        return setValue(&quot;cCPrsonID&quot;, cCPrsonID);</span>
+    }
+
+    public String getcCPrsonID(){
+<span class="nc" id="L74">        return (String) getValue(&quot;cCPrsonID&quot;);</span>
+    }
+    
+    public JSONObject setCategoryCode(String categoryCode){
+<span class="nc" id="L78">        return setValue(&quot;sCategrCd&quot;, categoryCode);</span>
+    }
+
+    public String getCategoryCode(){
+<span class="nc" id="L82">        return (String) getValue(&quot;sCategrCd&quot;);</span>
+    }
+    
+    public JSONObject setcPayeexxx(String cPayeexxx){
+<span class="nc" id="L86">        return setValue(&quot;cPayeexxx&quot;, cPayeexxx);</span>
+    }
+
+    public String getcPayeexxx(){
+<span class="nc" id="L90">        return (String) getValue(&quot;cPayeexxx&quot;);</span>
+    }
+    
+    public JSONObject setContactPersonName(String contactPersonName){
+<span class="nc" id="L94">        return setValue(&quot;sCPerson1&quot;, contactPersonName);</span>
+    }
+
+    public String getContactPersonName(){
+<span class="nc" id="L98">        return (String) getValue(&quot;sCPerson1&quot;);</span>
+    }
+    
+    public JSONObject setContactJobTitle(String sJobTitle){
+<span class="nc" id="L102">        return setValue(&quot;sJobTitle&quot;, sJobTitle);</span>
+    }
+
+    public String getContactJobTitle(){
+<span class="nc" id="L106">        return (String) getValue(&quot;sJobTitle&quot;);</span>
+    }
+    
+    public JSONObject setsDeprtmnt(String sDeprtmnt){
+<span class="nc" id="L110">        return setValue(&quot;sDeprtmnt&quot;, sDeprtmnt);</span>
+    }
+
+    public String getsDeprtmnt(){
+<span class="nc" id="L114">        return (String) getValue(&quot;sDeprtmnt&quot;);</span>
+    }
+    
+    public JSONObject setContactPersonPosition(String contactPersonPosition){
+<span class="nc" id="L118">        return setValue(&quot;sCPPosit1&quot;, contactPersonPosition);</span>
+    }
+
+    public String getContactPersonPosition(){
+<span class="nc" id="L122">        return (String) getValue(&quot;sCPPosit1&quot;);</span>
+    }
+    
+    public JSONObject setsRoleIDxx(String sRoleIDxx){
+<span class="nc" id="L126">        return setValue(&quot;sRoleIDxx&quot;, sRoleIDxx);</span>
+    }
+
+    public String getsRoleIDxx(){
+<span class="nc" id="L130">        return (String) getValue(&quot;sRoleIDxx&quot;);</span>
+    }
+    
+    public JSONObject setMobileNo(String mobileNo){
+<span class="nc" id="L134">        return setValue(&quot;sMobileNo&quot;, mobileNo);</span>
+    }
+
+    public String getMobileNo(){
+<span class="nc" id="L138">        return (String) getValue(&quot;sMobileNo&quot;);</span>
+    }
+    
+    public JSONObject setLandlineNo(String landlineNo){
+<span class="nc" id="L142">        return setValue(&quot;sTelNoxxx&quot;, landlineNo);</span>
+    }
+
+    public String getLandlineNo(){
+<span class="nc" id="L146">        return (String) getValue(&quot;sTelNoxxx&quot;);</span>
+    }
+    
+    public JSONObject setFaxNo(String faxMachineNo){
+<span class="nc" id="L150">        return setValue(&quot;sFaxNoxxx&quot;, faxMachineNo);</span>
+    }
+
+    public String getFaxNo(){
+<span class="nc" id="L154">        return (String) getValue(&quot;sFaxNoxxx&quot;);</span>
+    }
+    
+    public JSONObject setMailAddress(String emailAddress){
+<span class="nc" id="L158">        return setValue(&quot;sEMailAdd&quot;, emailAddress);</span>
+    }
+
+    public String getMailAddress(){
+<span class="nc" id="L162">        return (String) getValue(&quot;sEMailAdd&quot;);</span>
+    }
+    
+    public JSONObject setSocMedAccount1(String socialMediaAccount){
+<span class="nc" id="L166">        return setValue(&quot;sAccount1&quot;, socialMediaAccount);</span>
+    }
+
+    public String getSocMedAccount1(){
+<span class="nc" id="L170">        return (String) getValue(&quot;sAccount1&quot;);</span>
+    }
+    
+    public JSONObject setSocMedAccount2(String socialMediaAccount){
+<span class="nc" id="L174">        return setValue(&quot;sAccount2&quot;, socialMediaAccount);</span>
+    }
+
+    public String getSocMedAccount2(){
+<span class="nc" id="L178">        return (String) getValue(&quot;sAccount2&quot;);</span>
+    }
+    
+    public JSONObject setSocMedAccount3(String socialMediaAccount){
+<span class="nc" id="L182">        return setValue(&quot;sAccount3&quot;, socialMediaAccount);</span>
+    }
+
+    public String getSocMedAccount3(){
+<span class="nc" id="L186">        return (String) getValue(&quot;sAccount3&quot;);</span>
+    }
+    
+    public JSONObject setRemarks(String remarks){
+<span class="nc" id="L190">        return setValue(&quot;sRemarksx&quot;, remarks);</span>
+    }
+
+    public String getRemarks(){
+<span class="nc" id="L194">        return (String) getValue(&quot;sRemarksx&quot;);</span>
+    }
+
+    public JSONObject isPrimaryContactPersion(boolean isPrimaryContactPersion){
+<span class="nc bnc" id="L198" title="All 2 branches missed.">        return setValue(&quot;cPrimaryx&quot;, isPrimaryContactPersion ? &quot;1&quot; : &quot;0&quot;);</span>
+    }
+
+    public boolean isPrimaryContactPersion(){
+<span class="nc" id="L202">        return ((String) getValue(&quot;cPrimaryx&quot;)).equals(&quot;1&quot;);</span>
+    }
+    
+    public JSONObject setRecordStatus(String recordStatus){
+<span class="nc" id="L206">        return setValue(&quot;cRecdStat&quot;, recordStatus);</span>
+    }
+       
+    public String getRecordStatus(){
+<span class="nc" id="L210">        return (String) getValue(&quot;cRecdStat&quot;);</span>
+    }
+       
+    public JSONObject setModifiedDate(Date modifiedDate){
+<span class="nc" id="L214">        return setValue(&quot;dModified&quot;, modifiedDate);</span>
+    }
+    
+    public Date getModifiedDate(){
+<span class="nc" id="L218">        return (Date) getValue(&quot;dModified&quot;);</span>
+    }
+    
+    @Override
+    public String getNextCode(){
+<span class="nc" id="L223">        return MiscUtil.getNextCode(getTable(), ID, true, poGRider.getGConnection().getConnection(), poGRider.getBranchCode()); </span>
+    }
+    
+    public Model_Client_Master Client() throws SQLException, GuanzonException{
+        //No FK-driven fetch logic exists for this accessor today (it never called openRecord()
+        //even before this change) - only its construction is made lazy here, since there is
+        //nothing to cache.
+<span class="nc bnc" id="L230" title="All 2 branches missed.">        if (poClient == null) {</span>
+<span class="nc" id="L231">            poClient = new Model_Client_Master();</span>
+<span class="nc" id="L232">            poClient.setApplicationDriver(poGRider);</span>
+<span class="nc" id="L233">            poClient.setXML(&quot;Model_Client_Master&quot;);</span>
+<span class="nc" id="L234">            poClient.setTableName(&quot;Client_Master&quot;);</span>
+<span class="nc" id="L235">            poClient.initialize();</span>
+        }
+<span class="nc" id="L237">        return poClient;</span>
+    }
+
+    public Model_Corporate_Role ContactRole() throws SQLException, GuanzonException{
+<span class="nc bnc" id="L241" title="All 2 branches missed.">        if (poRole == null) {</span>
+<span class="nc" id="L242">            poRole = new Model_Corporate_Role();</span>
+<span class="nc" id="L243">            poRole.setApplicationDriver(poGRider);</span>
+<span class="nc" id="L244">            poRole.setXML(&quot;Model_Corporate_Role&quot;);</span>
+<span class="nc" id="L245">            poRole.setTableName(&quot;Corporate_Role&quot;);</span>
+<span class="nc" id="L246">            poRole.initialize();</span>
+        }
+
+<span class="nc" id="L249">        String roleId = (String) getValue(&quot;sRoleIDxx&quot;);</span>
+
+<span class="nc bnc" id="L251" title="All 2 branches missed.">        if (!&quot;&quot;.equals(roleId)) {</span>
+<span class="nc bnc" id="L252" title="All 2 branches missed.">            if (ReferenceCache.tryLoad(&quot;Corporate_Role&quot;, roleId, this.poRole)) {</span>
+<span class="nc" id="L253">                return this.poRole;</span>
+            }
+
+<span class="nc" id="L256">            this.poJSON = this.poRole.openRecord(roleId);</span>
+<span class="nc bnc" id="L257" title="All 2 branches missed.">            if (&quot;success&quot;.equals(this.poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L258">                ReferenceCache.store(&quot;Corporate_Role&quot;, roleId, this.poRole);</span>
+<span class="nc" id="L259">                return this.poRole;</span>
+            }
+<span class="nc" id="L261">            return poRole;</span>
+        }
+<span class="nc" id="L263">        return poRole;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

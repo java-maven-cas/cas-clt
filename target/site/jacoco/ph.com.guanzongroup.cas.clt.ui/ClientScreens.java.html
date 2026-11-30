@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ClientScreens.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">cas-clt</a> &gt; <a href="index.source.html" class="el_package">ph.com.guanzongroup.cas.clt.ui</a> &gt; <span class="el_source">ClientScreens.java</span></div><h1>ClientScreens.java</h1><pre class="source lang-java linenums">package ph.com.guanzongroup.cas.clt.ui;
+
+import java.util.ArrayList;
+import java.util.List;
+import org.guanzon.appdriver.agent.screen.ScreenAction;
+import org.guanzon.appdriver.agent.screen.ScreenEntry;
+import org.guanzon.appdriver.agent.screen.ScreenProvider;
+
+/**
+ * The client screens cas-app opens, by the integsys menu objects
+ * (xxxSysMenuOthers.sObjectNm) of the screens they replace: accounts
+ * accreditation (entry, confirmation, history) and the AP client (supplier
+ * account) screen. The client entry windows (individual, institution, client
+ * role) open from these screens through ClientGUI.
+ */
+<span class="fc" id="L16">public class ClientScreens implements ScreenProvider {</span>
+
+    private static final String INTEGSYS = &quot;ph.com.guanzongroup.integsys.views.&quot;;
+    private static final String FXML = &quot;/ph/com/guanzongroup/cas/clt/ui/&quot;;
+
+    //the buttons user access can allow or deny; each screen hides the denied ones with
+    //ScreenAccess in initialize(). Keep the keys the same in both places.
+<span class="fc" id="L23">    private static final ScreenAction NEW = ScreenAction.of(&quot;NEW&quot;, &quot;New&quot;);</span>
+<span class="fc" id="L24">    private static final ScreenAction UPDATE = ScreenAction.of(&quot;UPDATE&quot;, &quot;Update&quot;);</span>
+<span class="fc" id="L25">    private static final ScreenAction CONFIRM = ScreenAction.of(&quot;CONFIRM&quot;, &quot;Confirm (accredit)&quot;);</span>
+<span class="fc" id="L26">    private static final ScreenAction VOID = ScreenAction.of(&quot;VOID&quot;, &quot;Void&quot;);</span>
+<span class="fc" id="L27">    private static final ScreenAction ADDCLIENT = ScreenAction.of(&quot;ADDCLIENT&quot;, &quot;Add a new client&quot;);</span>
+<span class="fc" id="L28">    private static final ScreenAction ATTACH = ScreenAction.of(&quot;ATTACH&quot;, &quot;Add / remove attachments&quot;);</span>
+
+    @Override
+    public String getModule() {
+<span class="fc" id="L32">        return &quot;cas-clt&quot;;</span>
+    }
+
+    @Override
+    public List&lt;ScreenEntry&gt; getScreens() {
+<span class="fc" id="L37">        List&lt;ScreenEntry&gt; laScreens = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L38">        laScreens.add(ScreenEntry.of(AccountsAccreditation_EntryController.class,</span>
+                FXML + &quot;AccountsAccreditation_Entry.fxml&quot;, INTEGSYS + &quot;AccountsAccreditation_EntryController&quot;)
+<span class="fc" id="L40">                .withActions(NEW, UPDATE, ADDCLIENT, ATTACH));</span>
+<span class="fc" id="L41">        laScreens.add(ScreenEntry.of(AccountsAccreditation_ConfirmationController.class,</span>
+                FXML + &quot;AccountsAccreditation_Confirmation.fxml&quot;, INTEGSYS + &quot;AccountsAccreditation_ConfirmationController&quot;)
+<span class="fc" id="L43">                .withActions(UPDATE, CONFIRM, VOID, ADDCLIENT, ATTACH));</span>
+<span class="fc" id="L44">        laScreens.add(ScreenEntry.of(AccountsAccreditation_HistoryController.class,</span>
+                FXML + &quot;AccountsAccreditation_History.fxml&quot;, INTEGSYS + &quot;AccountsAccreditation_HistoryController&quot;));
+<span class="fc" id="L46">        laScreens.add(ScreenEntry.of(AccountsPayablexController.class,</span>
+                FXML + &quot;AccountsPayablex.fxml&quot;, INTEGSYS + &quot;AccountsPayablexController&quot;)
+<span class="fc" id="L48">                .withActions(UPDATE, ATTACH));</span>
+<span class="fc" id="L49">        return laScreens;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

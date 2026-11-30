@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>AccreditationListeners.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">cas-clt</a> &gt; <a href="index.source.html" class="el_package">ph.com.guanzongroup.cas.clt.hook</a> &gt; <span class="el_source">AccreditationListeners.java</span></div><h1>AccreditationListeners.java</h1><pre class="source lang-java linenums">package ph.com.guanzongroup.cas.clt.hook;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.ServiceLoader;
+import org.guanzon.appdriver.base.GRiderCAS;
+import org.json.simple.JSONObject;
+
+/** Calls every registered ClientAccreditationListener (ServiceLoader). */
+public final class AccreditationListeners {
+
+    private AccreditationListeners() {
+    }
+
+    /** The registered listeners (tests may pass their own to {@link #notify(List, GRiderCAS, ClientAccreditationListener.AccreditedClient)}). */
+    public static List&lt;ClientAccreditationListener&gt; registered() {
+<span class="fc" id="L17">        List&lt;ClientAccreditationListener&gt; laListeners = new ArrayList&lt;&gt;();</span>
+<span class="pc bpc" id="L18" title="1 of 2 branches missed.">        for (ClientAccreditationListener loListener : ServiceLoader.load(ClientAccreditationListener.class)) {</span>
+<span class="nc" id="L19">            laListeners.add(loListener);</span>
+<span class="nc" id="L20">        }</span>
+<span class="fc" id="L21">        return laListeners;</span>
+    }
+
+    /** Tells each listener in turn; stops at the first error and returns it. No listener: success. */
+    @SuppressWarnings(&quot;unchecked&quot;)
+    public static JSONObject notify(List&lt;ClientAccreditationListener&gt; faListeners, GRiderCAS foApp,
+            ClientAccreditationListener.AccreditedClient foClient) {
+<span class="fc bfc" id="L28" title="All 2 branches covered.">        for (ClientAccreditationListener loListener : faListeners) {</span>
+            JSONObject loJSON;
+            try {
+<span class="fc" id="L31">                loJSON = loListener.onAccredited(foApp, foClient);</span>
+<span class="fc" id="L32">            } catch (Exception ex) {</span>
+<span class="fc" id="L33">                loJSON = new JSONObject();</span>
+<span class="fc" id="L34">                loJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="fc" id="L35">                loJSON.put(&quot;message&quot;, loListener.getClass().getSimpleName() + &quot;: &quot; + ex.getMessage());</span>
+<span class="fc" id="L36">            }</span>
+<span class="fc bfc" id="L37" title="All 4 branches covered.">            if (loJSON == null || !&quot;success&quot;.equals(loJSON.get(&quot;result&quot;))) {</span>
+<span class="fc bfc" id="L38" title="All 2 branches covered.">                if (loJSON == null) {</span>
+<span class="fc" id="L39">                    loJSON = new JSONObject();</span>
+<span class="fc" id="L40">                    loJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="fc" id="L41">                    loJSON.put(&quot;message&quot;, loListener.getClass().getSimpleName() + &quot; gave no result.&quot;);</span>
+                }
+<span class="fc" id="L43">                return loJSON;</span>
+            }
+<span class="fc" id="L45">        }</span>
+<span class="fc" id="L46">        JSONObject loJSON = new JSONObject();</span>
+<span class="fc" id="L47">        loJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+<span class="fc" id="L48">        return loJSON;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

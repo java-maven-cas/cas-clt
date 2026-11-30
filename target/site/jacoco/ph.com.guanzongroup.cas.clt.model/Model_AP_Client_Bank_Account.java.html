@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Model_AP_Client_Bank_Account.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">cas-clt</a> &gt; <a href="index.source.html" class="el_package">ph.com.guanzongroup.cas.clt.model</a> &gt; <span class="el_source">Model_AP_Client_Bank_Account.java</span></div><h1>Model_AP_Client_Bank_Account.java</h1><pre class="source lang-java linenums">/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package ph.com.guanzongroup.cas.clt.model;
+
+import java.sql.SQLException;
+import java.util.Date;
+import org.guanzon.appdriver.agent.services.Model;
+import org.guanzon.appdriver.base.GuanzonException;
+import org.guanzon.appdriver.base.MiscUtil;
+import org.guanzon.appdriver.constant.EditMode;
+import org.guanzon.appdriver.constant.Logical;
+import org.guanzon.appdriver.constant.RecordStatus;
+import org.guanzon.appdriver.agent.services.ReferenceCache;
+import ph.com.guanzongroup.cas.param.model.Model_Banks;
+import org.json.simple.JSONObject;
+
+/**
+ *
+ * @author kalyptus
+ */
+<span class="nc" id="L23">public class Model_AP_Client_Bank_Account extends Model  {</span>
+    private Model_Banks poBanks;
+    @Override
+    public void initialize() {
+        try {
+<span class="nc" id="L28">            poEntity = MiscUtil.xml2ResultSet(System.getProperty(&quot;sys.default.path.metadata&quot;) + XML, getTable());</span>
+
+<span class="nc" id="L30">            poEntity.last();</span>
+<span class="nc" id="L31">            poEntity.moveToInsertRow();</span>
+
+<span class="nc" id="L33">            MiscUtil.initRowSet(poEntity);</span>
+
+<span class="nc" id="L35">            poEntity.insertRow();</span>
+<span class="nc" id="L36">            poEntity.moveToCurrentRow();</span>
+
+<span class="nc" id="L38">            poEntity.absolute(1);</span>
+
+            //assign default values  
+            //poEntity.updateString(&quot;sAPBnkIDx&quot;, &quot;&quot;);
+<span class="nc" id="L42">            poEntity.updateString(&quot;sClientID&quot;, &quot;&quot;);</span>
+<span class="nc" id="L43">            poEntity.updateString(&quot;sActNumbr&quot;, &quot;&quot;);</span>
+<span class="nc" id="L44">            poEntity.updateString(&quot;sActNamex&quot;, &quot;&quot;);</span>
+<span class="nc" id="L45">            poEntity.updateString(&quot;sBankIDxx&quot;, &quot;&quot;);</span>
+<span class="nc" id="L46">            poEntity.updateString(&quot;cRecdStat&quot;, RecordStatus.ACTIVE);</span>
+<span class="nc" id="L47">            poEntity.updateString(&quot;sModified&quot;, poGRider.getUserID());</span>
+<span class="nc" id="L48">            poEntity.updateObject(&quot;dModified&quot;, poGRider.getServerDate());</span>
+            //end - assign default values
+
+<span class="nc" id="L51">            ID = &quot;sAPBnkIDx&quot;;</span>
+
+            //poBanks is intentionally NOT constructed here - see Banks() below, which builds it
+            //lazily on first access so opening this record never touches the Banks table.
+
+<span class="nc" id="L56">            pnEditMode = EditMode.UNKNOWN;</span>
+<span class="nc" id="L57">        } catch (SQLException e) {</span>
+<span class="nc" id="L58">            logwrapr.severe(e.getMessage());</span>
+<span class="nc" id="L59">            System.exit(1);</span>
+<span class="nc" id="L60">        }</span>
+<span class="nc" id="L61">    }</span>
+    
+    public JSONObject setAPClientBankID(String bankId) {
+<span class="nc" id="L64">        return setValue(&quot;sAPBnkIDx&quot;, bankId);</span>
+    }
+    public String getAPClientBankID() {
+<span class="nc" id="L67">        return (String)getValue(&quot;sAPBnkIDx&quot;);</span>
+    }
+    
+    public JSONObject setClientID(String value) {
+<span class="nc" id="L71">        return setValue(&quot;sClientID&quot;, value);</span>
+    }
+    public String getClientID() {
+<span class="nc" id="L74">        return (String)getValue(&quot;sClientID&quot;);</span>
+    }
+    
+    public JSONObject setAccountNumber(String value) {
+<span class="nc" id="L78">        return setValue(&quot;sActNumbr&quot;, value);</span>
+    }
+    public String getAccountNumber() {
+<span class="nc" id="L81">        return (String)getValue(&quot;sActNumbr&quot;);</span>
+    }
+
+    public JSONObject setAccountName(String value) {
+<span class="nc" id="L85">        return setValue(&quot;sActNamex&quot;, value);</span>
+    }
+    public String getAccountName() {
+<span class="nc" id="L88">        return (String)getValue(&quot;sActNamex&quot;);</span>
+    }
+    
+    public JSONObject setBankID(String value) {
+<span class="nc" id="L92">        return setValue(&quot;sBankIDxx&quot;, value);</span>
+    }
+    public String getBankID() {
+<span class="nc" id="L95">        return (String)getValue(&quot;sBankIDxx&quot;);</span>
+    }
+    
+    public Model_Banks Banks() throws SQLException, GuanzonException{
+<span class="nc bnc" id="L99" title="All 2 branches missed.">        if (poBanks == null) {</span>
+<span class="nc" id="L100">            poBanks = new Model_Banks();</span>
+<span class="nc" id="L101">            poBanks.setApplicationDriver(poGRider);</span>
+<span class="nc" id="L102">            poBanks.setXML(&quot;Model_Banks&quot;);</span>
+<span class="nc" id="L103">            poBanks.setTableName(&quot;Banks&quot;);</span>
+<span class="nc" id="L104">            poBanks.initialize();</span>
+        }
+
+<span class="nc" id="L107">        String bankId = (String) getValue(&quot;sBankIDxx&quot;);</span>
+
+<span class="nc bnc" id="L109" title="All 2 branches missed.">        if (!&quot;&quot;.equals(bankId)){</span>
+<span class="nc bnc" id="L110" title="All 2 branches missed.">            if (poBanks.getEditMode() == EditMode.READY &amp;&amp;</span>
+<span class="nc bnc" id="L111" title="All 2 branches missed.">                poBanks.getBankID().equals(bankId))</span>
+<span class="nc" id="L112">                return poBanks;</span>
+            else{
+<span class="nc bnc" id="L114" title="All 2 branches missed.">                if (ReferenceCache.tryLoad(&quot;Banks&quot;, bankId, poBanks)) {</span>
+<span class="nc" id="L115">                    return poBanks;</span>
+                }
+
+<span class="nc" id="L118">                poJSON = poBanks.openRecord(bankId);</span>
+
+<span class="nc bnc" id="L120" title="All 2 branches missed.">                if (&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))){</span>
+<span class="nc" id="L121">                    ReferenceCache.store(&quot;Banks&quot;, bankId, poBanks);</span>
+<span class="nc" id="L122">                    return poBanks;</span>
+                }
+                else {
+<span class="nc" id="L125">                    poBanks.initialize();</span>
+<span class="nc" id="L126">                    return poBanks;</span>
+                }
+            }
+        } else {
+<span class="nc" id="L130">            poBanks.initialize();</span>
+<span class="nc" id="L131">            return poBanks;</span>
+        }
+    }
+    
+    public JSONObject setRecordStatus(String recordStatus) {
+<span class="nc" id="L136">        return setValue(&quot;cRecdStat&quot;, recordStatus);</span>
+    }
+
+    public String getRecordStatus() {
+<span class="nc" id="L140">        return (String) getValue(&quot;cRecdStat&quot;);</span>
+    }
+
+    public JSONObject setModifyingId(String ModifyingId) {
+<span class="nc" id="L144">        return setValue(&quot;sModified&quot;, ModifyingId);</span>
+    }
+    
+    public String getModifyingId() {
+<span class="nc" id="L148">        return (String) getValue(&quot;sModified&quot;);</span>
+    }
+    
+    public JSONObject setModifiedDate(Date modifiedDate) {
+<span class="nc" id="L152">        return setValue(&quot;dModified&quot;, modifiedDate);</span>
+    }
+
+    public Date getModifiedDate() {
+<span class="nc" id="L156">        return (Date) getValue(&quot;dModified&quot;);</span>
+    }
+    
+    @Override
+    public String getNextCode(){
+<span class="nc" id="L161">        return MiscUtil.getNextCode(getTable(), ID, true, poGRider.getGConnection().getConnection(), poGRider.getBranchCode()); </span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

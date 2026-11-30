@@ -1,0 +1,309 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ClientLookups.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">cas-clt</a> &gt; <a href="index.source.html" class="el_package">ph.com.guanzongroup.cas.clt.controller</a> &gt; <span class="el_source">ClientLookups.java</span></div><h1>ClientLookups.java</h1><pre class="source lang-java linenums">package ph.com.guanzongroup.cas.clt.controller;
+
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+import org.guanzon.appdriver.agent.ShowDialogFX;
+import org.guanzon.appdriver.agent.services.Parameter;
+import org.guanzon.appdriver.base.CommonUtils;
+import org.guanzon.appdriver.base.GuanzonException;
+import org.guanzon.appdriver.base.MiscUtil;
+import org.guanzon.appdriver.base.SQLUtil;
+import org.guanzon.appdriver.constant.ClientType;
+import org.guanzon.appdriver.constant.EditMode;
+import org.guanzon.appdriver.constant.Logical;
+import ph.com.guanzongroup.cas.clt.model.Model_Client_Address;
+import ph.com.guanzongroup.cas.clt.model.Model_Client_Employment;
+import ph.com.guanzongroup.cas.clt.model.Model_Client_Institution_Contact;
+import ph.com.guanzongroup.cas.clt.model.Model_Client_Mail;
+import ph.com.guanzongroup.cas.clt.model.Model_Client_Master;
+import ph.com.guanzongroup.cas.clt.model.Model_Client_Mobile;
+import ph.com.guanzongroup.cas.clt.model.Model_Client_Social_Media;
+import ph.com.guanzongroup.cas.clt.services.ClientControllers;
+import ph.com.guanzongroup.cas.clt.services.ClientModels;
+import ph.com.guanzongroup.cas.param.controller.Barangay;
+import ph.com.guanzongroup.cas.param.controller.Country;
+import ph.com.guanzongroup.cas.param.controller.Province;
+import ph.com.guanzongroup.cas.param.controller.TownCity;
+import ph.com.guanzongroup.cas.param.services.ParamControllers;
+import org.json.simple.JSONObject;
+
+/**
+ * The searches of the client entry (split out of ClientInfo; same code): birth
+ * place, citizenship / nationality, spouse, province / town / barangay of an
+ * address row, and the contact person of an institution. Each fills the
+ * owner's records; ClientInfo keeps the public methods and calls these.
+ */
+final class ClientLookups {
+
+    private final ClientInfo c;
+    private JSONObject poJSON;
+
+<span class="nc" id="L45">    ClientLookups(ClientInfo foOwner) {</span>
+<span class="nc" id="L46">        c = foOwner;</span>
+<span class="nc" id="L47">    }</span>
+
+    private org.guanzon.appdriver.base.GRiderCAS app() {
+<span class="nc" id="L50">        return c.app();</span>
+    }
+
+    private org.guanzon.appdriver.base.LogWrapper log() {
+<span class="nc" id="L54">        return c.log();</span>
+    }
+
+    JSONObject searchBirthPlace(String lsValue) throws SQLException, GuanzonException{
+<span class="nc bnc" id="L58" title="All 2 branches missed.">        if (lsValue == null) lsValue = &quot;&quot;;</span>
+        
+<span class="nc" id="L60">        TownCity loParam = new ParamControllers(app(), log()).TownCity();</span>
+        
+<span class="nc" id="L62">        poJSON = loParam.searchRecord(lsValue, false);</span>
+        
+<span class="nc bnc" id="L64" title="All 2 branches missed.">        if (&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))){</span>
+<span class="nc" id="L65">            c.poClient.setBirthPlaceId(loParam.getModel().getTownId());</span>
+<span class="nc" id="L66">            c.poClient.BirthTown().setTownId(loParam.getModel().getTownId());</span>
+<span class="nc" id="L67">            c.poClient.BirthTown().setDescription(loParam.getModel().getDescription());</span>
+        } else {
+<span class="nc" id="L69">            c.poClient.setBirthPlaceId(&quot;&quot;);</span>
+<span class="nc" id="L70">            c.poClient.BirthTown().setTownId(&quot;&quot;);</span>
+<span class="nc" id="L71">            c.poClient.BirthTown().setDescription(&quot;&quot;);</span>
+        }
+        
+<span class="nc" id="L74">        poJSON = new JSONObject();</span>
+<span class="nc" id="L75">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+<span class="nc" id="L76">        return poJSON;</span>
+    }
+
+    JSONObject searchCitizenship(String lsValue) throws SQLException, GuanzonException{
+<span class="nc bnc" id="L80" title="All 2 branches missed.">        if (lsValue == null) lsValue = &quot;&quot;;</span>
+        
+<span class="nc" id="L82">        Country loParam = new ParamControllers(app(), log()).Country();</span>
+        
+<span class="nc" id="L84">        poJSON = loParam.searchRecord(lsValue, false);</span>
+        
+<span class="nc bnc" id="L86" title="All 2 branches missed.">        if (&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))){</span>
+<span class="nc" id="L87">            c.poClient.setCitizenshipId(loParam.getModel().getCountryId());</span>
+<span class="nc" id="L88">            c.poClient.Citizenship().setCountryId(loParam.getModel().getCountryId());</span>
+<span class="nc" id="L89">            c.poClient.Citizenship().setDescription(loParam.getModel().getDescription());</span>
+        } else {
+<span class="nc" id="L91">            c.poClient.setCitizenshipId(&quot;&quot;);</span>
+<span class="nc" id="L92">            c.poClient.Citizenship().setCountryId(&quot;&quot;);</span>
+<span class="nc" id="L93">            c.poClient.Citizenship().setDescription(&quot;&quot;);</span>
+        }
+        
+<span class="nc" id="L96">        poJSON = new JSONObject();</span>
+<span class="nc" id="L97">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+<span class="nc" id="L98">        return poJSON;</span>
+    }
+
+    //Added by Arsiela- 05-23-2026
+    JSONObject searchSpouse(String lsValue) throws SQLException, GuanzonException{
+<span class="nc bnc" id="L103" title="All 2 branches missed.">        if (lsValue == null) lsValue = &quot;&quot;;</span>
+<span class="nc" id="L104">        ClientInfo loParam = new ClientControllers(app(), log()).ClientInfo();</span>
+<span class="nc" id="L105">        loParam.setClientType(Logical.NO);</span>
+<span class="nc" id="L106">        poJSON = loParam.searchRecord(lsValue, false);</span>
+<span class="nc bnc" id="L107" title="All 2 branches missed.">        if (&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))){</span>
+<span class="nc" id="L108">            c.poClient.setSpouseId(loParam.getModel().getClientId());</span>
+        } else {
+<span class="nc" id="L110">            c.poClient.setSpouseId(&quot;&quot;);</span>
+        }
+<span class="nc" id="L112">        poJSON = new JSONObject();</span>
+<span class="nc" id="L113">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+<span class="nc" id="L114">        return poJSON;</span>
+    }
+
+    String getSpouseName() throws SQLException, GuanzonException{
+<span class="nc" id="L118">        Model_Client_Master loClient = new ClientModels(app()).ClientMaster();</span>
+<span class="nc" id="L119">        poJSON = loClient.openRecord(c.getModel().getSpouseId());</span>
+<span class="nc bnc" id="L120" title="All 2 branches missed.">        if (!&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))){</span>
+<span class="nc" id="L121">            return &quot;&quot;;</span>
+        }
+<span class="nc" id="L123">        return loClient.getCompanyName();</span>
+    }
+
+    JSONObject searcbNationality(String lsValue, boolean byCode)  throws SQLException, GuanzonException{
+        
+        //filter data with cRecdStat(1) and sNational is not empty. To force the user on completing the data
+<span class="nc" id="L129">        String lsSql = &quot;SELECT sCntryIDx, sNational, sDescript FROM Country WHERE cRecdStat = '1' AND (sNational IS NOT NULL and trim(sNational) &lt;&gt; '')&quot;;</span>
+ 
+<span class="nc" id="L131">        poJSON = ShowDialogFX.Search(</span>
+<span class="nc bnc" id="L132" title="All 2 branches missed.">                app(),</span>
+                lsSql, 
+                lsValue, 
+                &quot;ID»Nationality»Country&quot;,
+                &quot;sCntryIDx»sNational»sDescript&quot;,
+                &quot;sCntryIDx»sNational»sDescript&quot;,
+                byCode ? 0 : 1);
+        
+<span class="nc bnc" id="L140" title="All 2 branches missed.">        if (poJSON == null) {</span>
+<span class="nc" id="L141">            poJSON = new JSONObject();</span>
+<span class="nc" id="L142">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L143">            poJSON.put(&quot;message&quot;, &quot;No record loaded.&quot;);</span>
+<span class="nc" id="L144">            return poJSON;</span>
+        }
+<span class="nc" id="L146">        Country loParam = new ParamControllers(app(), log()).Country();</span>
+<span class="nc" id="L147">        poJSON = loParam.openRecord((String) poJSON.get(&quot;sCntryIDx&quot;));</span>
+        
+<span class="nc bnc" id="L149" title="All 2 branches missed.">        if (&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))){</span>
+<span class="nc" id="L150">            c.poClient.setCitizenshipId(loParam.getModel().getCountryId());</span>
+<span class="nc" id="L151">            c.poClient.Citizenship().setCountryId(loParam.getModel().getCountryId());</span>
+<span class="nc" id="L152">            c.poClient.Citizenship().setDescription(loParam.getModel().getDescription());</span>
+<span class="nc" id="L153">            c.poClient.Citizenship().setNationality(loParam.getModel().getNationality());</span>
+        } else {
+<span class="nc" id="L155">            c.poClient.setCitizenshipId(&quot;&quot;);</span>
+<span class="nc" id="L156">            c.poClient.Citizenship().setCountryId(&quot;&quot;);</span>
+<span class="nc" id="L157">            c.poClient.Citizenship().setDescription(&quot;&quot;);</span>
+<span class="nc" id="L158">            c.poClient.Citizenship().setNationality(&quot;&quot;);</span>
+        }
+        
+<span class="nc" id="L161">        poJSON = new JSONObject();</span>
+<span class="nc" id="L162">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+<span class="nc" id="L163">        return poJSON;</span>
+    }
+
+    JSONObject searchProvince(int lnRow, String lsValue, boolean lbByCode) throws SQLException, GuanzonException{
+<span class="nc bnc" id="L167" title="All 2 branches missed.">        if (lsValue == null) lsValue = &quot;&quot;;</span>
+        
+<span class="nc" id="L169">        Province loParam = new ParamControllers(app(), log()).Province();</span>
+        
+<span class="nc" id="L171">        poJSON = loParam.searchRecord(lsValue, lbByCode);</span>
+        
+<span class="nc bnc" id="L173" title="All 2 branches missed.">        if (&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))){</span>
+<span class="nc bnc" id="L174" title="All 2 branches missed.">            if(!loParam.getModel().getProvinceId().equals(c.paAddress.get(lnRow).Town().Province().getProvinceId())){</span>
+<span class="nc" id="L175">                c.paAddress.get(lnRow).setTownId(&quot;&quot;);</span>
+<span class="nc" id="L176">                c.paAddress.get(lnRow).setBarangayId(&quot;&quot;);</span>
+                //Reset town model
+<span class="nc" id="L178">                c.paAddress.get(lnRow).Town().initialize();</span>
+            }
+<span class="nc" id="L180">            c.paAddress.get(lnRow).Town().setProvinceId(loParam.getModel().getProvinceId());</span>
+<span class="nc" id="L181">            c.paAddress.get(lnRow).Town().Province().setProvinceId(loParam.getModel().getProvinceId());</span>
+<span class="nc" id="L182">            c.paAddress.get(lnRow).Town().Province().setDescription(loParam.getModel().getDescription());</span>
+        } else {
+<span class="nc" id="L184">            c.paAddress.get(lnRow).setTownId(&quot;&quot;);</span>
+<span class="nc" id="L185">            c.paAddress.get(lnRow).setBarangayId(&quot;&quot;);</span>
+            //Reset town model
+<span class="nc" id="L187">            c.paAddress.get(lnRow).Town().initialize();</span>
+        }
+        
+<span class="nc" id="L190">        poJSON = new JSONObject();</span>
+<span class="nc" id="L191">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+<span class="nc" id="L192">        return poJSON;</span>
+    }
+
+    JSONObject searchTown(int lnRow, String lsValue, boolean lbByCode) throws SQLException, GuanzonException{
+<span class="nc bnc" id="L196" title="All 2 branches missed.">        if (lsValue == null) lsValue = &quot;&quot;;</span>
+        
+<span class="nc" id="L198">        TownCity loParam = new ParamControllers(app(), log()).TownCity();</span>
+        
+<span class="nc bnc" id="L200" title="All 2 branches missed.">        if (c.paAddress.get(lnRow).Town().getProvinceId() == null ||</span>
+<span class="nc bnc" id="L201" title="All 2 branches missed.">            c.paAddress.get(lnRow).Town().getProvinceId().isEmpty()){</span>
+<span class="nc" id="L202">            poJSON = loParam.searchRecord(lsValue, lbByCode);</span>
+        } else {
+<span class="nc" id="L204">            poJSON = loParam.searchRecord(lsValue, lbByCode, c.paAddress.get(lnRow).Town().getProvinceId());</span>
+        }
+        
+<span class="nc bnc" id="L207" title="All 2 branches missed.">        if (&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))){</span>
+<span class="nc bnc" id="L208" title="All 2 branches missed.">            if(!loParam.getModel().getTownId().equals(c.paAddress.get(lnRow).getTownId())){</span>
+<span class="nc" id="L209">                c.paAddress.get(lnRow).setBarangayId(&quot;&quot;);</span>
+            }
+<span class="nc" id="L211">            c.paAddress.get(lnRow).setTownId(loParam.getModel().getTownId());</span>
+<span class="nc" id="L212">            c.paAddress.get(lnRow).Town().setTownId(loParam.getModel().getTownId());</span>
+<span class="nc" id="L213">            c.paAddress.get(lnRow).Town().setDescription(loParam.getModel().getDescription());</span>
+<span class="nc" id="L214">            c.paAddress.get(lnRow).Town().setProvinceId(loParam.getModel().getProvinceId());</span>
+<span class="nc" id="L215">            c.paAddress.get(lnRow).Town().Province().setProvinceId(loParam.getModel().getProvinceId());  </span>
+<span class="nc" id="L216">            c.paAddress.get(lnRow).Town().Province().setDescription(loParam.getModel().Province().getDescription());</span>
+        } else {
+<span class="nc" id="L218">            c.paAddress.get(lnRow).setTownId(&quot;&quot;);</span>
+<span class="nc" id="L219">            c.paAddress.get(lnRow).Town().setTownId(&quot;&quot;);</span>
+<span class="nc" id="L220">            c.paAddress.get(lnRow).Town().setDescription(&quot;&quot;);</span>
+<span class="nc" id="L221">            c.paAddress.get(lnRow).setBarangayId(&quot;&quot;);</span>
+        }
+        
+<span class="nc" id="L224">        return poJSON;</span>
+    }
+
+    JSONObject searchBarangay(int lnRow, String lsValue, boolean lbByCode) throws SQLException, GuanzonException{
+<span class="nc bnc" id="L228" title="All 2 branches missed.">        if (lsValue == null) lsValue = &quot;&quot;;</span>
+        
+<span class="nc" id="L230">        Barangay loParam = new ParamControllers(app(), log()).Barangay();</span>
+        
+<span class="nc bnc" id="L232" title="All 2 branches missed.">        if (c.paAddress.get(lnRow).Town().getTownId() == null ||</span>
+<span class="nc bnc" id="L233" title="All 2 branches missed.">            c.paAddress.get(lnRow).Town().getTownId().isEmpty()){</span>
+<span class="nc" id="L234">            poJSON = loParam.searchRecord(lsValue, lbByCode);</span>
+        } else {
+<span class="nc" id="L236">            poJSON = loParam.searchRecord(lsValue, lbByCode, c.paAddress.get(lnRow).Town().getTownId());</span>
+        }
+        
+<span class="nc bnc" id="L239" title="All 2 branches missed.">        if (&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))){</span>
+<span class="nc" id="L240">            c.paAddress.get(lnRow).setBarangayId(loParam.getModel().getBarangayId());</span>
+<span class="nc" id="L241">            c.paAddress.get(lnRow).Barangay().setBarangayId(loParam.getModel().getBarangayId());</span>
+<span class="nc" id="L242">            c.paAddress.get(lnRow).Barangay().setBarangayName(loParam.getModel().getBarangayName());</span>
+            
+<span class="nc" id="L244">            c.paAddress.get(lnRow).setTownId(loParam.getModel().getTownId());</span>
+<span class="nc" id="L245">            c.paAddress.get(lnRow).Town().setTownId(loParam.getModel().getTownId());</span>
+<span class="nc" id="L246">            c.paAddress.get(lnRow).Town().setProvinceId(loParam.getModel().Town().getProvinceId());              </span>
+<span class="nc" id="L247">            c.paAddress.get(lnRow).Town().Province().setProvinceId(loParam.getModel().Town().Province().getProvinceId());     </span>
+<span class="nc" id="L248">            c.paAddress.get(lnRow).Town().Province().setDescription(loParam.getModel().Town().Province().getDescription());               </span>
+        } else {
+<span class="nc" id="L250">            c.paAddress.get(lnRow).setBarangayId(&quot;&quot;);</span>
+<span class="nc" id="L251">            c.paAddress.get(lnRow).Barangay().setBarangayId(&quot;&quot;);</span>
+<span class="nc" id="L252">            c.paAddress.get(lnRow).Barangay().setBarangayName(&quot;&quot;);        </span>
+        }
+        
+<span class="nc" id="L255">        return poJSON;</span>
+    }
+
+    JSONObject searchContactPerson(String value, boolean byCode){
+        
+        try{
+            
+<span class="nc" id="L262">            String lsSQL = c.getSQ_Browse();</span>
+            
+<span class="nc" id="L264">            String lsCondition = &quot;(c.sClientID IS NOT NULL and d.sClientID IS NOT NULL) &quot;</span>
+                                    + &quot;AND a.sClientID IN (SELECT e.sClientID FROM Client_Address e WHERE e.cRecdStat = '1' AND e.cPrimaryx = '1') &quot;
+                                    + &quot;AND a.sClientID IN (SELECT f.sClientID FROM Client_Social_Media f WHERE f.cRecdStat = '1')&quot;;
+<span class="nc" id="L267">            lsSQL = MiscUtil.addCondition(lsSQL, lsCondition);</span>
+<span class="nc bnc" id="L268" title="All 2 branches missed.">            poJSON = ShowDialogFX.Search(app(),</span>
+                    lsSQL,
+                    value,
+                    &quot;Birthday»Name»Mobile»Email&quot;,
+                    &quot;dBirthDte»xFullName»xMobileNo»xEMailAdd&quot;,
+                    &quot;a.dBirthDte»TRIM(CONCAT(a.sLastName, ', ', a.sFrstName, IF(a.sSuffixNm &lt;&gt; '', CONCAT(' ', a.sSuffixNm, ''), ''), ' ', a.sMiddName))»IFNULL(c.sMobileNo, '')»IFNULL(d.sEMailAdd, '')&quot;,
+                    byCode ? 0 : 1);
+
+<span class="nc bnc" id="L276" title="All 2 branches missed.">            if (poJSON != null) {</span>
+<span class="nc" id="L277">                String lsClientID = (String) poJSON.get(&quot;sClientID&quot;);</span>
+                //Check existing contact person
+<span class="nc" id="L279">                poJSON = c.checkExistingContactPerson(lsClientID);</span>
+<span class="nc bnc" id="L280" title="All 2 branches missed.">                if (&quot;error&quot;.equals((String) poJSON.get(&quot;result&quot;))){</span>
+<span class="nc" id="L281">                    return poJSON;</span>
+                }
+                
+                //Check contact person existing supplier
+<span class="nc" id="L285">                poJSON = c.checkExistingCPSupplier(lsClientID);</span>
+<span class="nc bnc" id="L286" title="All 2 branches missed.">                if (&quot;error&quot;.equals((String) poJSON.get(&quot;result&quot;))){</span>
+<span class="nc" id="L287">                    return poJSON;</span>
+                }
+                
+<span class="nc" id="L290">                return c.poContactPerson.getModel().openRecord(lsClientID);</span>
+            } else {
+<span class="nc" id="L292">                poJSON = new JSONObject();</span>
+<span class="nc" id="L293">                poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L294">                poJSON.put(&quot;message&quot;, &quot;No record loaded.&quot;);</span>
+<span class="nc" id="L295">                return poJSON;</span>
+            }
+
+<span class="nc" id="L298">        }catch(Exception e){</span>
+<span class="nc" id="L299">            log().severe(e.getMessage());</span>
+            
+<span class="nc" id="L301">            poJSON = new JSONObject();</span>
+<span class="nc" id="L302">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L303">            poJSON.put(&quot;message&quot;, e.getMessage());</span>
+<span class="nc" id="L304">            return poJSON;</span>
+        }
+        
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

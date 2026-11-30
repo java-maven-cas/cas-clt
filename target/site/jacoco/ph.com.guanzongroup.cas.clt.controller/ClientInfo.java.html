@@ -1,0 +1,1284 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ClientInfo.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">cas-clt</a> &gt; <a href="index.source.html" class="el_package">ph.com.guanzongroup.cas.clt.controller</a> &gt; <span class="el_source">ClientInfo.java</span></div><h1>ClientInfo.java</h1><pre class="source lang-java linenums">package ph.com.guanzongroup.cas.clt.controller;
+
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+import org.guanzon.appdriver.agent.ShowDialogFX;
+import org.guanzon.appdriver.agent.services.Parameter;
+import org.guanzon.appdriver.base.CommonUtils;
+import org.guanzon.appdriver.base.GuanzonException;
+import org.guanzon.appdriver.base.MiscUtil;
+import org.guanzon.appdriver.base.SQLUtil;
+import org.guanzon.appdriver.constant.ClientType;
+import org.guanzon.appdriver.constant.EditMode;
+import org.guanzon.appdriver.constant.Logical;
+import ph.com.guanzongroup.cas.clt.model.Model_Client_Address;
+import ph.com.guanzongroup.cas.clt.model.Model_Client_Employment;
+import ph.com.guanzongroup.cas.clt.model.Model_Client_Institution_Contact;
+import ph.com.guanzongroup.cas.clt.model.Model_Client_Mail;
+import ph.com.guanzongroup.cas.clt.model.Model_Client_Master;
+import ph.com.guanzongroup.cas.clt.model.Model_Client_Mobile;
+import ph.com.guanzongroup.cas.clt.model.Model_Client_Social_Media;
+import ph.com.guanzongroup.cas.clt.services.ClientControllers;
+import ph.com.guanzongroup.cas.clt.services.ClientModels;
+import ph.com.guanzongroup.cas.param.controller.Barangay;
+import ph.com.guanzongroup.cas.param.controller.Country;
+import ph.com.guanzongroup.cas.param.controller.Province;
+import ph.com.guanzongroup.cas.param.controller.TownCity;
+import ph.com.guanzongroup.cas.param.services.ParamControllers;
+import org.json.simple.JSONObject;
+
+<span class="nc" id="L34">public class ClientInfo extends Parameter{</span>
+    Model_Client_Master poClient;
+    Model_Client_Mobile poMobile;
+    Model_Client_Address poAddress;
+    Model_Client_Mail poMail;
+    Model_Client_Social_Media poSocMed;
+    Model_Client_Institution_Contact poContact;
+    Model_Client_Employment poClientEmployment;
+    
+    Client_Role poRole;
+    Client_Master poContactPerson;
+    
+    ArrayList&lt;Model_Client_Mobile&gt; paMobile;
+    ArrayList&lt;Model_Client_Address&gt; paAddress;
+    ArrayList&lt;Model_Client_Mail&gt; paMail;
+    ArrayList&lt;Model_Client_Social_Media&gt; paSocMed;
+    ArrayList&lt;Model_Client_Institution_Contact&gt; paContact;
+    
+    String psClientTp;
+    String psCategory;
+
+    //the parts split out of this class (same package): searches, duplicate checks, entry rules
+    private ClientLookups poLookups;
+    private ClientDuplicateChecks poDuplicates;
+
+    ClientLookups clientLookups() {
+<span class="nc bnc" id="L60" title="All 2 branches missed.">        if (poLookups == null) {</span>
+<span class="nc" id="L61">            poLookups = new ClientLookups(this);</span>
+        }
+<span class="nc" id="L63">        return poLookups;</span>
+    }
+
+    private ClientEntryRules poRules;
+
+    ClientEntryRules clientEntryRules() {
+<span class="nc bnc" id="L69" title="All 2 branches missed.">        if (poRules == null) {</span>
+<span class="nc" id="L70">            poRules = new ClientEntryRules(this);</span>
+        }
+<span class="nc" id="L72">        return poRules;</span>
+    }
+
+    ClientDuplicateChecks clientDuplicateChecks() {
+<span class="nc bnc" id="L76" title="All 2 branches missed.">        if (poDuplicates == null) {</span>
+<span class="nc" id="L77">            poDuplicates = new ClientDuplicateChecks(this);</span>
+        }
+<span class="nc" id="L79">        return poDuplicates;</span>
+    }
+
+    org.guanzon.appdriver.base.GRiderCAS app() {
+<span class="nc" id="L83">        return poGRider;</span>
+    }
+
+    org.guanzon.appdriver.base.LogWrapper log() {
+<span class="nc" id="L87">        return logwrapr;</span>
+    }
+    
+    @Override
+    public void initialize() throws SQLException, GuanzonException{
+<span class="nc" id="L92">        super.initialize();</span>
+        
+<span class="nc" id="L94">        psRecdStat = Logical.YES;</span>
+
+<span class="nc" id="L96">        ClientModels model = new ClientModels(poGRider);</span>
+        
+<span class="nc" id="L98">        poRole = new ClientControllers(poGRider, logwrapr).ClientRole();</span>
+        //cas-client took it from the older Client controller (Client().Master()); built the same way here
+<span class="nc" id="L100">        poContactPerson = new Client_Master();</span>
+<span class="nc" id="L101">        poContactPerson.setApplicationDriver(poGRider);</span>
+<span class="nc" id="L102">        poContactPerson.setWithParentClass(true);</span>
+<span class="nc" id="L103">        poContactPerson.initialize();</span>
+        
+<span class="nc" id="L105">        poClient = model.ClientMaster();</span>
+<span class="nc" id="L106">        poMobile = model.ClientMobile();               </span>
+<span class="nc" id="L107">        poMail = model.ClientMail();</span>
+<span class="nc" id="L108">        poAddress = model.ClientAddress();</span>
+<span class="nc" id="L109">        poSocMed = model.ClientSocMed();</span>
+<span class="nc" id="L110">        poContact = model.ClientInstitutionContact();</span>
+<span class="nc" id="L111">        poClientEmployment = model.ClientEmployment();</span>
+        
+<span class="nc bnc" id="L113" title="All 4 branches missed.">        if (psClientTp == null || psClientTp.isEmpty()) psClientTp = ClientType.INDIVIDUAL;</span>
+<span class="nc" id="L114">    }</span>
+        
+    @Override
+    public Model_Client_Master getModel() {
+<span class="nc" id="L118">        return poClient;</span>
+    }
+    
+    public void setClientType(String clientType){
+<span class="nc" id="L122">        psClientTp = clientType;</span>
+<span class="nc" id="L123">    }</span>
+    
+    public Client_Role Role(){
+<span class="nc" id="L126">        return poRole;</span>
+    }
+    
+    public Client_Master ContactPerson(){
+<span class="nc" id="L130">        return poContactPerson;</span>
+    }
+    
+    public Model_Client_Employment ClientEmployment(){
+<span class="nc" id="L134">        return poClientEmployment;</span>
+    }
+
+    public Model_Client_Mobile Mobile(int row){
+<span class="nc bnc" id="L138" title="All 2 branches missed.">        if (row &gt; paMobile.size() -1) return null;</span>
+        
+<span class="nc" id="L140">        return paMobile.get(row);</span>
+    }
+    
+    public Model_Client_Address Address(int row){
+<span class="nc bnc" id="L144" title="All 2 branches missed.">        if (row &gt; paAddress.size() -1) return null;</span>
+        
+<span class="nc" id="L146">        return paAddress.get(row);</span>
+    }
+    
+    public Model_Client_Mail Mail(int row){
+<span class="nc bnc" id="L150" title="All 2 branches missed.">        if (row &gt; paMail.size() -1) return null;</span>
+        
+<span class="nc" id="L152">        return paMail.get(row);</span>
+    }
+    
+    public Model_Client_Social_Media SocMed(int row){
+<span class="nc bnc" id="L156" title="All 2 branches missed.">        if (row &gt; paSocMed.size() -1) return null;</span>
+        
+<span class="nc" id="L158">        return paSocMed.get(row);</span>
+    }
+    
+    public Model_Client_Institution_Contact InstiContact(int row){
+<span class="nc bnc" id="L162" title="All 2 branches missed.">        if (row &gt; paContact.size() -1) return null;</span>
+        
+<span class="nc" id="L164">        return paContact.get(row);</span>
+    }
+    
+    public ArrayList&lt;Model_Client_Address&gt; AddressList(){
+<span class="nc" id="L168">        return paAddress;</span>
+    }
+    
+    public ArrayList&lt;Model_Client_Institution_Contact&gt; InstiContactList(){
+<span class="nc" id="L172">        return paContact;</span>
+    }
+        
+    public int getMobileCount(){
+<span class="nc" id="L176">        return paMobile.size();</span>
+    }
+    
+    public int getAddressCount(){
+<span class="nc" id="L180">        return paAddress.size();</span>
+    }
+    
+    public int getMailCount(){
+<span class="nc" id="L184">        return paMail.size();</span>
+    }
+    
+    public int getSocMedCount(){
+<span class="nc" id="L188">        return paSocMed.size();</span>
+    }
+    
+    public int getInstiContactCount(){
+<span class="nc" id="L192">        return paContact.size();</span>
+    }
+    
+    public void setCategory(String category){
+<span class="nc" id="L196">        psCategory = category;</span>
+<span class="nc" id="L197">    }</span>
+    
+    public String getCategory(){
+<span class="nc" id="L200">        return psCategory;</span>
+    }
+
+    public JSONObject openClientRecord(String Id) throws SQLException, GuanzonException, CloneNotSupportedException {
+<span class="nc bnc" id="L204" title="All 2 branches missed.">        if (!pbInitRec){</span>
+<span class="nc" id="L205">            poJSON = new JSONObject();</span>
+<span class="nc" id="L206">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L207">            poJSON.put(&quot;message&quot;, &quot;Object is not initialized.&quot;);</span>
+<span class="nc" id="L208">            return poJSON;</span>
+        }
+        
+<span class="nc" id="L211">        poJSON = poClient.openRecord(Id);</span>
+        
+<span class="nc bnc" id="L213" title="All 2 branches missed.">        if (&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))){</span>
+            
+            //load addresses
+<span class="nc" id="L216">            String lsSQL = &quot;SELECT * FROM Client_Address&quot; +</span>
+<span class="nc" id="L217">                            &quot; WHERE sClientID = &quot; + SQLUtil.toSQL(poClient.getClientId()) +</span>
+                            &quot; ORDER BY sAddrssID&quot;;
+            
+<span class="nc" id="L220">            paAddress = new ArrayList&lt;&gt;();</span>
+<span class="nc" id="L221">            ResultSet loRS = poGRider.executeQuery(lsSQL);</span>
+            
+<span class="nc bnc" id="L223" title="All 2 branches missed.">            while (loRS.next()){</span>
+<span class="nc" id="L224">                Model_Client_Address object = (Model_Client_Address) poAddress.clone();</span>
+<span class="nc" id="L225">                object.newRecord();</span>
+                
+<span class="nc" id="L227">                JSONObject loJSON = object.openRecord(loRS.getString(&quot;sAddrssID&quot;));</span>
+                
+<span class="nc bnc" id="L229" title="All 2 branches missed.">                if (&quot;success&quot;.equals((String) loJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L230">                    lsSQL = &quot;SELECT sTownIDxx, sTownName, sProvIDxx FROM TownCity WHERE sTownIDxx = &quot; + SQLUtil.toSQL(object.getTownId());</span>
+                    
+<span class="nc" id="L232">                    ResultSet loRx = poGRider.executeQuery(lsSQL);</span>
+                    
+<span class="nc bnc" id="L234" title="All 2 branches missed.">                    if (loRx.next()){</span>
+<span class="nc" id="L235">                        object.Town().setTownId(loRx.getString(&quot;sTownIDxx&quot;));</span>
+<span class="nc" id="L236">                        object.Town().setDescription(loRx.getString(&quot;sTownName&quot;));</span>
+                        
+<span class="nc" id="L238">                        lsSQL = &quot;SELECT sProvIDxx, sDescript FROM Province WHERE sProvIDxx = &quot; + SQLUtil.toSQL(loRx.getString(&quot;sProvIDxx&quot;));</span>
+                    
+<span class="nc" id="L240">                        loRx = poGRider.executeQuery(lsSQL);</span>
+                        
+<span class="nc bnc" id="L242" title="All 2 branches missed.">                        if (loRx.next()){</span>
+<span class="nc" id="L243">                            object.Town().Province().setProvinceId(loRx.getString(&quot;sProvIDxx&quot;));</span>
+<span class="nc" id="L244">                            object.Town().Province().setDescription(loRx.getString(&quot;sDescript&quot;));</span>
+                        }
+                    }
+                    
+<span class="nc" id="L248">                    lsSQL = &quot;SELECT sBrgyIDxx, sBrgyName FROM Barangay WHERE sBrgyIDxx = &quot; + SQLUtil.toSQL(object.getBarangayId());</span>
+                    
+<span class="nc" id="L250">                    loRx = poGRider.executeQuery(lsSQL);</span>
+
+<span class="nc bnc" id="L252" title="All 2 branches missed.">                    if (loRx.next()){</span>
+<span class="nc" id="L253">                        object.Barangay().setBarangayId(loRx.getString(&quot;sBrgyIDxx&quot;));</span>
+<span class="nc" id="L254">                        object.Barangay().setBarangayName(loRx.getString(&quot;sBrgyName&quot;));</span>
+                    }
+
+<span class="nc" id="L257">                    paAddress.add(object);                    </span>
+<span class="nc" id="L258">                } else </span>
+<span class="nc" id="L259">                    return loJSON;</span>
+<span class="nc" id="L260">            }</span>
+            
+            //load mobile nos
+<span class="nc" id="L263">            lsSQL = &quot;SELECT * FROM Client_Mobile&quot; +</span>
+<span class="nc" id="L264">                            &quot; WHERE sClientID = &quot; + SQLUtil.toSQL(poClient.getClientId()) +</span>
+                            &quot; ORDER BY sMobileID&quot;;
+            
+<span class="nc" id="L267">            loRS = poGRider.executeQuery(lsSQL);</span>
+            
+<span class="nc" id="L269">            paMobile = new ArrayList&lt;&gt;();</span>
+<span class="nc bnc" id="L270" title="All 2 branches missed.">            while (loRS.next()){</span>
+<span class="nc" id="L271">                Model_Client_Mobile object = (Model_Client_Mobile) poMobile.clone();</span>
+<span class="nc" id="L272">                object.newRecord();</span>
+                
+<span class="nc" id="L274">                JSONObject loJSON = object.openRecord(loRS.getString(&quot;sMobileID&quot;));</span>
+                
+<span class="nc bnc" id="L276" title="All 2 branches missed.">                if (&quot;success&quot;.equals((String) loJSON.get(&quot;result&quot;))) </span>
+<span class="nc" id="L277">                    paMobile.add(object);</span>
+                else 
+<span class="nc" id="L279">                    return loJSON;</span>
+<span class="nc" id="L280">            }</span>
+            
+            //load email addresses
+<span class="nc" id="L283">            lsSQL = &quot;SELECT * FROM Client_eMail_Address&quot; +</span>
+<span class="nc" id="L284">                            &quot; WHERE sClientID = &quot; + SQLUtil.toSQL(poClient.getClientId()) +</span>
+                            &quot; ORDER BY sEmailIDx&quot;;
+            
+<span class="nc" id="L287">            loRS = poGRider.executeQuery(lsSQL);</span>
+            
+<span class="nc" id="L289">            paMail = new ArrayList&lt;&gt;();</span>
+<span class="nc bnc" id="L290" title="All 2 branches missed.">            while (loRS.next()){</span>
+<span class="nc" id="L291">                Model_Client_Mail object = (Model_Client_Mail) poMail.clone();</span>
+<span class="nc" id="L292">                object.newRecord();</span>
+                
+<span class="nc" id="L294">                JSONObject loJSON = object.openRecord(loRS.getString(&quot;sEmailIDx&quot;));</span>
+                
+<span class="nc bnc" id="L296" title="All 2 branches missed.">                if (&quot;success&quot;.equals((String) loJSON.get(&quot;result&quot;))) </span>
+<span class="nc" id="L297">                    paMail.add(object);</span>
+                else 
+<span class="nc" id="L299">                    return loJSON;</span>
+<span class="nc" id="L300">            }</span>
+            
+            //load social media accounts
+<span class="nc" id="L303">            lsSQL = &quot;SELECT * FROM Client_Social_Media&quot; +</span>
+<span class="nc" id="L304">                            &quot; WHERE sClientID = &quot; + SQLUtil.toSQL(poClient.getClientId()) +</span>
+                            &quot; ORDER BY sSocialID&quot;;
+            
+<span class="nc" id="L307">            loRS = poGRider.executeQuery(lsSQL);</span>
+            
+<span class="nc" id="L309">            paSocMed = new ArrayList&lt;&gt;();</span>
+<span class="nc bnc" id="L310" title="All 2 branches missed.">            while (loRS.next()){</span>
+<span class="nc" id="L311">                Model_Client_Social_Media object = (Model_Client_Social_Media) poSocMed.clone();</span>
+<span class="nc" id="L312">                object.newRecord();</span>
+                
+<span class="nc" id="L314">                JSONObject loJSON = object.openRecord(loRS.getString(&quot;sSocialID&quot;));</span>
+                
+<span class="nc bnc" id="L316" title="All 2 branches missed.">                if (&quot;success&quot;.equals((String) loJSON.get(&quot;result&quot;))) </span>
+<span class="nc" id="L317">                    paSocMed.add(object);</span>
+                else 
+<span class="nc" id="L319">                    return loJSON;</span>
+<span class="nc" id="L320">            }</span>
+         
+            //load institution contact person
+<span class="nc" id="L323">            lsSQL = &quot;SELECT * FROM Client_Institution_Contact_Person&quot;</span>
+<span class="nc" id="L324">                    + &quot; WHERE sClientID = &quot; + SQLUtil.toSQL(poClient.getClientId())</span>
+                    + &quot; ORDER BY sContctID&quot;;
+<span class="nc" id="L326">            loRS = poGRider.executeQuery(lsSQL);</span>
+            
+<span class="nc" id="L328">            boolean lbHasContact = false;</span>
+<span class="nc" id="L329">            paContact = new ArrayList&lt;&gt;();</span>
+            Model_Client_Institution_Contact object;
+<span class="nc bnc" id="L331" title="All 2 branches missed.">            while (loRS.next()) {</span>
+<span class="nc" id="L332">                lbHasContact = true;</span>
+<span class="nc" id="L333">                object = (Model_Client_Institution_Contact) poContact.clone();</span>
+<span class="nc" id="L334">                object.initialize();</span>
+
+<span class="nc" id="L336">                JSONObject loJSON = object.openRecord(loRS.getString(&quot;sContctID&quot;));</span>
+<span class="nc bnc" id="L337" title="All 2 branches missed.">                if (&quot;success&quot;.equals((String) loJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L338">                    paContact.add(object);</span>
+                } else {
+<span class="nc" id="L340">                    return loJSON;</span>
+                }
+<span class="nc" id="L342">            }</span>
+            
+<span class="nc bnc" id="L344" title="All 2 branches missed.">            if(!lbHasContact){</span>
+<span class="nc" id="L345">                object = (Model_Client_Institution_Contact) poContact.clone();</span>
+<span class="nc" id="L346">                object.newRecord();</span>
+<span class="nc" id="L347">                paContact.add(object);</span>
+            }
+            
+            //Open Client Employment
+<span class="nc bnc" id="L351" title="All 2 branches missed.">            if(poClientEmployment == null){</span>
+<span class="nc" id="L352">                poClientEmployment = new ClientModels(poGRider).ClientEmployment();</span>
+            }
+<span class="nc" id="L354">            JSONObject loJSON = poClientEmployment.openRecord(poClient.getClientId());</span>
+<span class="nc bnc" id="L355" title="All 2 branches missed.">            if (!&quot;success&quot;.equals((String) loJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L356">                loJSON = poClientEmployment.newRecord();</span>
+<span class="nc bnc" id="L357" title="All 2 branches missed.">                if (!&quot;success&quot;.equals((String) loJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L358">                    return loJSON;</span>
+                }
+            } 
+        }
+
+<span class="nc" id="L363">        return poJSON;</span>
+    }
+    public static String formatFullName(
+            String surname,
+            String firstName,
+            String suffix,
+            String middleName) {
+
+<span class="nc" id="L371">        return (cap(surname) + &quot;, &quot;</span>
+<span class="nc" id="L372">                + cap(firstName)</span>
+<span class="nc bnc" id="L373" title="All 2 branches missed.">                + (isEmpty(suffix) ? &quot;&quot; : &quot; &quot; + cap(suffix))</span>
+<span class="nc bnc" id="L374" title="All 2 branches missed.">                + (isEmpty(middleName) ? &quot;&quot; : &quot; &quot; + cap(middleName)))</span>
+<span class="nc" id="L375">                .replaceAll(&quot;\\s+&quot;, &quot; &quot;)</span>
+<span class="nc" id="L376">                .trim();</span>
+    }
+
+    private static boolean isEmpty(String s) {
+<span class="nc bnc" id="L380" title="All 4 branches missed.">        return s == null || s.trim().isEmpty();</span>
+    }
+
+    private static String cap(String s) {
+<span class="nc bnc" id="L384" title="All 2 branches missed.">        if (isEmpty(s)) {</span>
+<span class="nc" id="L385">            return &quot;&quot;;</span>
+        }
+<span class="nc" id="L387">        StringBuilder sb = new StringBuilder();</span>
+<span class="nc bnc" id="L388" title="All 2 branches missed.">        for (String word : s.trim().split(&quot;\\s+&quot;)) {</span>
+<span class="nc" id="L389">            sb.append(    Character.toUpperCase(word.charAt(0))   + word.substring(1).toLowerCase()  ).append(&quot; &quot;);</span>
+        }
+<span class="nc" id="L391">        return sb.toString().trim();</span>
+    }
+    
+    public JSONObject openContactRecord(String Id, int fnRow) throws SQLException, GuanzonException, CloneNotSupportedException {
+<span class="nc bnc" id="L395" title="All 2 branches missed.">        if (!pbInitRec){</span>
+<span class="nc" id="L396">            poJSON = new JSONObject();</span>
+<span class="nc" id="L397">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L398">            poJSON.put(&quot;message&quot;, &quot;Object is not initialized.&quot;);</span>
+<span class="nc" id="L399">            return poJSON;</span>
+        }
+        
+        //open contact record
+<span class="nc" id="L403">        poJSON = poContactPerson.getModel().openRecord(Id);</span>
+        
+<span class="nc bnc" id="L405" title="All 2 branches missed.">        if (&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))){</span>
+            
+            //get last row and update record (considered new record when added to array list)
+<span class="nc" id="L408">            Model_Client_Institution_Contact loContact = (Model_Client_Institution_Contact) InstiContact(fnRow);</span>
+            
+<span class="nc" id="L410">            loContact.setCategoryCode(psCategory);</span>
+<span class="nc" id="L411">            loContact.setClientId(poClient.getClientId());</span>
+<span class="nc" id="L412">            loContact.setcCPrsonID(poContactPerson.getModel().getClientId());</span>
+            
+            //contact person name
+<span class="nc bnc" id="L415" title="All 2 branches missed.">            String lsLastnme = poContactPerson.getModel().getLastName() == null ? &quot;&quot; : poContactPerson.getModel().getLastName();</span>
+<span class="nc bnc" id="L416" title="All 2 branches missed.">            String lsFrstnme = poContactPerson.getModel().getFirstName()== null ? &quot;&quot; : poContactPerson.getModel().getFirstName();</span>
+<span class="nc bnc" id="L417" title="All 2 branches missed.">            String lsMidnme = poContactPerson.getModel().getMiddleName()== null ? &quot;&quot; : poContactPerson.getModel().getMiddleName();</span>
+<span class="nc bnc" id="L418" title="All 2 branches missed.">            String lsSuffix = poContactPerson.getModel().getSuffixName()== null ? &quot;&quot; : poContactPerson.getModel().getSuffixName();</span>
+
+<span class="nc bnc" id="L420" title="All 2 branches missed.">            String lsfullname = poContactPerson.getModel().getCompanyName() == null ? &quot;&quot; : formatFullName(lsLastnme,lsFrstnme,lsSuffix,lsMidnme);</span>
+
+<span class="nc" id="L422">            loContact.setContactPersonName(lsfullname);</span>
+            
+            //load mobile nos
+<span class="nc" id="L425">            String lsSQL = &quot;SELECT * FROM Client_Mobile&quot; +</span>
+<span class="nc" id="L426">                            &quot; WHERE sClientID = &quot; + SQLUtil.toSQL(poContactPerson.getModel().getClientId()) +</span>
+                            &quot; AND cRecdStat = '1'&quot; +
+                            &quot; AND cPrimaryx = '1'&quot; +
+                            &quot; ORDER BY sMobileID&quot;;
+            
+<span class="nc" id="L431">            ResultSet loRS = poGRider.executeQuery(lsSQL);</span>
+            
+<span class="nc bnc" id="L433" title="All 2 branches missed.">            while (loRS.next()){</span>
+<span class="nc" id="L434">                Model_Client_Mobile object = (Model_Client_Mobile) poMobile.clone();</span>
+<span class="nc" id="L435">                object.newRecord();</span>
+                
+<span class="nc" id="L437">                JSONObject loJSON = object.openRecord(loRS.getString(&quot;sMobileID&quot;));</span>
+<span class="nc bnc" id="L438" title="All 2 branches missed.">                if (&quot;success&quot;.equals((String) loJSON.get(&quot;result&quot;))){</span>
+                    
+<span class="nc bnc" id="L440" title="All 4 branches missed.">                    switch(object.getMobileType()){</span>
+                    
+                    case &quot;0&quot;: //Mobile
+<span class="nc" id="L443">                        loContact.setMobileNo(object.getMobileNo());</span>
+<span class="nc" id="L444">                        break;</span>
+                    case &quot;1&quot;: //Telephone
+<span class="nc" id="L446">                        loContact.setLandlineNo(object.getMobileNo());</span>
+<span class="nc" id="L447">                        break;</span>
+                    case &quot;2&quot;: //Fax No
+<span class="nc" id="L449">                        loContact.setFaxNo(object.getMobileNo());</span>
+                    }
+                }
+<span class="nc" id="L452">            }</span>
+            
+            //load email addresses
+<span class="nc" id="L455">            lsSQL = &quot;SELECT * FROM Client_eMail_Address&quot; +</span>
+<span class="nc" id="L456">                            &quot; WHERE sClientID = &quot; + SQLUtil.toSQL(poContactPerson.getModel().getClientId()) +</span>
+                            &quot; AND cRecdStat = '1'&quot; +
+                            &quot; AND cPrimaryx = '1'&quot; +
+                            &quot; ORDER BY sEmailIDx&quot;;
+
+<span class="nc" id="L461">            loRS = poGRider.executeQuery(lsSQL);</span>
+
+<span class="nc bnc" id="L463" title="All 2 branches missed.">            while (loRS.next()){</span>
+<span class="nc" id="L464">                Model_Client_Mail object = (Model_Client_Mail) poMail.clone();</span>
+<span class="nc" id="L465">                object.newRecord();</span>
+
+<span class="nc" id="L467">                JSONObject loJSON = object.openRecord(loRS.getString(&quot;sEmailIDx&quot;));</span>
+<span class="nc bnc" id="L468" title="All 2 branches missed.">                if (&quot;success&quot;.equals((String) loJSON.get(&quot;result&quot;))) loContact.setMailAddress(object.getMailAddress());</span>
+
+<span class="nc" id="L470">            }</span>
+            
+            //load social media accounts
+<span class="nc" id="L473">            lsSQL = &quot;SELECT * FROM Client_Social_Media&quot; +</span>
+<span class="nc" id="L474">                            &quot; WHERE sClientID = &quot; + SQLUtil.toSQL(poContactPerson.getModel().getClientId()) +</span>
+                            &quot; AND cRecdStat = '1'&quot; +
+                            &quot; ORDER BY sSocialID&quot;;
+            
+<span class="nc" id="L478">            loRS = poGRider.executeQuery(lsSQL);</span>
+            
+            //clear exisitng records before initializing data
+<span class="nc" id="L481">            loContact.setSocMedAccount1(&quot;&quot;);</span>
+<span class="nc" id="L482">            loContact.setSocMedAccount2(&quot;&quot;);</span>
+<span class="nc" id="L483">            loContact.setSocMedAccount3(&quot;&quot;);</span>
+            
+<span class="nc bnc" id="L485" title="All 2 branches missed.">            while (loRS.next()){</span>
+<span class="nc" id="L486">                Model_Client_Social_Media object = (Model_Client_Social_Media) poSocMed.clone();</span>
+<span class="nc" id="L487">                object.newRecord();</span>
+                
+                //set first 3 accounts of contact social media
+<span class="nc" id="L490">                JSONObject loJSON = object.openRecord(loRS.getString(&quot;sSocialID&quot;));</span>
+<span class="nc bnc" id="L491" title="All 4 branches missed.">                switch(loRS.getRow()){</span>
+                    
+                    case 1:
+<span class="nc bnc" id="L494" title="All 2 branches missed.">                        if (&quot;success&quot;.equals((String) loJSON.get(&quot;result&quot;))) loContact.setSocMedAccount1(object.getAccount());</span>
+                        break;
+                    case 2:
+<span class="nc bnc" id="L497" title="All 2 branches missed.">                        if (&quot;success&quot;.equals((String) loJSON.get(&quot;result&quot;))) loContact.setSocMedAccount2(object.getAccount());</span>
+                    break;
+                    case 3:
+<span class="nc bnc" id="L500" title="All 2 branches missed.">                        if (&quot;success&quot;.equals((String) loJSON.get(&quot;result&quot;))) loContact.setSocMedAccount3(object.getAccount());</span>
+                    break;
+                }
+<span class="nc" id="L503">            }</span>
+        }
+
+<span class="nc" id="L506">        return poJSON;</span>
+    }
+    
+    public JSONObject addMobile() throws CloneNotSupportedException{
+<span class="nc" id="L510">        poJSON = new JSONObject();</span>
+        
+<span class="nc bnc" id="L512" title="All 2 branches missed.">        if (!pbInitRec){</span>
+<span class="nc" id="L513">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L514">            poJSON.put(&quot;message&quot;, &quot;Object is not initialized.&quot;);</span>
+<span class="nc" id="L515">            return poJSON;</span>
+        }
+        
+<span class="nc bnc" id="L518" title="All 4 branches missed.">        if (getEditMode() != EditMode.ADDNEW &amp;&amp; getEditMode() != EditMode.UPDATE){</span>
+<span class="nc" id="L519">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L520">            poJSON.put(&quot;message&quot;, &quot;Invalid edit mode. Unable to add mobile.&quot;);</span>
+<span class="nc" id="L521">            return poJSON;</span>
+        }
+         
+<span class="nc bnc" id="L524" title="All 2 branches missed.">        if (paMobile.size() &gt; 0){</span>
+<span class="nc bnc" id="L525" title="All 2 branches missed.">            if (paMobile.get(getMobileCount() - 1).getMobileNo().isEmpty()){</span>
+<span class="nc" id="L526">                poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L527">                poJSON.put(&quot;message&quot;, &quot;Unable to add new mobile record.\n\nLast record is still empty.&quot;);</span>
+<span class="nc" id="L528">                return poJSON;</span>
+            }
+        }
+        
+<span class="nc" id="L532">        Model_Client_Mobile object = new ClientModels(poGRider).ClientMobile();//(Model_Client_Mobile) poMobile.clone();</span>
+<span class="nc" id="L533">        object.newRecord();</span>
+
+<span class="nc" id="L535">        paMobile.add(object);</span>
+        
+<span class="nc" id="L537">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+<span class="nc" id="L538">        return poJSON;</span>
+    }
+    
+    public JSONObject addAddress() throws CloneNotSupportedException, SQLException{
+<span class="nc" id="L542">        poJSON = new JSONObject();</span>
+        
+<span class="nc bnc" id="L544" title="All 2 branches missed.">        if (!pbInitRec){</span>
+<span class="nc" id="L545">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L546">            poJSON.put(&quot;message&quot;, &quot;Object is not initialized.&quot;);</span>
+<span class="nc" id="L547">            return poJSON;</span>
+        }
+        
+<span class="nc bnc" id="L550" title="All 4 branches missed.">        if (getEditMode() != EditMode.ADDNEW &amp;&amp; getEditMode() != EditMode.UPDATE){</span>
+<span class="nc" id="L551">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L552">            poJSON.put(&quot;message&quot;, &quot;Invalid edit mode. Unable to add mobile.&quot;);</span>
+<span class="nc" id="L553">            return poJSON;</span>
+        }
+         
+<span class="nc bnc" id="L556" title="All 2 branches missed.">        if (paAddress.size() &gt; 0){</span>
+<span class="nc bnc" id="L557" title="All 2 branches missed.">            if (paAddress.get(getAddressCount() - 1).getAddress().isEmpty()){</span>
+<span class="nc" id="L558">                poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L559">                poJSON.put(&quot;message&quot;, &quot;Unable to add new address record.\n\nLast record's address is still empty.&quot;);</span>
+<span class="nc" id="L560">                return poJSON;</span>
+            }
+            
+<span class="nc bnc" id="L563" title="All 2 branches missed.">            if (paAddress.get(getAddressCount() - 1).getTownId().isEmpty()){</span>
+<span class="nc" id="L564">                poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L565">                poJSON.put(&quot;message&quot;, &quot;Unable to add new address record.\n\nLast record's town is still empty.&quot;);</span>
+<span class="nc" id="L566">                return poJSON;</span>
+            }
+        }
+        
+<span class="nc" id="L570">        Model_Client_Address object = new ClientModels(poGRider).ClientAddress(); //(Model_Client_Address) poaddress.clone();</span>
+<span class="nc" id="L571">        object.newRecord();</span>
+
+<span class="nc" id="L573">        paAddress.add(object);</span>
+        
+<span class="nc" id="L575">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+<span class="nc" id="L576">        return poJSON;</span>
+    }
+    
+    public JSONObject addMail() throws CloneNotSupportedException{
+<span class="nc" id="L580">        poJSON = new JSONObject();</span>
+        
+<span class="nc bnc" id="L582" title="All 2 branches missed.">        if (!pbInitRec){</span>
+<span class="nc" id="L583">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L584">            poJSON.put(&quot;message&quot;, &quot;Object is not initialized.&quot;);</span>
+<span class="nc" id="L585">            return poJSON;</span>
+        }
+        
+<span class="nc bnc" id="L588" title="All 4 branches missed.">        if (getEditMode() != EditMode.ADDNEW &amp;&amp; getEditMode() != EditMode.UPDATE){</span>
+<span class="nc" id="L589">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L590">            poJSON.put(&quot;message&quot;, &quot;Invalid edit mode. Unable to add mobile.&quot;);</span>
+<span class="nc" id="L591">            return poJSON;</span>
+        }
+         
+<span class="nc bnc" id="L594" title="All 2 branches missed.">        if (paMail.size() &gt; 0){</span>
+<span class="nc bnc" id="L595" title="All 2 branches missed.">            if (paMail.get(getMailCount()- 1).getMailAddress().isEmpty()){</span>
+<span class="nc" id="L596">                poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L597">                poJSON.put(&quot;message&quot;, &quot;Unable to add new email record.\n\nLast record is still empty.&quot;);</span>
+<span class="nc" id="L598">                return poJSON;</span>
+            }
+        }
+        
+<span class="nc" id="L602">        Model_Client_Mail object = new ClientModels(poGRider).ClientMail();//(Model_Client_Mail) poMail.clone();</span>
+<span class="nc" id="L603">        object.newRecord();</span>
+
+<span class="nc" id="L605">        paMail.add(object);</span>
+        
+<span class="nc" id="L607">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+<span class="nc" id="L608">        return poJSON;</span>
+    }
+    
+    public JSONObject addSocMed() throws CloneNotSupportedException{
+<span class="nc" id="L612">        poJSON = new JSONObject();</span>
+        
+<span class="nc bnc" id="L614" title="All 2 branches missed.">        if (!pbInitRec){</span>
+<span class="nc" id="L615">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L616">            poJSON.put(&quot;message&quot;, &quot;Object is not initialized.&quot;);</span>
+<span class="nc" id="L617">            return poJSON;</span>
+        }
+        
+<span class="nc bnc" id="L620" title="All 4 branches missed.">        if (getEditMode() != EditMode.ADDNEW &amp;&amp; getEditMode() != EditMode.UPDATE){</span>
+<span class="nc" id="L621">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L622">            poJSON.put(&quot;message&quot;, &quot;Invalid edit mode. Unable to add mobile.&quot;);</span>
+<span class="nc" id="L623">            return poJSON;</span>
+        }
+         
+<span class="nc bnc" id="L626" title="All 2 branches missed.">        if (paSocMed.size() &gt; 0){</span>
+<span class="nc bnc" id="L627" title="All 2 branches missed.">            if (paSocMed.get(getSocMedCount()- 1).getAccount().isEmpty()){</span>
+<span class="nc" id="L628">                poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L629">                poJSON.put(&quot;message&quot;, &quot;Unable to add new social media record.\n\nLast record is still empty.&quot;);</span>
+<span class="nc" id="L630">                return poJSON;</span>
+            }
+        }
+        
+<span class="nc" id="L634">        Model_Client_Social_Media object = new ClientModels(poGRider).ClientSocMed();//(Model_Client_Social_Media) poSocMed.clone();</span>
+<span class="nc" id="L635">        object.newRecord();</span>
+
+<span class="nc" id="L637">        paSocMed.add(object);</span>
+        
+<span class="nc" id="L639">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+<span class="nc" id="L640">        return poJSON;</span>
+    }
+    
+    public JSONObject addInstiContact() throws CloneNotSupportedException, SQLException{
+<span class="nc" id="L644">        poJSON = new JSONObject();</span>
+        
+<span class="nc bnc" id="L646" title="All 2 branches missed.">        if (!pbInitRec){</span>
+<span class="nc" id="L647">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L648">            poJSON.put(&quot;message&quot;, &quot;Object is not initialized.&quot;);</span>
+<span class="nc" id="L649">            return poJSON;</span>
+        }
+        
+<span class="nc bnc" id="L652" title="All 4 branches missed.">        if (getEditMode() != EditMode.ADDNEW &amp;&amp; getEditMode() != EditMode.UPDATE){</span>
+<span class="nc" id="L653">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L654">            poJSON.put(&quot;message&quot;, &quot;Invalid edit mode. Unable to add mobile.&quot;);</span>
+<span class="nc" id="L655">            return poJSON;</span>
+        }
+         
+<span class="nc bnc" id="L658" title="All 2 branches missed.">        if (paContact.size() &gt; 0){</span>
+            
+<span class="nc bnc" id="L660" title="All 2 branches missed.">            if (paContact.get(getInstiContactCount()- 1).getContactPersonName().isEmpty()){</span>
+<span class="nc" id="L661">                poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L662">                poJSON.put(&quot;message&quot;, &quot;Unable to add new contact person record.\n\nLast record's name is still empty.&quot;);</span>
+<span class="nc" id="L663">                return poJSON;</span>
+            }
+            
+<span class="nc bnc" id="L666" title="All 2 branches missed.">            if (paContact.get(getInstiContactCount()- 1).getMobileNo().isEmpty()){</span>
+<span class="nc" id="L667">                poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L668">                poJSON.put(&quot;message&quot;, &quot;Unable to add new contact person record.\n\nLast record's mobile number is still empty.&quot;);</span>
+<span class="nc" id="L669">                return poJSON;</span>
+            }
+            
+<span class="nc bnc" id="L672" title="All 2 branches missed.">            if (paContact.get(getInstiContactCount()- 1).getsRoleIDxx().isEmpty()){</span>
+<span class="nc" id="L673">                poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L674">                poJSON.put(&quot;message&quot;, &quot;Unable to add new contact person record.\n\nLast record's role is still empty.&quot;);</span>
+<span class="nc" id="L675">                return poJSON;</span>
+            }
+        }
+        
+<span class="nc" id="L679">        Model_Client_Institution_Contact object = new ClientModels(poGRider).ClientInstitutionContact();//(Model_Client_Institution_Contact) poContact.clone();</span>
+<span class="nc" id="L680">        object.newRecord();</span>
+        
+<span class="nc" id="L682">        paContact.add(object);</span>
+        
+<span class="nc" id="L684">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+<span class="nc" id="L685">        return poJSON;</span>
+    }
+
+    public JSONObject searchBirthPlace(String lsValue) throws SQLException, GuanzonException {
+<span class="nc" id="L689">        poJSON = clientLookups().searchBirthPlace(lsValue);</span>
+<span class="nc" id="L690">        return poJSON;</span>
+    }
+    
+    public JSONObject searchCitizenship(String lsValue) throws SQLException, GuanzonException {
+<span class="nc" id="L694">        poJSON = clientLookups().searchCitizenship(lsValue);</span>
+<span class="nc" id="L695">        return poJSON;</span>
+    }
+    
+    //Added by Arsiela- 05-23-2026
+    public JSONObject searchSpouse(String lsValue) throws SQLException, GuanzonException {
+<span class="nc" id="L700">        poJSON = clientLookups().searchSpouse(lsValue);</span>
+<span class="nc" id="L701">        return poJSON;</span>
+    }
+    
+    public String getSpouseName() throws SQLException, GuanzonException {
+<span class="nc" id="L705">        return clientLookups().getSpouseName();</span>
+    }
+    
+    public JSONObject searcbNationality(String lsValue, boolean byCode) throws SQLException, GuanzonException {
+<span class="nc" id="L709">        poJSON = clientLookups().searcbNationality(lsValue, byCode);</span>
+<span class="nc" id="L710">        return poJSON;</span>
+    }
+    
+    public JSONObject searchProvince(int lnRow, String lsValue, boolean lbByCode) throws SQLException, GuanzonException {
+<span class="nc" id="L714">        poJSON = clientLookups().searchProvince(lnRow, lsValue, lbByCode);</span>
+<span class="nc" id="L715">        return poJSON;</span>
+    }
+    
+    public JSONObject searchTown(int lnRow, String lsValue, boolean lbByCode) throws SQLException, GuanzonException {
+<span class="nc" id="L719">        poJSON = clientLookups().searchTown(lnRow, lsValue, lbByCode);</span>
+<span class="nc" id="L720">        return poJSON;</span>
+    }
+    
+    public JSONObject searchBarangay(int lnRow, String lsValue, boolean lbByCode) throws SQLException, GuanzonException {
+<span class="nc" id="L724">        poJSON = clientLookups().searchBarangay(lnRow, lsValue, lbByCode);</span>
+<span class="nc" id="L725">        return poJSON;</span>
+    }
+    
+    public JSONObject searchContactPerson(String value, boolean byCode) {
+<span class="nc" id="L729">        poJSON = clientLookups().searchContactPerson(value, byCode);</span>
+<span class="nc" id="L730">        return poJSON;</span>
+    }
+
+    @Override
+    public JSONObject isEntryOkay() throws SQLException, GuanzonException, CloneNotSupportedException {
+<span class="nc" id="L735">        poJSON = clientEntryRules().isEntryOkay();</span>
+<span class="nc" id="L736">        return poJSON;</span>
+    }
+    
+    /**
+     * Check Existing Company Name
+     * @return
+     * @throws SQLException
+     * @throws GuanzonException 
+     */
+    JSONObject checkExistingCompanyName() throws SQLException, GuanzonException {
+<span class="nc" id="L746">        poJSON = clientDuplicateChecks().checkExistingCompanyName();</span>
+<span class="nc" id="L747">        return poJSON;</span>
+    }
+    
+    
+    public JSONObject checkExistingAddress() throws SQLException, GuanzonException {
+<span class="nc" id="L752">        poJSON = clientDuplicateChecks().checkExistingAddress();</span>
+<span class="nc" id="L753">        return poJSON;</span>
+    }
+    
+    public String getFullAddress(int row) throws SQLException, GuanzonException {
+<span class="nc" id="L757">        return clientDuplicateChecks().getFullAddress(row);</span>
+    }
+    
+    public JSONObject checkExistingContact() throws SQLException, GuanzonException {
+<span class="nc" id="L761">        poJSON = clientDuplicateChecks().checkExistingContact();</span>
+<span class="nc" id="L762">        return poJSON;</span>
+    }
+    
+    public JSONObject checkExistingEmail() throws SQLException, GuanzonException {
+<span class="nc" id="L766">        poJSON = clientDuplicateChecks().checkExistingEmail();</span>
+<span class="nc" id="L767">        return poJSON;</span>
+    }
+    
+    public JSONObject checkExistingSocMed() throws SQLException, GuanzonException {
+<span class="nc" id="L771">        poJSON = clientDuplicateChecks().checkExistingSocMed();</span>
+<span class="nc" id="L772">        return poJSON;</span>
+    }
+    
+    public JSONObject checkExistingContactPerson(String fsClientId) throws SQLException, GuanzonException {
+<span class="nc" id="L776">        poJSON = clientDuplicateChecks().checkExistingContactPerson(fsClientId);</span>
+<span class="nc" id="L777">        return poJSON;</span>
+    }
+    
+    public JSONObject checkExistingCPSupplier(String fsClientId) throws SQLException, GuanzonException {
+<span class="nc" id="L781">        poJSON = clientDuplicateChecks().checkExistingCPSupplier(fsClientId);</span>
+<span class="nc" id="L782">        return poJSON;</span>
+    }
+
+    @Override
+    protected JSONObject initFields() throws SQLException, GuanzonException{        
+<span class="nc" id="L787">        poMobile.initialize();</span>
+<span class="nc" id="L788">        poMobile.newRecord();</span>
+        
+<span class="nc" id="L790">        poAddress.initialize();</span>
+<span class="nc" id="L791">        poAddress.newRecord();</span>
+        
+<span class="nc" id="L793">        poMail.initialize();</span>
+<span class="nc" id="L794">        poMail.newRecord();</span>
+        
+<span class="nc" id="L796">        poSocMed.initialize();</span>
+<span class="nc" id="L797">        poSocMed.newRecord();</span>
+        
+<span class="nc" id="L799">        poContact.initialize();</span>
+<span class="nc" id="L800">        poContact.newRecord();</span>
+        
+<span class="nc" id="L802">        poClientEmployment = new ClientModels(poGRider).ClientEmployment();</span>
+<span class="nc" id="L803">        poClientEmployment.initialize();</span>
+<span class="nc" id="L804">        poClientEmployment.newRecord();</span>
+        
+<span class="nc" id="L806">        paMobile = new ArrayList&lt;&gt;();</span>
+<span class="nc" id="L807">        paMobile.add(poMobile);</span>
+        
+<span class="nc" id="L809">        paAddress = new ArrayList&lt;&gt;();</span>
+<span class="nc" id="L810">        paAddress.add(poAddress);</span>
+        
+<span class="nc" id="L812">        paMail = new ArrayList&lt;&gt;();</span>
+<span class="nc" id="L813">        paMail.add(poMail);</span>
+        
+<span class="nc" id="L815">        paSocMed = new ArrayList&lt;&gt;();</span>
+<span class="nc" id="L816">        paSocMed.add(poSocMed);</span>
+        
+<span class="nc" id="L818">        paContact = new ArrayList&lt;&gt;();</span>
+<span class="nc" id="L819">        paContact.add(poContact);</span>
+        
+<span class="nc" id="L821">        poJSON = new JSONObject();</span>
+<span class="nc" id="L822">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+        
+<span class="nc" id="L824">        return poJSON;</span>
+    }
+    
+    @Override
+    protected JSONObject willSave() throws SQLException, GuanzonException{
+        
+<span class="nc bnc" id="L830" title="All 4 branches missed.">        if (getEditMode() == EditMode.ADDNEW || getEditMode() == EditMode.UPDATE){</span>
+            
+            //assign master client id (INDIVIDUAL OR INSTITUTION)
+<span class="nc bnc" id="L833" title="All 2 branches missed.">            if (getEditMode() == EditMode.ADDNEW){</span>
+<span class="nc" id="L834">                poClient.setClientId(MiscUtil.getNextCode(poClient.getTable(), &quot;sClientID&quot;, true, poGRider.getGConnection().getConnection(), poGRider.getBranchCode()));</span>
+            }
+            
+            //assign client ids to details
+            int lnCtr;
+            
+            //CONTACT ADDRESS
+            Model_Client_Address loAddress;
+<span class="nc" id="L842">            int lnPrimaryAddr = 0;</span>
+            
+<span class="nc bnc" id="L844" title="All 2 branches missed.">            for (lnCtr = 0; lnCtr &lt;= paAddress.size() - 1; lnCtr++){</span>
+                
+<span class="nc" id="L846">                loAddress = paAddress.get(lnCtr);</span>
+<span class="nc bnc" id="L847" title="All 4 branches missed.">                if (loAddress.getAddress().isEmpty() &amp;&amp; loAddress.getTownId().isEmpty()) {</span>
+<span class="nc" id="L848">                    paAddress.remove(lnCtr);</span>
+<span class="nc" id="L849">                    break;</span>
+                }
+<span class="nc" id="L851">                loAddress.setClientId(poClient.getClientId());</span>
+                
+                //if (paAddress.size() == 1) loAddress.isPrimaryAddress(true);
+<span class="nc bnc" id="L854" title="All 2 branches missed.">                if (loAddress.isPrimaryAddress()) lnPrimaryAddr += 1;</span>
+            }
+            
+<span class="nc bnc" id="L857" title="All 2 branches missed.">            if (lnPrimaryAddr &gt; 1) {</span>
+<span class="nc" id="L858">                poJSON = new JSONObject();</span>
+<span class="nc" id="L859">                poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L860">                poJSON.put(&quot;message&quot;, &quot;Only one address should be primary!\nPlease check address.&quot;);</span>
+<span class="nc" id="L861">                return poJSON;</span>
+            }
+<span class="nc bnc" id="L863" title="All 2 branches missed.">            if (lnPrimaryAddr &lt;= 0) {</span>
+<span class="nc" id="L864">                poJSON = new JSONObject();</span>
+<span class="nc" id="L865">                poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L866">                poJSON.put(&quot;message&quot;, &quot;Please select atleast one primary address!&quot;);</span>
+<span class="nc" id="L867">                return poJSON;</span>
+            }
+           
+            //initialize contact person for supplier account or individual contact entry
+<span class="nc bnc" id="L871" title="All 2 branches missed.">            if (getModel().getClientType().equals(ClientType.INSTITUTION)){</span>
+                
+                Model_Client_Institution_Contact loContact;
+<span class="nc" id="L874">                int lnPrimaryContact = 0;</span>
+                
+<span class="nc bnc" id="L876" title="All 2 branches missed.">                for (lnCtr = 0; lnCtr &lt;= paContact.size() - 1; lnCtr++){</span>
+<span class="nc" id="L877">                    loContact = paContact.get(lnCtr);</span>
+
+                    //remove row if empty
+<span class="nc bnc" id="L880" title="All 2 branches missed.">                    if (loContact.getContactPersonName().isEmpty()) {</span>
+<span class="nc" id="L881">                        paContact.remove(lnCtr);</span>
+<span class="nc" id="L882">                        break;</span>
+                    }
+                    
+                    /**
+                     see method openContactRecord()
+                     initialization of primary ids are moved here by searched individual client
+                     GUILLIER 2026/03/10
+                     **/
+                    
+<span class="nc bnc" id="L891" title="All 2 branches missed.">                    if (loContact.isPrimaryContactPersion()) lnPrimaryContact += 1;</span>
+                }
+
+<span class="nc bnc" id="L894" title="All 2 branches missed.">                if (lnPrimaryContact &gt; 1) {</span>
+<span class="nc" id="L895">                    poJSON = new JSONObject();</span>
+<span class="nc" id="L896">                    poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L897">                    poJSON.put(&quot;message&quot;, &quot;Only one contact person should be primary active!\nPlease check contact details.&quot;);</span>
+<span class="nc" id="L898">                    return poJSON;</span>
+                }
+
+<span class="nc bnc" id="L901" title="All 2 branches missed.">                if (lnPrimaryContact &lt;= 0) {</span>
+<span class="nc" id="L902">                    poJSON = new JSONObject();</span>
+<span class="nc" id="L903">                    poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L904">                    poJSON.put(&quot;message&quot;, &quot;Please select atleast one primary contact!&quot;);</span>
+<span class="nc" id="L905">                    return poJSON;</span>
+                 }
+
+<span class="nc" id="L908">            }else{</span>
+                
+                //MOBILE NUMBER
+                Model_Client_Mobile loMobile;
+<span class="nc" id="L912">                int lnPrimaryMobile = 0;</span>
+
+<span class="nc bnc" id="L914" title="All 2 branches missed.">                for (lnCtr = 0; lnCtr &lt;= paMobile.size() - 1; lnCtr++){</span>
+<span class="nc" id="L915">                    loMobile = paMobile.get(lnCtr);</span>
+
+<span class="nc bnc" id="L917" title="All 2 branches missed.">                    if (loMobile.getMobileNo().isEmpty()) {</span>
+<span class="nc" id="L918">                        paMobile.remove(lnCtr);</span>
+<span class="nc" id="L919">                        break;</span>
+                    }
+
+<span class="nc" id="L922">                    loMobile.setClientId(poClient.getClientId());</span>
+<span class="nc" id="L923">                    loMobile.setMobileNetwork(CommonUtils.classifyNetwork(loMobile.getMobileNo()));</span>
+
+                    //get primary mobile
+<span class="nc bnc" id="L926" title="All 2 branches missed.">                    if (loMobile.isPrimaryMobile()) lnPrimaryMobile += 1;</span>
+                }
+
+<span class="nc bnc" id="L929" title="All 2 branches missed.">                if (lnPrimaryMobile &gt; 1) {</span>
+<span class="nc" id="L930">                    poJSON = new JSONObject();</span>
+<span class="nc" id="L931">                    poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L932">                    poJSON.put(&quot;message&quot;, &quot;Only one mobile should be primary!\nPlease check address.&quot;);</span>
+<span class="nc" id="L933">                    return poJSON;</span>
+                }
+<span class="nc bnc" id="L935" title="All 2 branches missed.">                if (lnPrimaryMobile &lt;= 0) {</span>
+<span class="nc" id="L936">                    poJSON = new JSONObject();</span>
+<span class="nc" id="L937">                    poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L938">                    poJSON.put(&quot;message&quot;, &quot;Please select atleast one primary mobile!&quot;);</span>
+<span class="nc" id="L939">                    return poJSON;</span>
+                }
+                
+                //CONTACT EMAIL
+                Model_Client_Mail loMail;
+<span class="nc" id="L944">                int lnPrimaryMail = 0;</span>
+
+<span class="nc bnc" id="L946" title="All 2 branches missed.">                for (lnCtr = 0; lnCtr &lt;= paMail.size() - 1; lnCtr++){</span>
+<span class="nc" id="L947">                    loMail = paMail.get(lnCtr);</span>
+
+<span class="nc bnc" id="L949" title="All 2 branches missed.">                    if (loMail.getMailAddress().isEmpty()) {</span>
+<span class="nc" id="L950">                        paMail.remove(lnCtr);</span>
+<span class="nc" id="L951">                        break;</span>
+                    }
+<span class="nc" id="L953">                    loMail.setClientId(poClient.getClientId());</span>
+
+<span class="nc bnc" id="L955" title="All 2 branches missed.">                    if (loMail.isPrimaryEmail()) lnPrimaryMail += 1;</span>
+                }
+
+<span class="nc bnc" id="L958" title="All 2 branches missed.">                if (lnPrimaryMail &gt; 1) {</span>
+<span class="nc" id="L959">                    poJSON = new JSONObject();</span>
+<span class="nc" id="L960">                    poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L961">                    poJSON.put(&quot;message&quot;, &quot;Only one email should be primary!\nPlease check address.&quot;);</span>
+<span class="nc" id="L962">                    return poJSON;</span>
+                }
+<span class="nc bnc" id="L964" title="All 2 branches missed.">                if (lnPrimaryMail &lt;= 0) {</span>
+<span class="nc" id="L965">                    poJSON = new JSONObject();</span>
+<span class="nc" id="L966">                    poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L967">                    poJSON.put(&quot;message&quot;, &quot;Please select atleast one primary email!&quot;);</span>
+<span class="nc" id="L968">                    return poJSON;</span>
+                }
+
+                //CONTACT SOCIAL MEDIA
+                Model_Client_Social_Media loSocMed;
+<span class="nc bnc" id="L973" title="All 2 branches missed.">                for (lnCtr = 0; lnCtr &lt;= paSocMed.size() - 1; lnCtr++){</span>
+<span class="nc" id="L974">                    loSocMed = paSocMed.get(lnCtr);</span>
+
+<span class="nc bnc" id="L976" title="All 2 branches missed.">                    if (loSocMed.getAccount().isEmpty()) {</span>
+<span class="nc" id="L977">                        paSocMed.remove(lnCtr);</span>
+<span class="nc" id="L978">                        break;</span>
+                    }
+<span class="nc" id="L980">                    loSocMed.setClientId(poClient.getClientId());</span>
+                }
+                
+            }
+            
+            //Validate Client Employment
+<span class="nc bnc" id="L986" title="All 4 branches missed.">            boolean lbHasClientEmp = poClientEmployment.getEmployerName() != null &amp;&amp; !&quot;&quot;.equals(poClientEmployment.getEmployerName());</span>
+<span class="nc bnc" id="L987" title="All 2 branches missed.">            if(lbHasClientEmp){</span>
+<span class="nc bnc" id="L988" title="All 4 branches missed.">                if(poClientEmployment.getBusinessAddress() == null || &quot;&quot;.equals(poClientEmployment.getBusinessAddress())){</span>
+<span class="nc" id="L989">                    poJSON = new JSONObject();</span>
+<span class="nc" id="L990">                    poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L991">                    poJSON.put(&quot;message&quot;, &quot;Employer / Business address cannot be empty.&quot;);</span>
+<span class="nc" id="L992">                    return poJSON;</span>
+                }
+            } else {
+<span class="nc bnc" id="L995" title="All 4 branches missed.">                lbHasClientEmp =  poClientEmployment.getBusinessAddress() != null &amp;&amp; !&quot;&quot;.equals(poClientEmployment.getBusinessAddress());</span>
+<span class="nc bnc" id="L996" title="All 2 branches missed.">                if(lbHasClientEmp){</span>
+<span class="nc bnc" id="L997" title="All 4 branches missed.">                    if(poClientEmployment.getEmployerName() == null || &quot;&quot;.equals(poClientEmployment.getEmployerName())){</span>
+<span class="nc" id="L998">                        poJSON = new JSONObject();</span>
+<span class="nc" id="L999">                        poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L1000">                        poJSON.put(&quot;message&quot;, &quot;Employer / Business name cannot be empty.&quot;);</span>
+<span class="nc" id="L1001">                        return poJSON;</span>
+                    }
+                }
+            }
+            
+<span class="nc bnc" id="L1006" title="All 2 branches missed.">            if(lbHasClientEmp){</span>
+<span class="nc bnc" id="L1007" title="All 4 branches missed.">                if(poClientEmployment.getPosition() == null || &quot;&quot;.equals(poClientEmployment.getPosition())){</span>
+<span class="nc" id="L1008">                    poJSON = new JSONObject();</span>
+<span class="nc" id="L1009">                    poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L1010">                    poJSON.put(&quot;message&quot;, &quot;Position cannot be empty.&quot;);</span>
+<span class="nc" id="L1011">                    return poJSON;</span>
+                }
+<span class="nc bnc" id="L1013" title="All 2 branches missed.">                if(poClientEmployment.getWorkYears() &lt;= 0){</span>
+<span class="nc" id="L1014">                    poJSON = new JSONObject();</span>
+<span class="nc" id="L1015">                    poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L1016">                    poJSON.put(&quot;message&quot;, &quot;Work years cannot be empty.&quot;);</span>
+<span class="nc" id="L1017">                    return poJSON;</span>
+                }
+            }
+        }
+        
+<span class="nc" id="L1022">        poJSON = new JSONObject();</span>
+<span class="nc" id="L1023">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+<span class="nc" id="L1024">        poJSON.put(&quot;message&quot;, &quot;Record has been saved&quot;);</span>
+<span class="nc" id="L1025">        return poJSON;</span>
+    }
+    
+    @Override
+    protected JSONObject saveOthers() throws SQLException, GuanzonException{     
+        Model_Client_Mobile loMobile;
+        Model_Client_Address loAddress;
+        Model_Client_Mail loMail;
+        Model_Client_Social_Media loSocMed;
+        Model_Client_Institution_Contact loContact;
+        
+        int lnCtr;
+        
+<span class="nc bnc" id="L1038" title="All 2 branches missed.">        if (!paAddress.isEmpty()){</span>
+<span class="nc bnc" id="L1039" title="All 2 branches missed.">            for (lnCtr = 0; lnCtr &lt;= paAddress.size() - 1; lnCtr++){</span>
+<span class="nc" id="L1040">                loAddress = paAddress.get(lnCtr);</span>
+
+<span class="nc bnc" id="L1042" title="All 2 branches missed.">                if (loAddress.getEditMode() == EditMode.ADDNEW){</span>
+<span class="nc" id="L1043">                    loAddress.setModifiedDate(poGRider.getServerDate());</span>
+<span class="nc" id="L1044">                    poJSON = loAddress.saveRecord();</span>
+<span class="nc bnc" id="L1045" title="All 2 branches missed.">                    if (!&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) return poJSON;</span>
+                } else {
+                    //validate if record is modified
+<span class="nc" id="L1048">                    loAddress.updateRecord();</span>
+<span class="nc" id="L1049">                    loAddress.setModifiedDate(poGRider.getServerDate());</span>
+<span class="nc" id="L1050">                    loAddress.saveRecord();</span>
+                }
+            }
+        }
+        
+        //save contact via supplier entry or indiviual contact person
+<span class="nc bnc" id="L1056" title="All 2 branches missed.">        if (getModel().getClientType().equals(ClientType.INSTITUTION)){</span>
+            
+<span class="nc bnc" id="L1058" title="All 2 branches missed.">            if (!paContact.isEmpty()){</span>
+                
+                //save record for current entries
+<span class="nc bnc" id="L1061" title="All 2 branches missed.">                for (lnCtr = 0; lnCtr &lt;= paContact.size() - 1; lnCtr++){</span>
+<span class="nc" id="L1062">                    loContact = paContact.get(lnCtr);</span>
+
+<span class="nc bnc" id="L1064" title="All 2 branches missed.">                    if (loContact.getEditMode() == EditMode.ADDNEW){</span>
+<span class="nc" id="L1065">                        loContact.setClientId(poClient.getClientId());</span>
+<span class="nc" id="L1066">                        loContact.setModifiedDate(poGRider.getServerDate());</span>
+<span class="nc" id="L1067">                        poJSON = loContact.saveRecord();</span>
+<span class="nc bnc" id="L1068" title="All 2 branches missed.">                        if (!&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) return poJSON;</span>
+                        
+                    } else {
+                        //validate if record is modified
+<span class="nc" id="L1072">                        poJSON = loContact.updateRecord();</span>
+<span class="nc bnc" id="L1073" title="All 2 branches missed.">                        if (!&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) return poJSON;</span>
+<span class="nc" id="L1074">                        loContact.isPrimaryContactPersion(loContact.isPrimaryContactPersion());</span>
+<span class="nc" id="L1075">                        loContact.setModifiedDate(poGRider.getServerDate());</span>
+<span class="nc" id="L1076">                        poJSON = loContact.saveRecord();</span>
+<span class="nc bnc" id="L1077" title="All 2 branches missed.">                        if (!&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) return poJSON;</span>
+                    }
+                }
+            }
+        }else {
+            
+<span class="nc bnc" id="L1083" title="All 2 branches missed.">            if (!paMobile.isEmpty()){</span>
+<span class="nc bnc" id="L1084" title="All 2 branches missed.">                for (lnCtr = 0; lnCtr &lt;= paMobile.size() - 1; lnCtr++){</span>
+<span class="nc" id="L1085">                    loMobile = paMobile.get(lnCtr);</span>
+
+<span class="nc bnc" id="L1087" title="All 2 branches missed.">                    if (loMobile.getEditMode() == EditMode.ADDNEW){</span>
+<span class="nc" id="L1088">                        loMobile.setModifiedDate(poGRider.getServerDate());</span>
+<span class="nc" id="L1089">                        poJSON = loMobile.saveRecord();</span>
+<span class="nc bnc" id="L1090" title="All 2 branches missed.">                        if (!&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) return poJSON;</span>
+                    } else {
+                        //validate if record is modified
+<span class="nc" id="L1093">                        loMobile.updateRecord();</span>
+<span class="nc" id="L1094">                        loMobile.setModifiedDate(poGRider.getServerDate());</span>
+<span class="nc" id="L1095">                        loMobile.saveRecord();</span>
+                    }
+                }
+            }
+            
+<span class="nc bnc" id="L1100" title="All 2 branches missed.">            if (!paMail.isEmpty()){</span>
+<span class="nc bnc" id="L1101" title="All 2 branches missed.">                for (lnCtr = 0; lnCtr &lt;= paMail.size() - 1; lnCtr++){</span>
+<span class="nc" id="L1102">                    loMail = paMail.get(lnCtr);</span>
+
+<span class="nc bnc" id="L1104" title="All 2 branches missed.">                    if (loMail.getEditMode() == EditMode.ADDNEW){</span>
+<span class="nc" id="L1105">                        loMail.setModifiedDate(poGRider.getServerDate());</span>
+<span class="nc" id="L1106">                        poJSON = loMail.saveRecord();</span>
+<span class="nc bnc" id="L1107" title="All 2 branches missed.">                        if (!&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) return poJSON;</span>
+                    } else {
+                        //validate if record is modified
+<span class="nc" id="L1110">                        loMail.updateRecord();</span>
+<span class="nc" id="L1111">                        loMail.setModifiedDate(poGRider.getServerDate());</span>
+<span class="nc" id="L1112">                        loMail.saveRecord();</span>
+                    }
+                }
+            }
+            
+<span class="nc bnc" id="L1117" title="All 2 branches missed.">            if (!paSocMed.isEmpty()){</span>
+<span class="nc bnc" id="L1118" title="All 2 branches missed.">                for (lnCtr = 0; lnCtr &lt;= paSocMed.size() - 1; lnCtr++){</span>
+<span class="nc" id="L1119">                    loSocMed = paSocMed.get(lnCtr);</span>
+
+<span class="nc bnc" id="L1121" title="All 2 branches missed.">                    if (loSocMed.getEditMode() == EditMode.ADDNEW){</span>
+<span class="nc" id="L1122">                        loSocMed.setModifiedDate(poGRider.getServerDate());</span>
+<span class="nc" id="L1123">                        poJSON = loSocMed.saveRecord();</span>
+<span class="nc bnc" id="L1124" title="All 2 branches missed.">                        if (!&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) return poJSON;</span>
+                    } else {
+                        //validate if record is modified
+<span class="nc" id="L1127">                        loSocMed.updateRecord();</span>
+<span class="nc" id="L1128">                        loSocMed.setModifiedDate(poGRider.getServerDate());</span>
+<span class="nc" id="L1129">                        loSocMed.saveRecord();</span>
+                    }
+                }
+            }
+            
+<span class="nc bnc" id="L1134" title="All 2 branches missed.">            if(poClientEmployment != null){</span>
+<span class="nc" id="L1135">                boolean lbHasClientEmp = true;</span>
+<span class="nc bnc" id="L1136" title="All 2 branches missed.">                if(poClientEmployment.getEditMode() == EditMode.ADDNEW){</span>
+<span class="nc bnc" id="L1137" title="All 4 branches missed.">                    lbHasClientEmp = poClientEmployment.getEmployerName() != null &amp;&amp; !&quot;&quot;.equals(poClientEmployment.getEmployerName());</span>
+<span class="nc bnc" id="L1138" title="All 2 branches missed.">                    if(!lbHasClientEmp){</span>
+<span class="nc bnc" id="L1139" title="All 4 branches missed.">                        lbHasClientEmp = poClientEmployment.getBusinessAddress() != null &amp;&amp; !&quot;&quot;.equals(poClientEmployment.getBusinessAddress());</span>
+                    }
+<span class="nc bnc" id="L1141" title="All 2 branches missed.">                    if(!lbHasClientEmp){</span>
+<span class="nc bnc" id="L1142" title="All 4 branches missed.">                        lbHasClientEmp = poClientEmployment.getIncomeSource() != null &amp;&amp; !&quot;&quot;.equals(poClientEmployment.getIncomeSource());</span>
+                    }
+<span class="nc bnc" id="L1144" title="All 2 branches missed.">                    if(!lbHasClientEmp){</span>
+<span class="nc bnc" id="L1145" title="All 4 branches missed.">                        lbHasClientEmp = poClientEmployment.getOfficeEmail() != null &amp;&amp; !&quot;&quot;.equals(poClientEmployment.getOfficeEmail());</span>
+                    }
+<span class="nc bnc" id="L1147" title="All 2 branches missed.">                    if(!lbHasClientEmp){</span>
+<span class="nc bnc" id="L1148" title="All 4 branches missed.">                        lbHasClientEmp = poClientEmployment.getPosition() != null &amp;&amp; !&quot;&quot;.equals(poClientEmployment.getPosition());</span>
+                    }
+<span class="nc bnc" id="L1150" title="All 2 branches missed.">                    if(!lbHasClientEmp){</span>
+<span class="nc bnc" id="L1151" title="All 2 branches missed.">                        lbHasClientEmp = poClientEmployment.getDependents() &gt; 0;</span>
+                    }
+<span class="nc bnc" id="L1153" title="All 2 branches missed.">                    if(!lbHasClientEmp){</span>
+<span class="nc bnc" id="L1154" title="All 2 branches missed.">                        lbHasClientEmp = poClientEmployment.getAddressYears() &gt; 0;</span>
+                    }
+<span class="nc bnc" id="L1156" title="All 2 branches missed.">                    if(!lbHasClientEmp){</span>
+<span class="nc bnc" id="L1157" title="All 2 branches missed.">                        lbHasClientEmp = poClientEmployment.getWorkYears() &gt; 0;</span>
+                    }
+                }
+                
+<span class="nc bnc" id="L1161" title="All 2 branches missed.">                if(lbHasClientEmp){</span>
+<span class="nc bnc" id="L1162" title="All 2 branches missed.">                    if(poClientEmployment.getEditMode() == EditMode.ADDNEW) {</span>
+<span class="nc" id="L1163">                        poClientEmployment.setClientId(poClient.getClientId());//save</span>
+<span class="nc" id="L1164">                        poJSON = poClientEmployment.saveRecord();</span>
+<span class="nc bnc" id="L1165" title="All 2 branches missed.">                        if (!&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L1166">                            return poJSON;</span>
+                        }
+                    } else {
+<span class="nc" id="L1169">                        poClientEmployment.updateRecord();</span>
+<span class="nc" id="L1170">                        poJSON = poClientEmployment.saveRecord();</span>
+<span class="nc bnc" id="L1171" title="All 2 branches missed.">                        if (!&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L1172">                            return poJSON;</span>
+                        }
+                    }
+                }
+            }
+            
+        }
+        
+<span class="nc" id="L1180">        poJSON = new JSONObject();</span>
+<span class="nc" id="L1181">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+<span class="nc" id="L1182">        poJSON.put(&quot;message&quot;, &quot;Record has been saved&quot;);</span>
+<span class="nc" id="L1183">        return poJSON;</span>
+    }
+   
+    @Override
+    public JSONObject searchRecord(String value, boolean byCode) throws SQLException, GuanzonException{
+        try{
+            
+<span class="nc" id="L1190">            String lsSQL = getSQ_Browse();</span>
+        
+<span class="nc bnc" id="L1192" title="All 2 branches missed.">            poJSON = ShowDialogFX.Search(poGRider,</span>
+                    lsSQL,
+                    value,
+                    &quot;Birthday»Name»Mobile»Email&quot;,
+                    &quot;dBirthDte»xFullName»xMobileNo»xEMailAdd&quot;,
+                    &quot;a.dBirthDte»TRIM(CONCAT(a.sLastName, ', ', a.sFrstName, IF(a.sSuffixNm &lt;&gt; '', CONCAT(' ', a.sSuffixNm, ''), ''), ' ', a.sMiddName))»IFNULL(c.sMobileNo, '')»IFNULL(d.sEMailAdd, '')&quot;,
+                    byCode ? 0 : 1);
+
+<span class="nc bnc" id="L1200" title="All 2 branches missed.">            if (poJSON != null) {</span>
+<span class="nc" id="L1201">                return poClient.openRecord((String) poJSON.get(&quot;sClientID&quot;));</span>
+            } else {
+<span class="nc" id="L1203">                poJSON = new JSONObject();</span>
+<span class="nc" id="L1204">                poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L1205">                poJSON.put(&quot;message&quot;, &quot;No record loaded.&quot;);</span>
+<span class="nc" id="L1206">                return poJSON;</span>
+            }
+
+<span class="nc" id="L1209">        }catch(Exception e){</span>
+<span class="nc" id="L1210">            logwrapr.severe(e.getMessage());</span>
+            
+<span class="nc" id="L1212">            poJSON = new JSONObject();</span>
+<span class="nc" id="L1213">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L1214">            poJSON.put(&quot;message&quot;, e.getMessage());</span>
+<span class="nc" id="L1215">            return poJSON;</span>
+        }
+    }
+    
+    @Override
+    public String getSQ_Browse(){
+<span class="nc" id="L1221">        String lsCondition = &quot;&quot;;</span>
+
+<span class="nc bnc" id="L1223" title="All 2 branches missed.">        if (psRecdStat.length() &gt; 1) {</span>
+<span class="nc bnc" id="L1224" title="All 2 branches missed.">            for (int lnCtr = 0; lnCtr &lt;= psRecdStat.length() - 1; lnCtr++) {</span>
+<span class="nc" id="L1225">                lsCondition += &quot;, &quot; + SQLUtil.toSQL(Character.toString(psRecdStat.charAt(lnCtr)));</span>
+            }
+
+<span class="nc" id="L1228">            lsCondition = &quot;a.cRecdStat IN (&quot; + lsCondition.substring(2) + &quot;)&quot;;</span>
+        } else {
+<span class="nc" id="L1230">            lsCondition = &quot;a.cRecdStat = &quot; + SQLUtil.toSQL(psRecdStat);</span>
+        }               
+        
+<span class="nc" id="L1233">        String lsSQL = &quot;SELECT&quot; +</span>
+                            &quot;  a.sClientID&quot; +
+                            &quot;, a.cClientTp&quot; +
+                            &quot;, a.sLastName&quot; +
+                            &quot;, a.sFrstName&quot; +
+                            &quot;, a.sMiddName&quot; +
+                            &quot;, a.sSuffixNm&quot; +
+                            &quot;, a.sMaidenNm&quot; +
+                            &quot;, a.sCompnyNm xFullName&quot; +
+                            &quot;, a.cGenderCd&quot; +
+                            &quot;, a.cCvilStat&quot; +
+                            &quot;, a.sCitizenx&quot; +
+                            &quot;, a.dBirthDte&quot; +
+                            &quot;, a.sBirthPlc&quot; +
+                            &quot;, a.sAddlInfo&quot; +
+                            &quot;, a.sSpouseID&quot; +
+                            &quot;, a.sTaxIDNox&quot; +
+                            &quot;, a.sLTOIDxxx&quot; +
+                            &quot;, a.sPHBNIDxx&quot; +
+                            &quot;, a.cLRClient&quot; +
+                            &quot;, a.cMCClient&quot; +
+                            &quot;, a.cSCClient&quot; +
+                            &quot;, a.cSPClient&quot; +
+                            &quot;, a.cCPClient&quot; +
+                            &quot;, a.cRecdStat&quot; +
+                            &quot;, a.sModified&quot; +
+                            &quot;, a.dModified&quot; +
+                            &quot;, TRIM(CONCAT(a.sLastName, ', ', a.sFrstName, IF(a.sSuffixNm &lt;&gt; '', CONCAT(' ', a.sSuffixNm, ''), ''), ' ', a.sMiddName)) xFullName &quot; +
+                            &quot;, IFNULL(c.sMobileNo, '') xMobileNo&quot; +
+                            &quot;, IFNULL(d.sEMailAdd, '') xEMailAdd&quot; +
+                        &quot; FROM Client_Master a&quot; +
+                            &quot; LEFT JOIN Client_Mobile c ON a.sClientID = c.sClientID AND c.cPrimaryx = '1'&quot; +
+                            &quot; LEFT JOIN Client_eMail_Address d ON a.sClientID = d.sClientID AND d.cPrimaryx = '1'&quot; ;
+        
+<span class="nc" id="L1267">        lsSQL = MiscUtil.addCondition(lsSQL, lsCondition);</span>
+        
+<span class="nc bnc" id="L1269" title="All 2 branches missed.">        if (psClientTp.length() &gt; 1) {</span>
+<span class="nc bnc" id="L1270" title="All 2 branches missed.">            for (int lnCtr = 0; lnCtr &lt;= psClientTp.length() - 1; lnCtr++) {</span>
+<span class="nc" id="L1271">                lsCondition += &quot;, &quot; + SQLUtil.toSQL(Character.toString(psClientTp.charAt(lnCtr)));</span>
+            }
+
+<span class="nc" id="L1274">            lsCondition = &quot;a.cClientTp IN (&quot; + lsCondition.substring(2) + &quot;)&quot;;</span>
+        } else {
+<span class="nc" id="L1276">            lsCondition = &quot;a.cClientTp = &quot; + SQLUtil.toSQL(psClientTp);</span>
+        }      
+        
+<span class="nc" id="L1279">        lsSQL = MiscUtil.addCondition(lsSQL, lsCondition);</span>
+        
+<span class="nc" id="L1281">        return MiscUtil.addCondition(lsSQL, lsCondition);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

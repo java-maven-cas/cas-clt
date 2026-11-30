@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>AP_Client_Bank_Account.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">cas-clt</a> &gt; <a href="index.source.html" class="el_package">ph.com.guanzongroup.cas.clt.controller</a> &gt; <span class="el_source">AP_Client_Bank_Account.java</span></div><h1>AP_Client_Bank_Account.java</h1><pre class="source lang-java linenums">/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package ph.com.guanzongroup.cas.clt.controller;
+
+import java.sql.SQLException;
+import org.guanzon.appdriver.agent.ShowDialogFX;
+import org.guanzon.appdriver.agent.services.Parameter;
+import org.guanzon.appdriver.base.GuanzonException;
+import org.guanzon.appdriver.base.MiscUtil;
+import org.guanzon.appdriver.base.SQLUtil;
+import org.guanzon.appdriver.constant.Logical;
+import ph.com.guanzongroup.cas.clt.model.Model_AP_Client_Bank_Account;
+import org.json.simple.JSONObject;
+
+/**
+ *
+ * @author kalyptus
+ */
+<span class="nc" id="L21">public class AP_Client_Bank_Account  extends Parameter{</span>
+    Model_AP_Client_Bank_Account poModel;
+    
+    @Override
+    public void initialize() {
+<span class="nc" id="L26">        psRecdStat = Logical.YES;</span>
+        
+<span class="nc" id="L28">        poModel = new Model_AP_Client_Bank_Account();</span>
+<span class="nc" id="L29">        poModel.setApplicationDriver(poGRider);</span>
+<span class="nc" id="L30">        poModel.setXML(&quot;Model_AP_Client_Bank_Account&quot;);</span>
+<span class="nc" id="L31">        poModel.setTableName(&quot;AP_Client_Bank_Account&quot;);</span>
+<span class="nc" id="L32">        poModel.initialize();</span>
+<span class="nc" id="L33">    }</span>
+    
+    @Override
+    public JSONObject isEntryOkay() {
+<span class="nc" id="L37">        poJSON = new JSONObject();</span>
+
+<span class="nc bnc" id="L39" title="All 2 branches missed.">        if (poModel.getClientID().isEmpty()){</span>
+<span class="nc" id="L40">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L41">            poJSON.put(&quot;message&quot;, &quot;Client must not be empty.&quot;);</span>
+<span class="nc" id="L42">            return poJSON;</span>
+        }
+
+<span class="nc bnc" id="L45" title="All 2 branches missed.">        if (poModel.getAccountNumber().isEmpty()){</span>
+<span class="nc" id="L46">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L47">            poJSON.put(&quot;message&quot;, &quot;Account Number must not be empty.&quot;);</span>
+<span class="nc" id="L48">            return poJSON;</span>
+        }
+
+<span class="nc bnc" id="L51" title="All 2 branches missed.">        if (poModel.getAccountName().isEmpty()){</span>
+<span class="nc" id="L52">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L53">            poJSON.put(&quot;message&quot;, &quot;Account Name must not be empty.&quot;);</span>
+<span class="nc" id="L54">            return poJSON;</span>
+        }
+        
+<span class="nc bnc" id="L57" title="All 2 branches missed.">        if (poModel.getBankID().isEmpty()){</span>
+<span class="nc" id="L58">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L59">            poJSON.put(&quot;message&quot;, &quot;Bank must not be empty.&quot;);</span>
+<span class="nc" id="L60">            return poJSON;</span>
+        }
+        
+<span class="nc" id="L63">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+<span class="nc" id="L64">        return poJSON;</span>
+    }
+    
+    @Override
+    public Model_AP_Client_Bank_Account getModel() {
+<span class="nc" id="L69">        return poModel;</span>
+    }
+    
+    @Override
+    public JSONObject searchRecord(String value, boolean byCode) throws SQLException, GuanzonException{
+<span class="nc" id="L74">        poJSON = ShowDialogFX.Search(poGRider,</span>
+<span class="nc bnc" id="L75" title="All 2 branches missed.">                getSQ_Browse(),</span>
+                value,
+                &quot;Company Name»Bank Name»Account Number»Account Name&quot;,
+                &quot;xFullName»sBankName»sActNumbr»sActNamex&quot;,
+                &quot;TRIM(IF(b.cClientTp = '0', CONCAT(b.sLastName, ', ', b.sFrstName, IF(TRIM(IFNull(b.sSuffixNm, '')) = '', ' ', CONCAT(' ', b.sSuffixNm, ' ')), b.sMiddName), b.sCompnyNm))»c.sBankName»a.sActNumbr»a.sActNamex&quot;,
+                byCode ? 2 : 3);
+
+<span class="nc bnc" id="L82" title="All 2 branches missed.">        if (poJSON != null) {</span>
+<span class="nc" id="L83">            return poModel.openRecord((String) poJSON.get(&quot;sAPBnkIDx&quot;));</span>
+        } else {
+<span class="nc" id="L85">            poJSON = new JSONObject();</span>
+<span class="nc" id="L86">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L87">            poJSON.put(&quot;message&quot;, &quot;No record loaded.&quot;);</span>
+<span class="nc" id="L88">            return poJSON;</span>
+        }
+    }
+    
+    public JSONObject searchRecordbyclient(String value, boolean byCode) throws SQLException, GuanzonException{
+<span class="nc" id="L93">        poJSON = ShowDialogFX.Search(poGRider,</span>
+<span class="nc bnc" id="L94" title="All 2 branches missed.">                getSQ_Browse(),</span>
+                value,
+                &quot;Company Name»Bank Name»Account Number»Account Name&quot;,
+                &quot;xFullName»sBankName»sActNumbr»sActNamex&quot;,
+                &quot;TRIM(IF(b.cClientTp = '0', CONCAT(b.sLastName, ', ', b.sFrstName, IF(TRIM(IFNull(b.sSuffixNm, '')) = '', ' ', CONCAT(' ', b.sSuffixNm, ' ')), b.sMiddName), b.sCompnyNm))»c.sBankName»a.sActNumbr»a.sActNamex&quot;,
+                byCode ? 0 : 1);
+
+<span class="nc bnc" id="L101" title="All 2 branches missed.">        if (poJSON != null) {</span>
+<span class="nc" id="L102">            return poModel.openRecord((String) poJSON.get(&quot;sAPBnkIDx&quot;));</span>
+        } else {
+<span class="nc" id="L104">            poJSON = new JSONObject();</span>
+<span class="nc" id="L105">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L106">            poJSON.put(&quot;message&quot;, &quot;No record loaded.&quot;);</span>
+<span class="nc" id="L107">            return poJSON;</span>
+        }
+    }
+    
+    public JSONObject searchRecord(String value, boolean byCode, String clientId) throws SQLException, GuanzonException{
+<span class="nc" id="L112">        String lsSQL = MiscUtil.addCondition(getSQ_Browse(), &quot;a.sClientID = &quot; + SQLUtil.toSQL(clientId));</span>
+        
+<span class="nc bnc" id="L114" title="All 2 branches missed.">        poJSON = ShowDialogFX.Search(poGRider,</span>
+                lsSQL,
+                value,
+                &quot;Company Name»Bank Name»Account Number»Account Name&quot;,
+                &quot;xFullName»sBankName»sActNumbr»sActNamex&quot;,
+                &quot;TRIM(IF(b.cClientTp = '0', CONCAT(b.sLastName, ', ', b.sFrstName, IF(TRIM(IFNull(b.sSuffixNm, '')) = '', ' ', CONCAT(' ', b.sSuffixNm, ' ')), b.sMiddName), b.sCompnyNm))»c.sBankName»a.sActNumbr»a.sActNamex&quot;,
+                byCode ? 5 : 1);
+
+<span class="nc bnc" id="L122" title="All 2 branches missed.">        if (poJSON != null) {</span>
+<span class="nc" id="L123">            return poModel.openRecord((String) poJSON.get(&quot;sAPBnkIDx&quot;));</span>
+        } else {
+<span class="nc" id="L125">            poJSON = new JSONObject();</span>
+<span class="nc" id="L126">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L127">            poJSON.put(&quot;message&quot;, &quot;No record loaded.&quot;);</span>
+<span class="nc" id="L128">            return poJSON;</span>
+        }
+    }
+    
+    //Arsiela 06-02-2026
+    //Search bank account filtered by bank id
+    public JSONObject searchRecordbyBanks(String value, String bankID, boolean byCode) throws SQLException, GuanzonException{
+<span class="nc" id="L135">        String lsSQL = &quot;&quot;;</span>
+<span class="nc" id="L136">        String lsCondition = &quot;&quot;;</span>
+
+<span class="nc bnc" id="L138" title="All 4 branches missed.">        if (bankID != null &amp;&amp; !bankID.isEmpty()) {</span>
+<span class="nc" id="L139">            lsCondition = &quot;a.sBankIDxx = &quot; + SQLUtil.toSQL(bankID);</span>
+        }
+
+<span class="nc" id="L142">         lsSQL = MiscUtil.addCondition(getSQ_Browse(), lsCondition);</span>
+<span class="nc bnc" id="L143" title="All 2 branches missed.">        poJSON = ShowDialogFX.Search(poGRider,</span>
+                lsSQL,
+                value,
+                &quot;Company Name»Bank Name»Account Number»Account Name&quot;,
+                &quot;xFullName»sBankName»sActNumbr»sActNamex&quot;,
+                &quot;TRIM(IF(b.cClientTp = '0', CONCAT(b.sLastName, ', ', b.sFrstName, IF(TRIM(IFNull(b.sSuffixNm, '')) = '', ' ', CONCAT(' ', b.sSuffixNm, ' ')), b.sMiddName), b.sCompnyNm))»c.sBankName»a.sActNumbr»a.sActNamex&quot;,
+                byCode ? 2 : 3);
+            
+<span class="nc bnc" id="L151" title="All 2 branches missed.">        if (poJSON != null) {</span>
+<span class="nc" id="L152">            return poModel.openRecord((String) poJSON.get(&quot;sAPBnkIDx&quot;));//sBnkActID</span>
+        } else {
+<span class="nc" id="L154">            poJSON = new JSONObject();</span>
+<span class="nc" id="L155">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L156">            poJSON.put(&quot;message&quot;, &quot;No record loaded.&quot;);</span>
+<span class="nc" id="L157">            return poJSON;</span>
+        }
+    }
+    
+    @Override
+    public String getSQ_Browse(){
+        String lsSQL;
+<span class="nc" id="L164">        String lsCondition = &quot;&quot;;</span>
+
+<span class="nc bnc" id="L166" title="All 2 branches missed.">        if (psRecdStat.length() &gt; 1) {</span>
+<span class="nc bnc" id="L167" title="All 2 branches missed.">            for (int lnCtr = 0; lnCtr &lt;= psRecdStat.length() - 1; lnCtr++) {</span>
+<span class="nc" id="L168">                lsCondition += &quot;, &quot; + SQLUtil.toSQL(Character.toString(psRecdStat.charAt(lnCtr)));</span>
+            }
+
+<span class="nc" id="L171">            lsCondition = &quot;a.cRecdStat IN (&quot; + lsCondition.substring(2) + &quot;)&quot;;</span>
+        } else {
+<span class="nc" id="L173">            lsCondition = &quot;a.cRecdStat = &quot; + SQLUtil.toSQL(psRecdStat);</span>
+        }
+        
+<span class="nc" id="L176">        lsSQL = &quot;SELECT&quot; + </span>
+                    &quot;  a.sAPBnkIDx&quot; +
+                    &quot;, a.sClientID&quot; +
+                    &quot;, a.sActNumbr&quot; +
+                    &quot;, a.sActNamex&quot; +
+                    &quot;, a.sBankIDxx&quot; +
+                    &quot;, a.cRecdStat&quot; +
+                    &quot;, TRIM(IF(b.cClientTp = '0', CONCAT(b.sLastName, ', ', b.sFrstName, IF(TRIM(IFNull(b.sSuffixNm, '')) = '', ' ', CONCAT(' ', b.sSuffixNm, ' ')), b.sMiddName), b.sCompnyNm)) xFullName&quot; +
+//                    &quot;, IF(a.cPrimaryx = '1', 'Yes', 'No') xPrimaryx&quot; +
+                    &quot;, c.sBankName&quot; +
+                &quot; FROM AP_Client_Bank_Account a&quot; +
+//                    &quot;, Client_Master b&quot; +
+                &quot;   LEFT JOIN Client_Master b ON b.sClientID = a.sClientID &quot; +
+                &quot; LEFT JOIN Banks c ON a.sBankIDxx = c.sBankIDxx &quot; +
+                &quot; WHERE a.sClientID = b.sClientID&quot;;
+<span class="nc" id="L191">        return MiscUtil.addCondition(lsSQL, lsCondition);</span>
+        
+    }    
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>
