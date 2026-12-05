@@ -836,162 +836,163 @@ import ph.com.guanzongroup.cas.clt.hook.ClientAccreditationListener;
 <span class="nc" id="L836">        loClient.setGRider(poGRider);</span>
 <span class="nc" id="L837">        loClient.setLogWrapper(null);</span>
 <span class="nc" id="L838">        loClient.setCategoryCode((String) getModel().getCategoryCode());</span>
+<span class="nc" id="L839">        loClient.setRequiredPayeee(true);</span>
 
         //filter client type 
-<span class="nc" id="L841">        loClient.setClientType(ClientType.INSTITUTION);</span>
+<span class="nc" id="L842">        loClient.setClientType(ClientType.INSTITUTION);</span>
 
         //searchRecord(fsValue,fbByCode) will run make sure to set client and bycode
         //bycode true client id
         //bycode false company
 
         //set search by code
-<span class="nc" id="L848">        loClient.setByCode(false);</span>
+<span class="nc" id="L849">        loClient.setByCode(false);</span>
 
         //set cilent empty, to create a new record
         //Arsiela - 05-22-2026 - Load Client of Create new Client
-<span class="nc" id="L852">        loClient.setClientId(lsClientId);</span>
+<span class="nc" id="L853">        loClient.setClientId(lsClientId);</span>
         
         //load record
-<span class="nc" id="L855">        CommonUtils.showModal(loClient);</span>
+<span class="nc" id="L856">        CommonUtils.showModal(loClient);</span>
 
         //load if button 
-<span class="nc bnc" id="L858" title="All 2 branches missed.">        if (!loClient.isCancelled()) {</span>
-<span class="nc" id="L859">            lsClientId = loClient.getClient().getModel().getClientId();</span>
+<span class="nc bnc" id="L859" title="All 2 branches missed.">        if (!loClient.isCancelled()) {</span>
+<span class="nc" id="L860">            lsClientId = loClient.getClient().getModel().getClientId();</span>
             //check existing record of client id to other supplier accreditation records
-<span class="nc" id="L861">            loResult = checkExistingSupplierRecord(lsClientId); //Moved script to method by Arsiela 05-23-2026 09:19 AM</span>
-<span class="nc bnc" id="L862" title="All 2 branches missed.">            if (&quot;error&quot;.equals((String) loResult.get(&quot;result&quot;))) {</span>
-<span class="nc" id="L863">                return loResult;</span>
+<span class="nc" id="L862">            loResult = checkExistingSupplierRecord(lsClientId); //Moved script to method by Arsiela 05-23-2026 09:19 AM</span>
+<span class="nc bnc" id="L863" title="All 2 branches missed.">            if (&quot;error&quot;.equals((String) loResult.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L864">                return loResult;</span>
             }
 
             //set company id for supplier accreditation
-<span class="nc bnc" id="L867" title="All 2 branches missed.">            getModel().setClientId(lsClientId != null ? lsClientId : &quot;&quot;);</span>
+<span class="nc bnc" id="L868" title="All 2 branches missed.">            getModel().setClientId(lsClientId != null ? lsClientId : &quot;&quot;);</span>
 
             //get address
-<span class="nc bnc" id="L870" title="All 2 branches missed.">            for(Model_Client_Address loAddr : loClient.getClient().AddressList()){</span>
+<span class="nc bnc" id="L871" title="All 2 branches missed.">            for(Model_Client_Address loAddr : loClient.getClient().AddressList()){</span>
 
                 //set primary address
-<span class="nc bnc" id="L873" title="All 2 branches missed.">                if (loAddr.isPrimaryAddress()) {</span>
+<span class="nc bnc" id="L874" title="All 2 branches missed.">                if (loAddr.isPrimaryAddress()) {</span>
                     
-<span class="nc bnc" id="L875" title="All 2 branches missed.">                    getModel().setAddressId(loAddr.getAddressId()!= null ? loAddr.getAddressId() : &quot;&quot;);</span>
+<span class="nc bnc" id="L876" title="All 2 branches missed.">                    getModel().setAddressId(loAddr.getAddressId()!= null ? loAddr.getAddressId() : &quot;&quot;);</span>
                     
-<span class="nc" id="L877">                    getModel().ClientAddress().setBarangayId(loAddr.getBarangayId());</span>
-<span class="nc" id="L878">                    getModel().ClientAddress().setTownId(loAddr.getTownId());</span>
-<span class="nc" id="L879">                    break;</span>
+<span class="nc" id="L878">                    getModel().ClientAddress().setBarangayId(loAddr.getBarangayId());</span>
+<span class="nc" id="L879">                    getModel().ClientAddress().setTownId(loAddr.getTownId());</span>
+<span class="nc" id="L880">                    break;</span>
                 }
-<span class="nc" id="L881">            }</span>
+<span class="nc" id="L882">            }</span>
 
             //get contact
-<span class="nc bnc" id="L884" title="All 2 branches missed.">            for(Model_Client_Institution_Contact loContact : loClient.getClient().InstiContactList()){</span>
+<span class="nc bnc" id="L885" title="All 2 branches missed.">            for(Model_Client_Institution_Contact loContact : loClient.getClient().InstiContactList()){</span>
 
                 //set primary contact person of company for supplier accreditation and ap client master
-<span class="nc bnc" id="L887" title="All 2 branches missed.">                if (loContact.isPrimaryContactPersion()) {</span>
-<span class="nc bnc" id="L888" title="All 2 branches missed.">                    getModel().setContactId(loContact.getContactPId()!= null ? loContact.getContactPId() : &quot;&quot;);</span>
-<span class="nc" id="L889">                    break;</span>
+<span class="nc bnc" id="L888" title="All 2 branches missed.">                if (loContact.isPrimaryContactPersion()) {</span>
+<span class="nc bnc" id="L889" title="All 2 branches missed.">                    getModel().setContactId(loContact.getContactPId()!= null ? loContact.getContactPId() : &quot;&quot;);</span>
+<span class="nc" id="L890">                    break;</span>
                 }
-<span class="nc" id="L891">            }</span>
+<span class="nc" id="L892">            }</span>
         }
-<span class="nc" id="L893">        loResult.put(&quot;result&quot;, &quot;success&quot;);</span>
-<span class="nc" id="L894">        return loResult;</span>
+<span class="nc" id="L894">        loResult.put(&quot;result&quot;, &quot;success&quot;);</span>
+<span class="nc" id="L895">        return loResult;</span>
     }
     
     private JSONObject checkExistingSupplierRecord(String fsClientId) throws SQLException{
-<span class="nc" id="L898">        JSONObject loResult = new JSONObject();</span>
+<span class="nc" id="L899">        JSONObject loResult = new JSONObject();</span>
         //check existing record of client id to other supplier accreditation records
-<span class="nc" id="L900">        String lsSQL = &quot;SELECT &quot; +</span>
+<span class="nc" id="L901">        String lsSQL = &quot;SELECT &quot; +</span>
                         &quot;* &quot; +
                        &quot;FROM &quot; +
                         &quot;Account_Client_Accreditation&quot;;
 
-<span class="nc bnc" id="L905" title="All 2 branches missed.">        lsSQL = MiscUtil.addCondition(lsSQL, </span>
-<span class="nc" id="L906">                                 &quot;sClientID = &quot; + SQLUtil.toSQL(fsClientId != null ? fsClientId: &quot;&quot; + &quot; &quot;) +</span>
+<span class="nc bnc" id="L906" title="All 2 branches missed.">        lsSQL = MiscUtil.addCondition(lsSQL, </span>
+<span class="nc" id="L907">                                 &quot;sClientID = &quot; + SQLUtil.toSQL(fsClientId != null ? fsClientId: &quot;&quot; + &quot; &quot;) +</span>
                                 &quot;AND &quot; +
-<span class="nc" id="L908">                                 &quot;(sTransNox &lt;&gt; &quot; + SQLUtil.toSQL(poModel.getTransactionNo()) +</span>
+<span class="nc" id="L909">                                 &quot;(sTransNox &lt;&gt; &quot; + SQLUtil.toSQL(poModel.getTransactionNo()) +</span>
                                 &quot;AND &quot; +
                                  &quot;cTranStat &lt;&gt; '4')&quot;
         );
 
-<span class="nc" id="L913">        ResultSet loRS = poGRider.executeQuery(lsSQL);</span>
-<span class="nc bnc" id="L914" title="All 2 branches missed.">        if (MiscUtil.RecordCount(loRS) &gt; 0) {</span>
-<span class="nc" id="L915">            loResult.put(&quot;result&quot;, &quot;error&quot;);</span>
-<span class="nc" id="L916">            loResult.put(&quot;message&quot;, &quot;Client is already accredited as supplier!&quot;);</span>
-<span class="nc" id="L917">            return loResult;</span>
+<span class="nc" id="L914">        ResultSet loRS = poGRider.executeQuery(lsSQL);</span>
+<span class="nc bnc" id="L915" title="All 2 branches missed.">        if (MiscUtil.RecordCount(loRS) &gt; 0) {</span>
+<span class="nc" id="L916">            loResult.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L917">            loResult.put(&quot;message&quot;, &quot;Client is already accredited as supplier!&quot;);</span>
+<span class="nc" id="L918">            return loResult;</span>
         }
-<span class="nc" id="L919">        MiscUtil.close(loRS);</span>
+<span class="nc" id="L920">        MiscUtil.close(loRS);</span>
         
-<span class="nc" id="L921">        loResult.put(&quot;result&quot;, &quot;success&quot;);</span>
-<span class="nc" id="L922">        loResult.put(&quot;message&quot;, &quot;success&quot;);</span>
-<span class="nc" id="L923">        return loResult;</span>
+<span class="nc" id="L922">        loResult.put(&quot;result&quot;, &quot;success&quot;);</span>
+<span class="nc" id="L923">        loResult.put(&quot;message&quot;, &quot;success&quot;);</span>
+<span class="nc" id="L924">        return loResult;</span>
     }
     
     public JSONObject StatusChange(String fStatus) throws SQLException, GuanzonException, CloneNotSupportedException{
-<span class="nc" id="L927">        poGRider.beginTrans(fStatus, fStatus, SOURCE_CODE, SOURCE_CODE);</span>
+<span class="nc" id="L928">        poGRider.beginTrans(fStatus, fStatus, SOURCE_CODE, SOURCE_CODE);</span>
         
-<span class="nc" id="L929">        poJSON = statusChange(getModel().getTable(), getModel().getTransactionNo(), fStatus, true);</span>
-<span class="nc bnc" id="L930" title="All 2 branches missed.">        if (poJSON.get(&quot;result&quot;).equals(&quot;error&quot;)) {</span>
-<span class="nc" id="L931">            poGRider.rollbackTrans();</span>
+<span class="nc" id="L930">        poJSON = statusChange(getModel().getTable(), getModel().getTransactionNo(), fStatus, true);</span>
+<span class="nc bnc" id="L931" title="All 2 branches missed.">        if (poJSON.get(&quot;result&quot;).equals(&quot;error&quot;)) {</span>
+<span class="nc" id="L932">            poGRider.rollbackTrans();</span>
         }
-<span class="nc" id="L933">        poGRider.commitTrans();</span>
-<span class="nc" id="L934">        return poJSON;</span>
+<span class="nc" id="L934">        poGRider.commitTrans();</span>
+<span class="nc" id="L935">        return poJSON;</span>
     }
 
     public JSONObject CloseTransaction() throws SQLException, GuanzonException, CloneNotSupportedException {
-<span class="nc" id="L938">        poJSON = new JSONObject();</span>
+<span class="nc" id="L939">        poJSON = new JSONObject();</span>
         
         //initliaze ongoing record status, for validator
-<span class="nc" id="L941">        psValidStatus = AccountAccreditationStatus.CONFIRMED;</span>
+<span class="nc" id="L942">        psValidStatus = AccountAccreditationStatus.CONFIRMED;</span>
         
         //initialize validator
-<span class="nc" id="L944">        poJSON = isEntryOkay();</span>
-<span class="nc bnc" id="L945" title="All 2 branches missed.">        if (&quot;error&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
-<span class="nc" id="L946">            return poJSON;</span>
+<span class="nc" id="L945">        poJSON = isEntryOkay();</span>
+<span class="nc bnc" id="L946" title="All 2 branches missed.">        if (&quot;error&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L947">            return poJSON;</span>
         }
-<span class="nc" id="L948">        poGRider.beginTrans(&quot;UPDATE STATUS&quot;, &quot;ConfirmTransaction&quot;, SOURCE_CODE, getModel().getTransactionNo());</span>
+<span class="nc" id="L949">        poGRider.beginTrans(&quot;UPDATE STATUS&quot;, &quot;ConfirmTransaction&quot;, SOURCE_CODE, getModel().getTransactionNo());</span>
  
 
         //if Accreditation 
-<span class="nc bnc" id="L952" title="All 2 branches missed.">        if (getModel().getAccountType().equals(&quot;0&quot;)) {</span>
+<span class="nc bnc" id="L953" title="All 2 branches missed.">        if (getModel().getAccountType().equals(&quot;0&quot;)) {</span>
             
             //initialize AP_Client_Object
-<span class="nc" id="L955">            AP_Client_Master loObject = getAPClientMaster(getModel().getClientId());</span>
+<span class="nc" id="L956">            AP_Client_Master loObject = getAPClientMaster(getModel().getClientId());</span>
 
             //check editmode if new or update
-<span class="nc bnc" id="L958" title="All 2 branches missed.">            if (loObject.getEditMode() == EditMode.ADDNEW) {</span>
+<span class="nc bnc" id="L959" title="All 2 branches missed.">            if (loObject.getEditMode() == EditMode.ADDNEW) {</span>
                 
-<span class="nc" id="L960">                loObject.getModel().setClientId(poModel.getClientId());</span>
-<span class="nc" id="L961">                loObject.getModel().setAddressId(poModel.getAddressId());</span>
-<span class="nc" id="L962">                loObject.getModel().setContactId(poModel.getContactId());</span>
-<span class="nc" id="L963">                loObject.getModel().setCategoryCode(poModel.getCategoryCode());</span>
-<span class="nc" id="L964">                loObject.getModel().setdateClientSince(poGRider.getServerDate());</span>
-<span class="nc" id="L965">                loObject.getModel().setBeginningDate(poGRider.getServerDate());</span>
+<span class="nc" id="L961">                loObject.getModel().setClientId(poModel.getClientId());</span>
+<span class="nc" id="L962">                loObject.getModel().setAddressId(poModel.getAddressId());</span>
+<span class="nc" id="L963">                loObject.getModel().setContactId(poModel.getContactId());</span>
+<span class="nc" id="L964">                loObject.getModel().setCategoryCode(poModel.getCategoryCode());</span>
+<span class="nc" id="L965">                loObject.getModel().setdateClientSince(poGRider.getServerDate());</span>
+<span class="nc" id="L966">                loObject.getModel().setBeginningDate(poGRider.getServerDate());</span>
                 
                 //if blacklisting set  Inactive record 
-<span class="nc bnc" id="L968" title="All 2 branches missed.">                loObject.getModel().setRecordStatus(getModel().getTransactionType().equals(&quot;1&quot;) ? &quot;0&quot; : &quot;1&quot;);</span>
+<span class="nc bnc" id="L969" title="All 2 branches missed.">                loObject.getModel().setRecordStatus(getModel().getTransactionType().equals(&quot;1&quot;) ? &quot;0&quot; : &quot;1&quot;);</span>
                 
-<span class="nc" id="L970">                poJSON = loObject.saveRecord();</span>
-<span class="nc bnc" id="L971" title="All 2 branches missed.">                if (&quot;error&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
-<span class="nc" id="L972">                    poGRider.rollbackTrans();</span>
-<span class="nc" id="L973">                    return poJSON;</span>
+<span class="nc" id="L971">                poJSON = loObject.saveRecord();</span>
+<span class="nc bnc" id="L972" title="All 2 branches missed.">                if (&quot;error&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L973">                    poGRider.rollbackTrans();</span>
+<span class="nc" id="L974">                    return poJSON;</span>
                 }
             } else {
                 
                 //make sure its onready mode
-<span class="nc bnc" id="L978" title="All 2 branches missed.">                if (loObject.getEditMode() == EditMode.UPDATE) {</span>
+<span class="nc bnc" id="L979" title="All 2 branches missed.">                if (loObject.getEditMode() == EditMode.UPDATE) {</span>
                     
                     //enter to update
-<span class="nc" id="L981">                    loObject.updateRecord();</span>
-<span class="nc" id="L982">                    loObject.getModel().setClientId(poModel.getClientId());</span>
-<span class="nc" id="L983">                    loObject.getModel().setAddressId(poModel.getAddressId());</span>
-<span class="nc" id="L984">                    loObject.getModel().setContactId(poModel.getContactId());</span>
-<span class="nc" id="L985">                    loObject.getModel().setCategoryCode(poModel.getCategoryCode());</span>
-<span class="nc" id="L986">                    loObject.getModel().setdateClientSince(poGRider.getServerDate());</span>
-<span class="nc" id="L987">                    loObject.getModel().setBeginningDate(poGRider.getServerDate());</span>
+<span class="nc" id="L982">                    loObject.updateRecord();</span>
+<span class="nc" id="L983">                    loObject.getModel().setClientId(poModel.getClientId());</span>
+<span class="nc" id="L984">                    loObject.getModel().setAddressId(poModel.getAddressId());</span>
+<span class="nc" id="L985">                    loObject.getModel().setContactId(poModel.getContactId());</span>
+<span class="nc" id="L986">                    loObject.getModel().setCategoryCode(poModel.getCategoryCode());</span>
+<span class="nc" id="L987">                    loObject.getModel().setdateClientSince(poGRider.getServerDate());</span>
+<span class="nc" id="L988">                    loObject.getModel().setBeginningDate(poGRider.getServerDate());</span>
                     
                     //if blacklisting set  Inactive record 
-<span class="nc bnc" id="L990" title="All 2 branches missed.">                    loObject.getModel().setRecordStatus(getModel().getTransactionType().equals(&quot;1&quot;) ? &quot;0&quot; : &quot;1&quot;);</span>
-<span class="nc" id="L991">                    poJSON = loObject.saveRecord();</span>
-<span class="nc bnc" id="L992" title="All 2 branches missed.">                    if (&quot;error&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
-<span class="nc" id="L993">                        poGRider.rollbackTrans();</span>
-<span class="nc" id="L994">                        return poJSON;</span>
+<span class="nc bnc" id="L991" title="All 2 branches missed.">                    loObject.getModel().setRecordStatus(getModel().getTransactionType().equals(&quot;1&quot;) ? &quot;0&quot; : &quot;1&quot;);</span>
+<span class="nc" id="L992">                    poJSON = loObject.saveRecord();</span>
+<span class="nc bnc" id="L993" title="All 2 branches missed.">                    if (&quot;error&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L994">                        poGRider.rollbackTrans();</span>
+<span class="nc" id="L995">                        return poJSON;</span>
                     }
                 }
 
@@ -1000,140 +1001,140 @@ import ph.com.guanzongroup.cas.clt.hook.ClientAccreditationListener;
             //Payee rows: cas-fund adds them through ClientAccreditationListener (cas-clt does not depend
             //on cas-fund). BR 05-23-2026: contact persons marked as payee (cPayeexxx = 1) each become a
             //payee of the supplier; when none is marked, the supplier itself is the payee.
-<span class="nc" id="L1003">            ClientInfo loClient = new ClientControllers(poGRider, logwrapr).ClientInfo();</span>
-<span class="nc" id="L1004">            loClient.initialize();</span>
-<span class="nc" id="L1005">            loClient.setWithParentClass(true);</span>
-<span class="nc" id="L1006">            loClient.setWithUI(false);</span>
+<span class="nc" id="L1004">            ClientInfo loClient = new ClientControllers(poGRider, logwrapr).ClientInfo();</span>
+<span class="nc" id="L1005">            loClient.initialize();</span>
+<span class="nc" id="L1006">            loClient.setWithParentClass(true);</span>
+<span class="nc" id="L1007">            loClient.setWithUI(false);</span>
 
-<span class="nc" id="L1008">            poJSON = loClient.openClientRecord(getModel().getClientId());</span>
-<span class="nc bnc" id="L1009" title="All 2 branches missed.">            if (!&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
-<span class="nc" id="L1010">                poGRider.rollbackTrans();</span>
-<span class="nc" id="L1011">                return poJSON;</span>
+<span class="nc" id="L1009">            poJSON = loClient.openClientRecord(getModel().getClientId());</span>
+<span class="nc bnc" id="L1010" title="All 2 branches missed.">            if (!&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L1011">                poGRider.rollbackTrans();</span>
+<span class="nc" id="L1012">                return poJSON;</span>
             }
-<span class="nc" id="L1013">            List&lt;ClientAccreditationListener.PayeeContact&gt; laPayees = new ArrayList&lt;&gt;();</span>
-<span class="nc bnc" id="L1014" title="All 2 branches missed.">            for (int lnCtr = 0; lnCtr &lt; loClient.getInstiContactCount(); lnCtr++) {</span>
-<span class="nc bnc" id="L1015" title="All 2 branches missed.">                if (Logical.YES.equals(loClient.InstiContact(lnCtr).getcPayeexxx())) {</span>
-<span class="nc" id="L1016">                    laPayees.add(new ClientAccreditationListener.PayeeContact(</span>
-<span class="nc" id="L1017">                            loClient.InstiContact(lnCtr).getcCPrsonID(),</span>
-<span class="nc" id="L1018">                            loClient.InstiContact(lnCtr).getContactPersonName().trim()));</span>
+<span class="nc" id="L1014">            List&lt;ClientAccreditationListener.PayeeContact&gt; laPayees = new ArrayList&lt;&gt;();</span>
+<span class="nc bnc" id="L1015" title="All 2 branches missed.">            for (int lnCtr = 0; lnCtr &lt; loClient.getInstiContactCount(); lnCtr++) {</span>
+<span class="nc bnc" id="L1016" title="All 2 branches missed.">                if (Logical.YES.equals(loClient.InstiContact(lnCtr).getcPayeexxx())) {</span>
+<span class="nc" id="L1017">                    laPayees.add(new ClientAccreditationListener.PayeeContact(</span>
+<span class="nc" id="L1018">                            loClient.InstiContact(lnCtr).getcCPrsonID(),</span>
+<span class="nc" id="L1019">                            loClient.InstiContact(lnCtr).getContactPersonName().trim()));</span>
                 }
             }
-<span class="nc" id="L1021">            poJSON = AccreditationListeners.notify(AccreditationListeners.registered(), poGRider,</span>
-<span class="nc" id="L1022">                    new ClientAccreditationListener.AccreditedClient(getModel().getClientId(),</span>
-<span class="nc" id="L1023">                            getModel().Client().getCompanyName().trim(), laPayees));</span>
-<span class="nc bnc" id="L1024" title="All 2 branches missed.">            if (!&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
-<span class="nc" id="L1025">                poGRider.rollbackTrans();</span>
-<span class="nc" id="L1026">                return poJSON;</span>
+<span class="nc" id="L1022">            poJSON = AccreditationListeners.notify(AccreditationListeners.registered(), poGRider,</span>
+<span class="nc" id="L1023">                    new ClientAccreditationListener.AccreditedClient(getModel().getClientId(),</span>
+<span class="nc" id="L1024">                            getModel().Client().getCompanyName().trim(), laPayees));</span>
+<span class="nc bnc" id="L1025" title="All 2 branches missed.">            if (!&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L1026">                poGRider.rollbackTrans();</span>
+<span class="nc" id="L1027">                return poJSON;</span>
             }
 
         }
         
-<span class="nc bnc" id="L1031" title="All 4 branches missed.">        if(psApprovalUser == null || &quot;&quot;.equals(psApprovalUser)){</span>
-<span class="nc" id="L1032">            psApprovalUser = poGRider.getUserID();</span>
+<span class="nc bnc" id="L1032" title="All 4 branches missed.">        if(psApprovalUser == null || &quot;&quot;.equals(psApprovalUser)){</span>
+<span class="nc" id="L1033">            psApprovalUser = poGRider.getUserID();</span>
         }
         
-<span class="nc" id="L1035">        String lsSQL = &quot;UPDATE &quot;</span>
-<span class="nc" id="L1036">                + poModel.getTable()</span>
-<span class="nc" id="L1037">                + &quot; SET sApproved= &quot; + SQLUtil.toSQL(psApprovalUser)</span>
-<span class="nc" id="L1038">                + &quot;, dApproved= &quot; + SQLUtil.toSQL(poGRider.getServerDate())</span>
-<span class="nc" id="L1039">                + &quot; WHERE sTransNox = &quot; + SQLUtil.toSQL(getModel().getTransactionNo());</span>
+<span class="nc" id="L1036">        String lsSQL = &quot;UPDATE &quot;</span>
+<span class="nc" id="L1037">                + poModel.getTable()</span>
+<span class="nc" id="L1038">                + &quot; SET sApproved= &quot; + SQLUtil.toSQL(psApprovalUser)</span>
+<span class="nc" id="L1039">                + &quot;, dApproved= &quot; + SQLUtil.toSQL(poGRider.getServerDate())</span>
+<span class="nc" id="L1040">                + &quot; WHERE sTransNox = &quot; + SQLUtil.toSQL(getModel().getTransactionNo());</span>
 
-<span class="nc" id="L1041">        Long lnResult = poGRider.executeQuery(lsSQL,</span>
-<span class="nc" id="L1042">                getModel().getTable(),</span>
-<span class="nc" id="L1043">                poGRider.getBranchCode(), &quot;&quot;, &quot;&quot;);</span>
-<span class="nc bnc" id="L1044" title="All 2 branches missed.">        if (lnResult &lt;= 0L) {</span>
-<span class="nc" id="L1045">            poGRider.rollbackTrans();</span>
+<span class="nc" id="L1042">        Long lnResult = poGRider.executeQuery(lsSQL,</span>
+<span class="nc" id="L1043">                getModel().getTable(),</span>
+<span class="nc" id="L1044">                poGRider.getBranchCode(), &quot;&quot;, &quot;&quot;);</span>
+<span class="nc bnc" id="L1045" title="All 2 branches missed.">        if (lnResult &lt;= 0L) {</span>
+<span class="nc" id="L1046">            poGRider.rollbackTrans();</span>
 
-<span class="nc" id="L1047">            poJSON = new JSONObject();</span>
-<span class="nc" id="L1048">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
-<span class="nc" id="L1049">            poJSON.put(&quot;message&quot;, &quot;Error updating the transaction status.&quot;);</span>
-<span class="nc" id="L1050">            return poJSON;</span>
+<span class="nc" id="L1048">            poJSON = new JSONObject();</span>
+<span class="nc" id="L1049">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L1050">            poJSON.put(&quot;message&quot;, &quot;Error updating the transaction status.&quot;);</span>
+<span class="nc" id="L1051">            return poJSON;</span>
         }
         
         //change status
-<span class="nc" id="L1054">        poJSON = statusChange(getModel().getTable(), (String) getModel().getValue(&quot;sTransNox&quot;),&quot;&quot;, psValidStatus, false,true);</span>
-<span class="nc bnc" id="L1055" title="All 2 branches missed.">        if (!&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
-<span class="nc" id="L1056">            poGRider.rollbackTrans();</span>
-<span class="nc" id="L1057">            return poJSON;</span>
+<span class="nc" id="L1055">        poJSON = statusChange(getModel().getTable(), (String) getModel().getValue(&quot;sTransNox&quot;),&quot;&quot;, psValidStatus, false,true);</span>
+<span class="nc bnc" id="L1056" title="All 2 branches missed.">        if (!&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L1057">            poGRider.rollbackTrans();</span>
+<span class="nc" id="L1058">            return poJSON;</span>
         }
 
-<span class="nc" id="L1060">        poGRider.commitTrans();</span>
+<span class="nc" id="L1061">        poGRider.commitTrans();</span>
 
-<span class="nc" id="L1062">        openRecord(getModel().getTransactionNo());</span>
+<span class="nc" id="L1063">        openRecord(getModel().getTransactionNo());</span>
         
-<span class="nc" id="L1064">        poJSON = new JSONObject();</span>
-<span class="nc" id="L1065">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
-<span class="nc" id="L1066">        poJSON.put(&quot;message&quot;, &quot;Transaction confirmed successfully.&quot;);</span>
+<span class="nc" id="L1065">        poJSON = new JSONObject();</span>
+<span class="nc" id="L1066">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+<span class="nc" id="L1067">        poJSON.put(&quot;message&quot;, &quot;Transaction confirmed successfully.&quot;);</span>
 
-<span class="nc" id="L1068">        return poJSON;</span>
+<span class="nc" id="L1069">        return poJSON;</span>
     }
 
     public JSONObject BlockTransaction() throws SQLException, GuanzonException, CloneNotSupportedException {
-<span class="nc" id="L1072">        poJSON = new JSONObject();</span>
+<span class="nc" id="L1073">        poJSON = new JSONObject();</span>
         
         //initliaze ongoing record status, for validator
-<span class="nc" id="L1075">        psValidStatus = AccountAccreditationStatus.BLOCKED;</span>
+<span class="nc" id="L1076">        psValidStatus = AccountAccreditationStatus.BLOCKED;</span>
         
         //initialize validator
-<span class="nc" id="L1078">        poJSON = isEntryOkay();</span>
-<span class="nc bnc" id="L1079" title="All 2 branches missed.">        if (&quot;error&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
-<span class="nc" id="L1080">            return poJSON;</span>
+<span class="nc" id="L1079">        poJSON = isEntryOkay();</span>
+<span class="nc bnc" id="L1080" title="All 2 branches missed.">        if (&quot;error&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L1081">            return poJSON;</span>
         }
-<span class="nc" id="L1082">        poGRider.beginTrans(&quot;UPDATE STATUS&quot;, &quot;BlockTransaction&quot;, SOURCE_CODE, getModel().getTransactionNo());</span>
+<span class="nc" id="L1083">        poGRider.beginTrans(&quot;UPDATE STATUS&quot;, &quot;BlockTransaction&quot;, SOURCE_CODE, getModel().getTransactionNo());</span>
  
         //if Accreditation 
-<span class="nc bnc" id="L1085" title="All 2 branches missed.">        if (getModel().getAccountType().equals(&quot;0&quot;)) {</span>
+<span class="nc bnc" id="L1086" title="All 2 branches missed.">        if (getModel().getAccountType().equals(&quot;0&quot;)) {</span>
             
             //initialize AP_Client_Object
-<span class="nc" id="L1088">            AP_Client_Master loObject = getAPClientMaster(getModel().getClientId());</span>
+<span class="nc" id="L1089">            AP_Client_Master loObject = getAPClientMaster(getModel().getClientId());</span>
             
             //make sure its onready mode
-<span class="nc bnc" id="L1091" title="All 2 branches missed.">            if (loObject.getEditMode() == EditMode.UPDATE) {</span>
+<span class="nc bnc" id="L1092" title="All 2 branches missed.">            if (loObject.getEditMode() == EditMode.UPDATE) {</span>
                 //Deactivate AP Client Master
-<span class="nc" id="L1093">                loObject.setWithParentClass(true);</span>
-<span class="nc" id="L1094">                loObject.setWithUI(false);</span>
-<span class="nc" id="L1095">                poJSON = loObject.BlockRecord();</span>
-<span class="nc bnc" id="L1096" title="All 2 branches missed.">                if (&quot;error&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
-<span class="nc" id="L1097">                    poGRider.rollbackTrans();</span>
-<span class="nc" id="L1098">                    return poJSON;</span>
+<span class="nc" id="L1094">                loObject.setWithParentClass(true);</span>
+<span class="nc" id="L1095">                loObject.setWithUI(false);</span>
+<span class="nc" id="L1096">                poJSON = loObject.BlockRecord();</span>
+<span class="nc bnc" id="L1097" title="All 2 branches missed.">                if (&quot;error&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L1098">                    poGRider.rollbackTrans();</span>
+<span class="nc" id="L1099">                    return poJSON;</span>
                 }
             }
         }
         
-<span class="nc bnc" id="L1103" title="All 4 branches missed.">        if(psApprovalUser == null || &quot;&quot;.equals(psApprovalUser)){</span>
-<span class="nc" id="L1104">            psApprovalUser = poGRider.getUserID();</span>
+<span class="nc bnc" id="L1104" title="All 4 branches missed.">        if(psApprovalUser == null || &quot;&quot;.equals(psApprovalUser)){</span>
+<span class="nc" id="L1105">            psApprovalUser = poGRider.getUserID();</span>
         }
         
         //change status
-<span class="nc" id="L1108">        poJSON = statusChange(getModel().getTable(), (String) getModel().getValue(&quot;sTransNox&quot;),&quot;&quot;, psValidStatus, false,true);</span>
-<span class="nc bnc" id="L1109" title="All 2 branches missed.">        if (!&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
-<span class="nc" id="L1110">            poGRider.rollbackTrans();</span>
-<span class="nc" id="L1111">            return poJSON;</span>
+<span class="nc" id="L1109">        poJSON = statusChange(getModel().getTable(), (String) getModel().getValue(&quot;sTransNox&quot;),&quot;&quot;, psValidStatus, false,true);</span>
+<span class="nc bnc" id="L1110" title="All 2 branches missed.">        if (!&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L1111">            poGRider.rollbackTrans();</span>
+<span class="nc" id="L1112">            return poJSON;</span>
         }
 
-<span class="nc" id="L1114">        poGRider.commitTrans();</span>
+<span class="nc" id="L1115">        poGRider.commitTrans();</span>
 
-<span class="nc" id="L1116">        openRecord(getModel().getTransactionNo());</span>
+<span class="nc" id="L1117">        openRecord(getModel().getTransactionNo());</span>
         
-<span class="nc" id="L1118">        poJSON = new JSONObject();</span>
-<span class="nc" id="L1119">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
-<span class="nc" id="L1120">        poJSON.put(&quot;message&quot;, &quot;Transaction blocked successfully.&quot;);</span>
+<span class="nc" id="L1119">        poJSON = new JSONObject();</span>
+<span class="nc" id="L1120">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+<span class="nc" id="L1121">        poJSON.put(&quot;message&quot;, &quot;Transaction blocked successfully.&quot;);</span>
 
-<span class="nc" id="L1122">        return poJSON;</span>
+<span class="nc" id="L1123">        return poJSON;</span>
     }
     
     public JSONObject VoidTransaction() throws SQLException, GuanzonException, CloneNotSupportedException {
-<span class="nc" id="L1126">        poJSON = new JSONObject();</span>
+<span class="nc" id="L1127">        poJSON = new JSONObject();</span>
 
         //initliaze ongoing record status, for validator
-<span class="nc" id="L1129">        psValidStatus = AccountAccreditationStatus.VOID;</span>
+<span class="nc" id="L1130">        psValidStatus = AccountAccreditationStatus.VOID;</span>
         
         //initialize validator
-<span class="nc" id="L1132">        poJSON = isEntryOkay();</span>
-<span class="nc bnc" id="L1133" title="All 2 branches missed.">        if (&quot;error&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
-<span class="nc" id="L1134">            return poJSON;</span>
+<span class="nc" id="L1133">        poJSON = isEntryOkay();</span>
+<span class="nc bnc" id="L1134" title="All 2 branches missed.">        if (&quot;error&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L1135">            return poJSON;</span>
         }
-<span class="nc" id="L1136">        poGRider.beginTrans(&quot;UPDATE STATUS&quot;, &quot;VoidTransaction&quot;, SOURCE_CODE, getModel().getTransactionNo());</span>
+<span class="nc" id="L1137">        poGRider.beginTrans(&quot;UPDATE STATUS&quot;, &quot;VoidTransaction&quot;, SOURCE_CODE, getModel().getTransactionNo());</span>
 
 //        String lsSQL = &quot;UPDATE &quot;
 //                + poModel.getTable()
@@ -1153,140 +1154,140 @@ import ph.com.guanzongroup.cas.clt.hook.ClientAccreditationListener;
 //        }
 
         //change status - Replace script above by status change - Arsiela - 05-28-2026
-<span class="nc" id="L1156">        poJSON = statusChange(getModel().getTable(), (String) getModel().getValue(&quot;sTransNox&quot;),&quot;&quot;, psValidStatus, false,true);</span>
-<span class="nc bnc" id="L1157" title="All 2 branches missed.">        if (!&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
-<span class="nc" id="L1158">            poGRider.rollbackTrans();</span>
-<span class="nc" id="L1159">            return poJSON;</span>
+<span class="nc" id="L1157">        poJSON = statusChange(getModel().getTable(), (String) getModel().getValue(&quot;sTransNox&quot;),&quot;&quot;, psValidStatus, false,true);</span>
+<span class="nc bnc" id="L1158" title="All 2 branches missed.">        if (!&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L1159">            poGRider.rollbackTrans();</span>
+<span class="nc" id="L1160">            return poJSON;</span>
         }
 
-<span class="nc" id="L1162">        poGRider.commitTrans();</span>
+<span class="nc" id="L1163">        poGRider.commitTrans();</span>
 
-<span class="nc" id="L1164">        openRecord(getModel().getTransactionNo());</span>
-<span class="nc" id="L1165">        poJSON = new JSONObject();</span>
-<span class="nc" id="L1166">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
-<span class="nc" id="L1167">        poJSON.put(&quot;message&quot;, &quot;Transaction voided successfully.&quot;);</span>
+<span class="nc" id="L1165">        openRecord(getModel().getTransactionNo());</span>
+<span class="nc" id="L1166">        poJSON = new JSONObject();</span>
+<span class="nc" id="L1167">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+<span class="nc" id="L1168">        poJSON.put(&quot;message&quot;, &quot;Transaction voided successfully.&quot;);</span>
 
-<span class="nc" id="L1169">        return poJSON;</span>
+<span class="nc" id="L1170">        return poJSON;</span>
     }
     
     public void ShowStatusHistory() throws SQLException, GuanzonException, Exception{
         
-<span class="nc" id="L1174">        CachedRowSet crs = getStatusHistory();</span>
-<span class="nc" id="L1175">            crs.beforeFirst();</span>
+<span class="nc" id="L1175">        CachedRowSet crs = getStatusHistory();</span>
+<span class="nc" id="L1176">            crs.beforeFirst();</span>
             
-<span class="nc bnc" id="L1177" title="All 2 branches missed.">            while(crs.next()){</span>
+<span class="nc bnc" id="L1178" title="All 2 branches missed.">            while(crs.next()){</span>
                 
-<span class="nc bnc" id="L1179" title="All 6 branches missed.">                switch (crs.getString(&quot;cRefrStat&quot;)){</span>
+<span class="nc bnc" id="L1180" title="All 6 branches missed.">                switch (crs.getString(&quot;cRefrStat&quot;)){</span>
                     case &quot;&quot;:
-<span class="nc" id="L1181">                        crs.updateString(&quot;cRefrStat&quot;, &quot;-&quot;);</span>
-<span class="nc" id="L1182">                        break;</span>
+<span class="nc" id="L1182">                        crs.updateString(&quot;cRefrStat&quot;, &quot;-&quot;);</span>
+<span class="nc" id="L1183">                        break;</span>
                     case AccountAccreditationStatus.OPEN:
-<span class="nc" id="L1184">                        crs.updateString(&quot;cRefrStat&quot;, &quot;OPEN&quot;);</span>
-<span class="nc" id="L1185">                        break;</span>
+<span class="nc" id="L1185">                        crs.updateString(&quot;cRefrStat&quot;, &quot;OPEN&quot;);</span>
+<span class="nc" id="L1186">                        break;</span>
                     case AccountAccreditationStatus.CONFIRMED:
-<span class="nc" id="L1187">                        crs.updateString(&quot;cRefrStat&quot;, &quot;CONFIRMED&quot;);</span>
-<span class="nc" id="L1188">                        break;</span>
+<span class="nc" id="L1188">                        crs.updateString(&quot;cRefrStat&quot;, &quot;CONFIRMED&quot;);</span>
+<span class="nc" id="L1189">                        break;</span>
                     case AccountAccreditationStatus.VOID:
-<span class="nc" id="L1190">                        crs.updateString(&quot;cRefrStat&quot;, &quot;VOID&quot;);</span>
-<span class="nc" id="L1191">                        break;</span>
+<span class="nc" id="L1191">                        crs.updateString(&quot;cRefrStat&quot;, &quot;VOID&quot;);</span>
+<span class="nc" id="L1192">                        break;</span>
                     case AccountAccreditationStatus.BLOCKED:
-<span class="nc" id="L1193">                        crs.updateString(&quot;cRefrStat&quot;, &quot;BLOCKED&quot;);</span>
-<span class="nc" id="L1194">                        break;</span>
+<span class="nc" id="L1194">                        crs.updateString(&quot;cRefrStat&quot;, &quot;BLOCKED&quot;);</span>
+<span class="nc" id="L1195">                        break;</span>
                     default:
-<span class="nc" id="L1196">                        char ch = crs.getString(&quot;cRefrStat&quot;).charAt(0);</span>
-<span class="nc" id="L1197">                        String stat = String.valueOf((int) ch - 64);</span>
+<span class="nc" id="L1197">                        char ch = crs.getString(&quot;cRefrStat&quot;).charAt(0);</span>
+<span class="nc" id="L1198">                        String stat = String.valueOf((int) ch - 64);</span>
 
-<span class="nc bnc" id="L1199" title="All 5 branches missed.">                        switch (stat){</span>
+<span class="nc bnc" id="L1200" title="All 5 branches missed.">                        switch (stat){</span>
                             
                             case AccountAccreditationStatus.OPEN:
-<span class="nc" id="L1202">                                crs.updateString(&quot;cRefrStat&quot;, &quot;OPEN&quot;);</span>
-<span class="nc" id="L1203">                                break;</span>
+<span class="nc" id="L1203">                                crs.updateString(&quot;cRefrStat&quot;, &quot;OPEN&quot;);</span>
+<span class="nc" id="L1204">                                break;</span>
                             case AccountAccreditationStatus.CONFIRMED:
-<span class="nc" id="L1205">                                crs.updateString(&quot;cRefrStat&quot;, &quot;CONFIRMED&quot;);</span>
-<span class="nc" id="L1206">                                break;</span>
+<span class="nc" id="L1206">                                crs.updateString(&quot;cRefrStat&quot;, &quot;CONFIRMED&quot;);</span>
+<span class="nc" id="L1207">                                break;</span>
                             case AccountAccreditationStatus.VOID:
-<span class="nc" id="L1208">                                crs.updateString(&quot;cRefrStat&quot;, &quot;VOID&quot;);</span>
-<span class="nc" id="L1209">                                break;</span>
+<span class="nc" id="L1209">                                crs.updateString(&quot;cRefrStat&quot;, &quot;VOID&quot;);</span>
+<span class="nc" id="L1210">                                break;</span>
                             case AccountAccreditationStatus.BLOCKED:
-<span class="nc" id="L1211">                                crs.updateString(&quot;cRefrStat&quot;, &quot;BLOCKED&quot;);</span>
+<span class="nc" id="L1212">                                crs.updateString(&quot;cRefrStat&quot;, &quot;BLOCKED&quot;);</span>
                                 break;
                         }
                 }
-<span class="nc" id="L1215">                crs.updateRow(); </span>
+<span class="nc" id="L1216">                crs.updateRow(); </span>
             }
             
-<span class="nc" id="L1218">            JSONObject loJSON  = getEntryBy();</span>
-<span class="nc" id="L1219">            String entryBy = &quot;&quot;;</span>
-<span class="nc" id="L1220">            String entryDate = &quot;&quot;;</span>
+<span class="nc" id="L1219">            JSONObject loJSON  = getEntryBy();</span>
+<span class="nc" id="L1220">            String entryBy = &quot;&quot;;</span>
+<span class="nc" id="L1221">            String entryDate = &quot;&quot;;</span>
 
-<span class="nc bnc" id="L1222" title="All 2 branches missed.">            if (&quot;success&quot;.equals((String) loJSON.get(&quot;result&quot;))){</span>
-<span class="nc" id="L1223">                entryBy = (String) loJSON.get(&quot;sCompnyNm&quot;);</span>
-<span class="nc" id="L1224">                entryDate = (String) loJSON.get(&quot;sEntryDte&quot;);</span>
+<span class="nc bnc" id="L1223" title="All 2 branches missed.">            if (&quot;success&quot;.equals((String) loJSON.get(&quot;result&quot;))){</span>
+<span class="nc" id="L1224">                entryBy = (String) loJSON.get(&quot;sCompnyNm&quot;);</span>
+<span class="nc" id="L1225">                entryDate = (String) loJSON.get(&quot;sEntryDte&quot;);</span>
             }
 
-<span class="nc" id="L1227">            showStatusHistoryUI(&quot;Supplier Accreditation&quot;, (String) getModel().getTransactionNo(), entryBy, entryDate, crs);</span>
+<span class="nc" id="L1228">            showStatusHistoryUI(&quot;Supplier Accreditation&quot;, (String) getModel().getTransactionNo(), entryBy, entryDate, crs);</span>
             
-<span class="nc" id="L1229">    }</span>
+<span class="nc" id="L1230">    }</span>
     
     public JSONObject getEntryBy() throws SQLException, GuanzonException {
         
-<span class="nc" id="L1233">        poJSON = new JSONObject();</span>
+<span class="nc" id="L1234">        poJSON = new JSONObject();</span>
         
-<span class="nc" id="L1235">        String lsEntry = &quot;&quot;;</span>
-<span class="nc" id="L1236">        String lsEntryDate = &quot;&quot;;</span>
-<span class="nc" id="L1237">        String lsSQL =  &quot; SELECT b.sModified, b.dModified &quot; </span>
+<span class="nc" id="L1236">        String lsEntry = &quot;&quot;;</span>
+<span class="nc" id="L1237">        String lsEntryDate = &quot;&quot;;</span>
+<span class="nc" id="L1238">        String lsSQL =  &quot; SELECT b.sModified, b.dModified &quot; </span>
                         + &quot; FROM Account_Client_Accreditation a &quot;
-<span class="nc" id="L1239">                        + &quot; LEFT JOIN xxxAuditLogMaster b ON b.sSourceNo = a.sTransNox AND b.sEventNme LIKE 'ADD%NEW' AND b.sRemarksx = &quot; + SQLUtil.toSQL(poModel.getTable());</span>
-<span class="nc" id="L1240">        lsSQL = MiscUtil.addCondition(lsSQL, &quot; a.sTransNox =  &quot; + SQLUtil.toSQL(getModel().getTransactionNo())) ;</span>
-<span class="nc" id="L1241">        ResultSet loRS = poGRider.executeQuery(lsSQL);</span>
+<span class="nc" id="L1240">                        + &quot; LEFT JOIN xxxAuditLogMaster b ON b.sSourceNo = a.sTransNox AND b.sEventNme LIKE 'ADD%NEW' AND b.sRemarksx = &quot; + SQLUtil.toSQL(poModel.getTable());</span>
+<span class="nc" id="L1241">        lsSQL = MiscUtil.addCondition(lsSQL, &quot; a.sTransNox =  &quot; + SQLUtil.toSQL(getModel().getTransactionNo())) ;</span>
+<span class="nc" id="L1242">        ResultSet loRS = poGRider.executeQuery(lsSQL);</span>
         
         try {
-<span class="nc bnc" id="L1244" title="All 2 branches missed.">          if (MiscUtil.RecordCount(loRS) &gt; 0L) {</span>
-<span class="nc bnc" id="L1245" title="All 2 branches missed.">            if (loRS.next()) {</span>
-<span class="nc bnc" id="L1246" title="All 4 branches missed.">                if(loRS.getString(&quot;sModified&quot;) != null &amp;&amp; !&quot;&quot;.equals(loRS.getString(&quot;sModified&quot;))){</span>
-<span class="nc bnc" id="L1247" title="All 2 branches missed.">                    if(loRS.getString(&quot;sModified&quot;).length() &gt; 10){</span>
-<span class="nc" id="L1248">                        lsEntry = getSysUser(poGRider.Decrypt(loRS.getString(&quot;sModified&quot;))); </span>
+<span class="nc bnc" id="L1245" title="All 2 branches missed.">          if (MiscUtil.RecordCount(loRS) &gt; 0L) {</span>
+<span class="nc bnc" id="L1246" title="All 2 branches missed.">            if (loRS.next()) {</span>
+<span class="nc bnc" id="L1247" title="All 4 branches missed.">                if(loRS.getString(&quot;sModified&quot;) != null &amp;&amp; !&quot;&quot;.equals(loRS.getString(&quot;sModified&quot;))){</span>
+<span class="nc bnc" id="L1248" title="All 2 branches missed.">                    if(loRS.getString(&quot;sModified&quot;).length() &gt; 10){</span>
+<span class="nc" id="L1249">                        lsEntry = getSysUser(poGRider.Decrypt(loRS.getString(&quot;sModified&quot;))); </span>
                     } else {
-<span class="nc" id="L1250">                        lsEntry = getSysUser(loRS.getString(&quot;sModified&quot;)); </span>
+<span class="nc" id="L1251">                        lsEntry = getSysUser(loRS.getString(&quot;sModified&quot;)); </span>
                     }
                     // Get the LocalDateTime from your result set
-<span class="nc" id="L1253">                    LocalDateTime dModified = loRS.getObject(&quot;dModified&quot;, LocalDateTime.class);</span>
-<span class="nc" id="L1254">                    DateTimeFormatter formatter = DateTimeFormatter.ofPattern(&quot;MM-dd-yyyy HH:mm:ss&quot;);</span>
-<span class="nc" id="L1255">                    lsEntryDate =  dModified.format(formatter);</span>
+<span class="nc" id="L1254">                    LocalDateTime dModified = loRS.getObject(&quot;dModified&quot;, LocalDateTime.class);</span>
+<span class="nc" id="L1255">                    DateTimeFormatter formatter = DateTimeFormatter.ofPattern(&quot;MM-dd-yyyy HH:mm:ss&quot;);</span>
+<span class="nc" id="L1256">                    lsEntryDate =  dModified.format(formatter);</span>
                 }
             } 
           }
-<span class="nc" id="L1259">          MiscUtil.close(loRS);</span>
-<span class="nc" id="L1260">        } catch (SQLException e) {</span>
-<span class="nc" id="L1261">          poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
-<span class="nc" id="L1262">          poJSON.put(&quot;message&quot;, e.getMessage());</span>
-<span class="nc" id="L1263">          return poJSON;</span>
-<span class="nc" id="L1264">        } </span>
+<span class="nc" id="L1260">          MiscUtil.close(loRS);</span>
+<span class="nc" id="L1261">        } catch (SQLException e) {</span>
+<span class="nc" id="L1262">          poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L1263">          poJSON.put(&quot;message&quot;, e.getMessage());</span>
+<span class="nc" id="L1264">          return poJSON;</span>
+<span class="nc" id="L1265">        } </span>
         
-<span class="nc" id="L1266">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
-<span class="nc" id="L1267">        poJSON.put(&quot;sCompnyNm&quot;, lsEntry);</span>
-<span class="nc" id="L1268">        poJSON.put(&quot;sEntryDte&quot;, lsEntryDate);</span>
-<span class="nc" id="L1269">        return poJSON;</span>
+<span class="nc" id="L1267">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+<span class="nc" id="L1268">        poJSON.put(&quot;sCompnyNm&quot;, lsEntry);</span>
+<span class="nc" id="L1269">        poJSON.put(&quot;sEntryDte&quot;, lsEntryDate);</span>
+<span class="nc" id="L1270">        return poJSON;</span>
     }
     
     public String getSysUser(String fsId) throws SQLException, GuanzonException {
-<span class="nc" id="L1273">        String lsEntry = &quot;&quot;;</span>
-<span class="nc" id="L1274">        String lsSQL =   &quot; SELECT b.sCompnyNm from xxxSysUser a &quot; </span>
+<span class="nc" id="L1274">        String lsEntry = &quot;&quot;;</span>
+<span class="nc" id="L1275">        String lsSQL =   &quot; SELECT b.sCompnyNm from xxxSysUser a &quot; </span>
                        + &quot; LEFT JOIN Client_Master b ON b.sClientID = a.sEmployNo &quot;;
-<span class="nc" id="L1276">        lsSQL = MiscUtil.addCondition(lsSQL, &quot; a.sUserIDxx =  &quot; + SQLUtil.toSQL(fsId)) ;</span>
-<span class="nc" id="L1277">        ResultSet loRS = poGRider.executeQuery(lsSQL);</span>
+<span class="nc" id="L1277">        lsSQL = MiscUtil.addCondition(lsSQL, &quot; a.sUserIDxx =  &quot; + SQLUtil.toSQL(fsId)) ;</span>
+<span class="nc" id="L1278">        ResultSet loRS = poGRider.executeQuery(lsSQL);</span>
         try {
-<span class="nc bnc" id="L1279" title="All 2 branches missed.">          if (MiscUtil.RecordCount(loRS) &gt; 0L) {</span>
-<span class="nc bnc" id="L1280" title="All 2 branches missed.">            if (loRS.next()) {</span>
-<span class="nc" id="L1281">                lsEntry = loRS.getString(&quot;sCompnyNm&quot;);</span>
+<span class="nc bnc" id="L1280" title="All 2 branches missed.">          if (MiscUtil.RecordCount(loRS) &gt; 0L) {</span>
+<span class="nc bnc" id="L1281" title="All 2 branches missed.">            if (loRS.next()) {</span>
+<span class="nc" id="L1282">                lsEntry = loRS.getString(&quot;sCompnyNm&quot;);</span>
             } 
           }
-<span class="nc" id="L1284">          MiscUtil.close(loRS);</span>
-<span class="nc" id="L1285">        } catch (SQLException e) {</span>
-<span class="nc" id="L1286">          poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
-<span class="nc" id="L1287">          poJSON.put(&quot;message&quot;, e.getMessage());</span>
-<span class="nc" id="L1288">        } </span>
-<span class="nc" id="L1289">        return lsEntry;</span>
+<span class="nc" id="L1285">          MiscUtil.close(loRS);</span>
+<span class="nc" id="L1286">        } catch (SQLException e) {</span>
+<span class="nc" id="L1287">          poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L1288">          poJSON.put(&quot;message&quot;, e.getMessage());</span>
+<span class="nc" id="L1289">        } </span>
+<span class="nc" id="L1290">        return lsEntry;</span>
     }
     
     /**
@@ -1297,10 +1298,10 @@ import ph.com.guanzongroup.cas.clt.hook.ClientAccreditationListener;
     * @return JSONObject containing the result and message
     */
     private JSONObject setJSON(String fsResult, String fsMessage) {
-<span class="nc" id="L1300">        JSONObject loJSON = new JSONObject();</span>
-<span class="nc" id="L1301">        loJSON.put(&quot;result&quot;, fsResult);</span>
-<span class="nc" id="L1302">        loJSON.put(&quot;message&quot;, fsMessage);</span>
-<span class="nc" id="L1303">        return loJSON;</span>
+<span class="nc" id="L1301">        JSONObject loJSON = new JSONObject();</span>
+<span class="nc" id="L1302">        loJSON.put(&quot;result&quot;, fsResult);</span>
+<span class="nc" id="L1303">        loJSON.put(&quot;message&quot;, fsMessage);</span>
+<span class="nc" id="L1304">        return loJSON;</span>
     }
 
     /**
@@ -1312,7 +1313,7 @@ import ph.com.guanzongroup.cas.clt.hook.ClientAccreditationListener;
      * @return true if successful, false otherwise
      */
     public boolean isJSONSuccess(JSONObject foJSON) {
-<span class="nc bnc" id="L1315" title="All 4 branches missed.">        return (&quot;success&quot;.equals((String) foJSON.get(&quot;result&quot;)) || !&quot;error&quot;.equals((String) foJSON.get(&quot;result&quot;)));</span>
+<span class="nc bnc" id="L1316" title="All 4 branches missed.">        return (&quot;success&quot;.equals((String) foJSON.get(&quot;result&quot;)) || !&quot;error&quot;.equals((String) foJSON.get(&quot;result&quot;)));</span>
     }
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

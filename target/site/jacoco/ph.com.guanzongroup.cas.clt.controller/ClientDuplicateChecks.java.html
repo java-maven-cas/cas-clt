@@ -287,83 +287,93 @@ final class ClientDuplicateChecks {
 
     JSONObject checkExistingContactPerson(String fsClientId) throws SQLException, GuanzonException{
 <span class="fc" id="L289">        poJSON = new JSONObject();</span>
-<span class="fc" id="L290">        String lsValue = &quot;&quot;;</span>
-<span class="fc" id="L291">        List&lt;String&gt; laValue = new ArrayList&lt;&gt;();</span>
-<span class="pc bpc" id="L292" title="2 of 4 branches missed.">        if(fsClientId != null &amp;&amp; !&quot;&quot;.equals(fsClientId)){</span>
-<span class="fc" id="L293">            laValue.add(fsClientId);</span>
+<span class="fc" id="L290">        boolean hasPayee = false;</span>
+<span class="fc" id="L291">        String lsValue = &quot;&quot;;</span>
+<span class="fc" id="L292">        List&lt;String&gt; laValue = new ArrayList&lt;&gt;();</span>
+<span class="pc bpc" id="L293" title="2 of 4 branches missed.">        if(fsClientId != null &amp;&amp; !&quot;&quot;.equals(fsClientId)){</span>
+<span class="fc" id="L294">            laValue.add(fsClientId);</span>
         }
-<span class="pc bpc" id="L295" title="1 of 2 branches missed.">        for(int lnCtr = 0; lnCtr &lt; c.getInstiContactCount(); lnCtr++){</span>
-<span class="fc" id="L296">            lsValue = c.InstiContact(lnCtr).getcCPrsonID();</span>
-<span class="pc bpc" id="L297" title="2 of 4 branches missed.">            if(lsValue != null &amp;&amp; !&quot;&quot;.equals(lsValue)){</span>
-<span class="pc bpc" id="L298" title="1 of 2 branches missed.">                if(laValue.contains(lsValue)){</span>
-<span class="fc" id="L299">                    poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
-<span class="pc bpc" id="L300" title="2 of 4 branches missed.">                    if(fsClientId != null &amp;&amp; !&quot;&quot;.equals(fsClientId)){</span>
-<span class="fc" id="L301">                        poJSON.put(&quot;message&quot;, &quot;Contact person already exist at row &quot; +(lnCtr+1)+&quot;.&quot;);</span>
+<span class="pc bpc" id="L296" title="1 of 2 branches missed.">        for(int lnCtr = 0; lnCtr &lt; c.getInstiContactCount(); lnCtr++){</span>
+<span class="fc" id="L297">            lsValue = c.InstiContact(lnCtr).getcCPrsonID();</span>
+<span class="pc bpc" id="L298" title="2 of 4 branches missed.">            if(lsValue != null &amp;&amp; !&quot;&quot;.equals(lsValue)){</span>
+<span class="pc bpc" id="L299" title="1 of 2 branches missed.">                if(laValue.contains(lsValue)){</span>
+<span class="fc" id="L300">                    poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="pc bpc" id="L301" title="2 of 4 branches missed.">                    if(fsClientId != null &amp;&amp; !&quot;&quot;.equals(fsClientId)){</span>
+<span class="fc" id="L302">                        poJSON.put(&quot;message&quot;, &quot;Contact person already exist at row &quot; +(lnCtr+1)+&quot;.&quot;);</span>
                     } else {
-<span class="nc" id="L303">                        poJSON.put(&quot;message&quot;, &quot;Duplicate contact person at row &quot; +(lnCtr+1)+&quot;.&quot;);</span>
+<span class="nc" id="L304">                        poJSON.put(&quot;message&quot;, &quot;Duplicate contact person at row &quot; +(lnCtr+1)+&quot;.&quot;);</span>
                     }
-<span class="fc" id="L305">                    return poJSON;</span>
+<span class="fc" id="L306">                    return poJSON;</span>
                 }
-<span class="nc" id="L307">                laValue.add(lsValue);</span>
+<span class="nc" id="L308">                laValue.add(lsValue);</span>
+            }
+<span class="nc bnc" id="L310" title="All 4 branches missed.">            if (c.pbRequired &amp;&amp; &quot;1&quot;.equals(c.InstiContact(lnCtr).getcPayeexxx())) {</span>
+<span class="nc" id="L311">                hasPayee = true;</span>
             }
         }
+        //saving (no client id given) from accreditation: at least one contact person must be the payee
+<span class="nc bnc" id="L315" title="All 8 branches missed.">        if ((fsClientId == null || fsClientId.isEmpty()) &amp;&amp; c.pbRequired &amp;&amp; !hasPayee) {</span>
+<span class="nc" id="L316">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L317">            poJSON.put(&quot;message&quot;, &quot;Please set atleast 1 Contact Person as Payee&quot;);</span>
+<span class="nc" id="L318">            return poJSON;</span>
+        }
     
-<span class="nc" id="L311">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
-<span class="nc" id="L312">        poJSON.put(&quot;message&quot;, &quot;success&quot;);</span>
-<span class="nc" id="L313">        return poJSON;</span>
+<span class="nc" id="L321">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+<span class="nc" id="L322">        poJSON.put(&quot;message&quot;, &quot;success&quot;);</span>
+<span class="nc" id="L323">        return poJSON;</span>
     }
 
     JSONObject checkExistingCPSupplier(String fsClientId) throws SQLException, GuanzonException{
-<span class="fc" id="L317">        poJSON = new JSONObject();</span>
+<span class="fc" id="L327">        poJSON = new JSONObject();</span>
         //fix 2026-11-27: started false and was never set true, so every contact person was refused
-<span class="fc" id="L319">        boolean lbSuccess = true;</span>
-<span class="fc" id="L320">        Model_Client_Master loClient = new ClientModels(app()).ClientMaster();</span>
-<span class="fc" id="L321">        Model_Client_Institution_Contact loObj = new ClientModels(app()).ClientInstitutionContact();</span>
-<span class="fc" id="L322">        loObj.initialize();</span>
-<span class="fc" id="L323">        String lsSQL = MiscUtil.addCondition(MiscUtil.makeSelect(loObj), &quot; cCPrsonID = &quot; + SQLUtil.toSQL(fsClientId)</span>
-<span class="fc" id="L324">                                                + &quot; AND sClientID != &quot; + SQLUtil.toSQL(c.getModel().getClientId())</span>
+<span class="fc" id="L329">        boolean lbSuccess = true;</span>
+<span class="fc" id="L330">        Model_Client_Master loClient = new ClientModels(app()).ClientMaster();</span>
+<span class="fc" id="L331">        Model_Client_Institution_Contact loObj = new ClientModels(app()).ClientInstitutionContact();</span>
+<span class="fc" id="L332">        loObj.initialize();</span>
+<span class="fc" id="L333">        String lsSQL = MiscUtil.addCondition(MiscUtil.makeSelect(loObj), &quot; cCPrsonID = &quot; + SQLUtil.toSQL(fsClientId)</span>
+<span class="fc" id="L334">                                                + &quot; AND sClientID != &quot; + SQLUtil.toSQL(c.getModel().getClientId())</span>
                                                 );
         
-<span class="fc" id="L327">        ResultSet loRS = app().executeQuery(lsSQL);</span>
+<span class="fc" id="L337">        ResultSet loRS = app().executeQuery(lsSQL);</span>
         try {
-<span class="fc bfc" id="L329" title="All 2 branches covered.">            if (MiscUtil.RecordCount(loRS) &gt; 0) {</span>
-<span class="pc bpc" id="L330" title="1 of 2 branches missed.">                if(loRS.next()){</span>
-<span class="pc bpc" id="L331" title="2 of 4 branches missed.">                    if(loRS.getString(&quot;sClientID&quot;) != null &amp;&amp; !&quot;&quot;.equals(loRS.getString(&quot;sClientID&quot;))){</span>
-<span class="fc" id="L332">                        loClient.initialize();</span>
-<span class="fc" id="L333">                        loClient.openRecord(loRS.getString(&quot;sClientID&quot;));</span>
-<span class="fc" id="L334">                        lbSuccess = false;</span>
+<span class="fc bfc" id="L339" title="All 2 branches covered.">            if (MiscUtil.RecordCount(loRS) &gt; 0) {</span>
+<span class="pc bpc" id="L340" title="1 of 2 branches missed.">                if(loRS.next()){</span>
+<span class="pc bpc" id="L341" title="2 of 4 branches missed.">                    if(loRS.getString(&quot;sClientID&quot;) != null &amp;&amp; !&quot;&quot;.equals(loRS.getString(&quot;sClientID&quot;))){</span>
+<span class="fc" id="L342">                        loClient.initialize();</span>
+<span class="fc" id="L343">                        loClient.openRecord(loRS.getString(&quot;sClientID&quot;));</span>
+<span class="fc" id="L344">                        lbSuccess = false;</span>
                     }
                 }
             }
-<span class="fc" id="L338">            MiscUtil.close(loRS);</span>
-<span class="fc" id="L339">        } catch (SQLException e) {</span>
+<span class="fc" id="L348">            MiscUtil.close(loRS);</span>
+<span class="fc" id="L349">        } catch (SQLException e) {</span>
             //fix 2026-11-27: a failed check now stops instead of passing
-<span class="fc" id="L341">            return sqlError(e);</span>
-<span class="fc" id="L342">        }</span>
-<span class="fc bfc" id="L343" title="All 2 branches covered.">        if(lbSuccess){</span>
-<span class="fc" id="L344">            poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
-<span class="fc" id="L345">            poJSON.put(&quot;message&quot;, &quot;success&quot;);</span>
+<span class="fc" id="L351">            return sqlError(e);</span>
+<span class="fc" id="L352">        }</span>
+<span class="fc bfc" id="L353" title="All 2 branches covered.">        if(lbSuccess){</span>
+<span class="fc" id="L354">            poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+<span class="fc" id="L355">            poJSON.put(&quot;message&quot;, &quot;success&quot;);</span>
         } else {
-<span class="fc" id="L347">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
-<span class="pc bpc" id="L348" title="1 of 2 branches missed.">            if(loClient.getEditMode() == EditMode.READY){</span>
-<span class="fc" id="L349">                poJSON.put(&quot;message&quot;, &quot;Select contact person already connected to the supplier.\n&quot;</span>
-<span class="fc" id="L350">                                        + &quot;&lt;&quot; + loClient.getCompanyName() + &quot;&gt; Contact system administrator for assistance.&quot;);</span>
+<span class="fc" id="L357">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="pc bpc" id="L358" title="1 of 2 branches missed.">            if(loClient.getEditMode() == EditMode.READY){</span>
+<span class="fc" id="L359">                poJSON.put(&quot;message&quot;, &quot;Select contact person already connected to the supplier.\n&quot;</span>
+<span class="fc" id="L360">                                        + &quot;&lt;&quot; + loClient.getCompanyName() + &quot;&gt; Contact system administrator for assistance.&quot;);</span>
             } else { 
-<span class="nc" id="L352">                poJSON.put(&quot;message&quot;, &quot;Select contact person already connected to the supplier&quot;);</span>
+<span class="nc" id="L362">                poJSON.put(&quot;message&quot;, &quot;Select contact person already connected to the supplier&quot;);</span>
             }
         }
-<span class="fc" id="L355">        return poJSON;</span>
+<span class="fc" id="L365">        return poJSON;</span>
     }
 
     @SuppressWarnings(&quot;unchecked&quot;)
     private JSONObject sqlError(SQLException foError) {
-<span class="pc bpc" id="L360" title="1 of 2 branches missed.">        if (log() != null) {</span>
-<span class="nc" id="L361">            log().severe(foError.getMessage());</span>
+<span class="pc bpc" id="L370" title="1 of 2 branches missed.">        if (log() != null) {</span>
+<span class="nc" id="L371">            log().severe(foError.getMessage());</span>
         }
-<span class="fc" id="L363">        poJSON = new JSONObject();</span>
-<span class="fc" id="L364">        poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
-<span class="fc" id="L365">        poJSON.put(&quot;message&quot;, foError.getMessage());</span>
-<span class="fc" id="L366">        return poJSON;</span>
+<span class="fc" id="L373">        poJSON = new JSONObject();</span>
+<span class="fc" id="L374">        poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="fc" id="L375">        poJSON.put(&quot;message&quot;, foError.getMessage());</span>
+<span class="fc" id="L376">        return poJSON;</span>
     }
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

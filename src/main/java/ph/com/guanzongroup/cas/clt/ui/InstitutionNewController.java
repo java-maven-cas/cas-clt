@@ -276,6 +276,12 @@ public class InstitutionNewController implements Initializable {
         return pbCancelled;
     }
 
+    private boolean pbRequired;
+
+    public void setRequiredPayeee(boolean requiredPayment) {
+        pbRequired = requiredPayment;
+    }
+
     public void setCategoryCode(String categoryCd) {
         psCategory = categoryCd;
     }
@@ -315,6 +321,7 @@ public class InstitutionNewController implements Initializable {
                     break;
                 case "btnSave":
                     if (pnEditMode == EditMode.ADDNEW || pnEditMode == EditMode.UPDATE) {
+                        poClient.setRequiredPayeee(pbRequired);
                         poJSON = poClient.saveRecord();
                         if (!"success".equals((String) poJSON.get("result"))) {
                             ShowMessageFX.Warning(getStage(), (String) poJSON.get("message"), "Warning", MODULE);

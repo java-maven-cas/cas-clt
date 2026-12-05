@@ -141,40 +141,46 @@
                                                                 <Label styleClass="form-label" text="Mother's maiden name" minWidth="-Infinity" GridPane.columnIndex="2" GridPane.rowIndex="6"/>
                                                                 <TextField fx:id="txtPersonal12" styleClass="text-field" maxWidth="Infinity" GridPane.columnIndex="3" GridPane.rowIndex="6">
                                                                            </TextField>
-                                                                <Separator GridPane.rowIndex="7" GridPane.columnSpan="4"/>
-                                                                <Label styleClass="form-label" text="TIN no." minWidth="-Infinity" GridPane.columnIndex="0" GridPane.rowIndex="8"/>
-                                                                <TextField fx:id="txtPersonal13" promptText="XXX-XXX-XXX-XXX" styleClass="text-field" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="8">
+                                                                <Label styleClass="form-label" text="Father's name" minWidth="-Infinity" GridPane.columnIndex="0" GridPane.rowIndex="7"/>
+                                                                <TextField fx:id="txtPersonal25" styleClass="text-field" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="7">
                                                                            </TextField>
-                                                                <Label styleClass="form-label" text="National ID" minWidth="-Infinity" GridPane.columnIndex="2" GridPane.rowIndex="8"/>
-                                                                <TextField fx:id="txtPersonal15" promptText="XXX-XX-XXXXXX" styleClass="text-field" maxWidth="Infinity" GridPane.columnIndex="3" GridPane.rowIndex="8">
+                                                                <Label styleClass="form-label" text="Mother's name" minWidth="-Infinity" GridPane.columnIndex="2" GridPane.rowIndex="7"/>
+                                                                <TextField fx:id="txtPersonal26" styleClass="text-field" maxWidth="Infinity" GridPane.columnIndex="3" GridPane.rowIndex="7">
                                                                            </TextField>
-                                                                <Label styleClass="form-label" text="LTO ID" minWidth="-Infinity" GridPane.columnIndex="2" GridPane.rowIndex="9"/>
-                                                                <TextField fx:id="txtPersonal14" promptText="XXX-XX-XXXXXX" styleClass="text-field" visible="false" maxWidth="Infinity" GridPane.columnIndex="3" GridPane.rowIndex="9">
+                                                                <Separator GridPane.rowIndex="8" GridPane.columnSpan="4"/>
+                                                                <Label styleClass="form-label" text="TIN no." minWidth="-Infinity" GridPane.columnIndex="0" GridPane.rowIndex="9"/>
+                                                                <TextField fx:id="txtPersonal13" promptText="XXX-XXX-XXX-XXX" styleClass="text-field" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="9">
                                                                            </TextField>
-                                                                <Separator GridPane.rowIndex="10" GridPane.columnSpan="4"/>
-                                                                <Label styleClass="form-label" text="Source of income" minWidth="-Infinity" GridPane.columnIndex="0" GridPane.rowIndex="11"/>
-                                                                <TextField fx:id="txtPersonal17" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="11">
+                                                                <Label styleClass="form-label" text="National ID" minWidth="-Infinity" GridPane.columnIndex="2" GridPane.rowIndex="9"/>
+                                                                <TextField fx:id="txtPersonal15" promptText="XXX-XX-XXXXXX" styleClass="text-field" maxWidth="Infinity" GridPane.columnIndex="3" GridPane.rowIndex="9">
                                                                            </TextField>
-                                                                <Label styleClass="form-label" text="Employer / business" minWidth="-Infinity" GridPane.columnIndex="2" GridPane.rowIndex="11"/>
-                                                                <TextField fx:id="txtPersonal20" maxWidth="Infinity" GridPane.columnIndex="3" GridPane.rowIndex="11">
+                                                                <Label styleClass="form-label" text="LTO ID" minWidth="-Infinity" GridPane.columnIndex="2" GridPane.rowIndex="10"/>
+                                                                <TextField fx:id="txtPersonal14" promptText="XXX-XX-XXXXXX" styleClass="text-field" visible="false" maxWidth="Infinity" GridPane.columnIndex="3" GridPane.rowIndex="10">
                                                                            </TextField>
-                                                                <Label styleClass="form-label" text="Position" minWidth="-Infinity" GridPane.columnIndex="0" GridPane.rowIndex="12"/>
-                                                                <TextField fx:id="txtPersonal18" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="12">
+                                                                <Separator GridPane.rowIndex="11" GridPane.columnSpan="4"/>
+                                                                <Label styleClass="form-label" text="Source of income" minWidth="-Infinity" GridPane.columnIndex="0" GridPane.rowIndex="12"/>
+                                                                <TextField fx:id="txtPersonal17" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="12">
                                                                            </TextField>
-                                                                <Label styleClass="form-label" text="Office address" minWidth="-Infinity" GridPane.columnIndex="2" GridPane.rowIndex="12"/>
-                                                                <TextField fx:id="txtPersonal21" maxWidth="Infinity" GridPane.columnIndex="3" GridPane.rowIndex="12">
+                                                                <Label styleClass="form-label" text="Employer / business" minWidth="-Infinity" GridPane.columnIndex="2" GridPane.rowIndex="12"/>
+                                                                <TextField fx:id="txtPersonal20" maxWidth="Infinity" GridPane.columnIndex="3" GridPane.rowIndex="12">
                                                                            </TextField>
-                                                                <Label styleClass="form-label" text="Years at work" minWidth="-Infinity" GridPane.columnIndex="0" GridPane.rowIndex="13"/>
-                                                                <TextField fx:id="txtPersonal23" alignment="CENTER_RIGHT" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="13">
+                                                                <Label styleClass="form-label" text="Position" minWidth="-Infinity" GridPane.columnIndex="0" GridPane.rowIndex="13"/>
+                                                                <TextField fx:id="txtPersonal18" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="13">
                                                                            </TextField>
-                                                                <Label styleClass="form-label" text="Office email" minWidth="-Infinity" GridPane.columnIndex="2" GridPane.rowIndex="13"/>
-                                                                <TextField fx:id="txtPersonal22" maxWidth="Infinity" GridPane.columnIndex="3" GridPane.rowIndex="13">
+                                                                <Label styleClass="form-label" text="Office address" minWidth="-Infinity" GridPane.columnIndex="2" GridPane.rowIndex="13"/>
+                                                                <TextField fx:id="txtPersonal21" maxWidth="Infinity" GridPane.columnIndex="3" GridPane.rowIndex="13">
                                                                            </TextField>
-                                                                <Label styleClass="form-label" text="Gross income" minWidth="-Infinity" GridPane.columnIndex="0" GridPane.rowIndex="14"/>
-                                                                <TextField fx:id="txtPersonal24" alignment="CENTER_RIGHT" styleClass="text-field" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="14">
+                                                                <Label styleClass="form-label" text="Years at work" minWidth="-Infinity" GridPane.columnIndex="0" GridPane.rowIndex="14"/>
+                                                                <TextField fx:id="txtPersonal23" alignment="CENTER_RIGHT" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="14">
                                                                            </TextField>
-                                                                <Label styleClass="form-label" text="No. of dependents" minWidth="-Infinity" GridPane.columnIndex="2" GridPane.rowIndex="14"/>
-                                                                <TextField fx:id="txtPersonal19" alignment="CENTER_RIGHT" styleClass="text-field" maxWidth="Infinity" GridPane.columnIndex="3" GridPane.rowIndex="14">
+                                                                <Label styleClass="form-label" text="Office email" minWidth="-Infinity" GridPane.columnIndex="2" GridPane.rowIndex="14"/>
+                                                                <TextField fx:id="txtPersonal22" maxWidth="Infinity" GridPane.columnIndex="3" GridPane.rowIndex="14">
+                                                                           </TextField>
+                                                                <Label styleClass="form-label" text="Gross income" minWidth="-Infinity" GridPane.columnIndex="0" GridPane.rowIndex="15"/>
+                                                                <TextField fx:id="txtPersonal24" alignment="CENTER_RIGHT" styleClass="text-field" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="15">
+                                                                           </TextField>
+                                                                <Label styleClass="form-label" text="No. of dependents" minWidth="-Infinity" GridPane.columnIndex="2" GridPane.rowIndex="15"/>
+                                                                <TextField fx:id="txtPersonal19" alignment="CENTER_RIGHT" styleClass="text-field" maxWidth="Infinity" GridPane.columnIndex="3" GridPane.rowIndex="15">
                                                                            </TextField>
                                                             </children>
                                                         </GridPane>

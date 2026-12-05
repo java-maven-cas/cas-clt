@@ -51,6 +51,8 @@ public class ClientInfo extends Parameter{
     
     String psClientTp;
     String psCategory;
+    /** Accreditation: a new institution needs at least one contact person marked payee (cas-client 2026-12-05). */
+    boolean pbRequired;
 
     //the parts split out of this class (same package): searches, duplicate checks, entry rules
     private ClientLookups poLookups;
@@ -90,6 +92,7 @@ public class ClientInfo extends Parameter{
     @Override
     public void initialize() throws SQLException, GuanzonException{
         super.initialize();
+        pbRequired = false;
         
         psRecdStat = Logical.YES;
 
@@ -118,6 +121,11 @@ public class ClientInfo extends Parameter{
         return poClient;
     }
     
+    /** Accreditation sets this: saving a new institution then needs at least one contact person marked payee. */
+    public void setRequiredPayeee(boolean requiredPayment) {
+        pbRequired = requiredPayment;
+    }
+
     public void setClientType(String clientType){
         psClientTp = clientType;
     }

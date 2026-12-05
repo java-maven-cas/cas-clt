@@ -25,7 +25,10 @@ public class Model_Client_Mobile extends Model{
             poEntity.moveToInsertRow();
 
             MiscUtil.initRowSet(poEntity);
-            
+            poEntity.insertRow();
+            poEntity.moveToCurrentRow();
+
+            poEntity.absolute(1);
             //assign default values
             poEntity.updateObject("nUnreachx", 0);
             poEntity.updateObject("dLastVeri", SQLUtil.toDate("1900-01-01", SQLUtil.FORMAT_SHORT_DATE));
@@ -45,11 +48,6 @@ public class Model_Client_Mobile extends Model{
             poEntity.updateString("cNewMobil", Logical.YES);
             poEntity.updateString("cRecdStat", RecordStatus.ACTIVE);
             //end - assign default values
-
-            poEntity.insertRow();
-            poEntity.moveToCurrentRow();
-
-            poEntity.absolute(1);
 
             ID = poEntity.getMetaData().getColumnLabel(1);
 
@@ -184,4 +182,4 @@ public class Model_Client_Mobile extends Model{
         }
         return poClient;
     }
-}
+}

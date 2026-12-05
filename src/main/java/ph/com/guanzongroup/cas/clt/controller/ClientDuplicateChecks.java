@@ -287,6 +287,7 @@ final class ClientDuplicateChecks {
 
     JSONObject checkExistingContactPerson(String fsClientId) throws SQLException, GuanzonException{
         poJSON = new JSONObject();
+        boolean hasPayee = false;
         String lsValue = "";
         List<String> laValue = new ArrayList<>();
         if(fsClientId != null && !"".equals(fsClientId)){
@@ -306,6 +307,15 @@ final class ClientDuplicateChecks {
                 }
                 laValue.add(lsValue);
             }
+            if (c.pbRequired && "1".equals(c.InstiContact(lnCtr).getcPayeexxx())) {
+                hasPayee = true;
+            }
+        }
+        //saving (no client id given) from accreditation: at least one contact person must be the payee
+        if ((fsClientId == null || fsClientId.isEmpty()) && c.pbRequired && !hasPayee) {
+            poJSON.put("result", "error");
+            poJSON.put("message", "Please set atleast 1 Contact Person as Payee");
+            return poJSON;
         }
     
         poJSON.put("result", "success");

@@ -42,6 +42,7 @@ public class ClientGUI extends Application {
     private static boolean pbCancelled;
     
     private static String psCategory;
+    private static boolean pbRequired;
     
     public void setGRider(GRiderCAS griderCAS){
         poGRider = griderCAS;
@@ -85,6 +86,11 @@ public class ClientGUI extends Application {
     
     public boolean isCancelled(){
         return pbCancelled;
+    }
+    
+    /** Require at least one institution contact person flagged as payee on save. */
+    public void setRequiredPayeee(boolean requiredPayment) {
+        pbRequired = requiredPayment;
     }
     
     public void setCategoryCode(String categoryCd){
@@ -172,6 +178,9 @@ public class ClientGUI extends Application {
             controller.setLogWrapper(poWrapper);
             controller.setClientId(psClientId);
             controller.setCategoryCode(psCategory);
+            controller.setRequiredPayeee(pbRequired);
+            //static flag: reset so a later ClientGUI that does not set it is not affected
+            pbRequired = false;
 
             loader.setController(controller);
 

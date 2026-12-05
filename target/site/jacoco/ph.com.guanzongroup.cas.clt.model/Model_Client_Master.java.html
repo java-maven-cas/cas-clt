@@ -173,128 +173,144 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L173">        return (String) getValue(&quot;sSpouseID&quot;);</span>
     }
     
+    public JSONObject setFatherName(String fatherName){
+<span class="nc" id="L177">        return setValue(&quot;sFatherID&quot;, fatherName);</span>
+    }
+
+    public String getFatherName(){
+<span class="nc" id="L181">        return (String) getValue(&quot;sFatherID&quot;);</span>
+    }
+
+    public JSONObject setMotherName(String motherName){
+<span class="nc" id="L185">        return setValue(&quot;sMotherID&quot;, motherName);</span>
+    }
+
+    public String getMotherName(){
+<span class="nc" id="L189">        return (String) getValue(&quot;sMotherID&quot;);</span>
+    }
+
     public JSONObject setTaxIdNumber(String taxIdNumber){
-<span class="nc" id="L177">        return setValue(&quot;sTaxIDNox&quot;, taxIdNumber);</span>
+<span class="nc" id="L193">        return setValue(&quot;sTaxIDNox&quot;, taxIdNumber);</span>
     }
 
     public String getTaxIdNumber(){
-<span class="nc" id="L181">        return (String) getValue(&quot;sTaxIDNox&quot;);</span>
+<span class="nc" id="L197">        return (String) getValue(&quot;sTaxIDNox&quot;);</span>
     }
     
     public JSONObject setLTOClientId(String ltoClientID){
-<span class="nc" id="L185">        return setValue(&quot;sLTOIDxxx&quot;, ltoClientID);</span>
+<span class="nc" id="L201">        return setValue(&quot;sLTOIDxxx&quot;, ltoClientID);</span>
     }
 
     public String getLTOClientId(){
-<span class="nc" id="L189">        return (String) getValue(&quot;sLTOIDxxx&quot;);</span>
+<span class="nc" id="L205">        return (String) getValue(&quot;sLTOIDxxx&quot;);</span>
     }
     
     public JSONObject setPhNationalId(String phNationalId){
-<span class="nc" id="L193">        return setValue(&quot;sPHBNIDxx&quot;, phNationalId);</span>
+<span class="nc" id="L209">        return setValue(&quot;sPHBNIDxx&quot;, phNationalId);</span>
     }
 
     public String getPhNationalId(){
-<span class="nc" id="L197">        return (String) getValue(&quot;sPHBNIDxx&quot;);</span>
+<span class="nc" id="L213">        return (String) getValue(&quot;sPHBNIDxx&quot;);</span>
     }
     
     public JSONObject setCivilStatus(String CivilStatus) {
-<span class="nc" id="L201">        return setValue(&quot;cCvilStat&quot;, CivilStatus);</span>
+<span class="nc" id="L217">        return setValue(&quot;cCvilStat&quot;, CivilStatus);</span>
     }
 
     public String getCivilStatus() {
-<span class="nc" id="L205">        return (String) getValue(&quot;cCvilStat&quot;);</span>
+<span class="nc" id="L221">        return (String) getValue(&quot;cCvilStat&quot;);</span>
     }
     
     
     public JSONObject isLoanReceivableClient(boolean isLoanReceivableClient){
-<span class="nc bnc" id="L210" title="All 2 branches missed.">        return setValue(&quot;cLRClient&quot;, isLoanReceivableClient ? &quot;1&quot; : &quot;0&quot;);</span>
+<span class="nc bnc" id="L226" title="All 2 branches missed.">        return setValue(&quot;cLRClient&quot;, isLoanReceivableClient ? &quot;1&quot; : &quot;0&quot;);</span>
     }
 
     public boolean isLoanReceivableClient(){
-<span class="nc" id="L214">        return ((String) getValue(&quot;cLRClient&quot;)).equals(&quot;1&quot;);</span>
+<span class="nc" id="L230">        return ((String) getValue(&quot;cLRClient&quot;)).equals(&quot;1&quot;);</span>
     }
     
     public JSONObject isMotorcycleClient(boolean isMotorcycleClient){
-<span class="nc bnc" id="L218" title="All 2 branches missed.">        return setValue(&quot;cMCClient&quot;, isMotorcycleClient ? &quot;1&quot; : &quot;0&quot;);</span>
+<span class="nc bnc" id="L234" title="All 2 branches missed.">        return setValue(&quot;cMCClient&quot;, isMotorcycleClient ? &quot;1&quot; : &quot;0&quot;);</span>
     }
 
     public boolean isMotorcycleClient(){
-<span class="nc" id="L222">        return ((String) getValue(&quot;cMCClient&quot;)).equals(&quot;1&quot;);</span>
+<span class="nc" id="L238">        return ((String) getValue(&quot;cMCClient&quot;)).equals(&quot;1&quot;);</span>
     }
     
     public JSONObject isServiceCenterClient(boolean isServiceCenterClient){
-<span class="nc bnc" id="L226" title="All 2 branches missed.">        return setValue(&quot;cSCClient&quot;, isServiceCenterClient ? &quot;1&quot; : &quot;0&quot;);</span>
+<span class="nc bnc" id="L242" title="All 2 branches missed.">        return setValue(&quot;cSCClient&quot;, isServiceCenterClient ? &quot;1&quot; : &quot;0&quot;);</span>
     }
 
     public boolean isServiceCenterClient(){
-<span class="nc" id="L230">        return ((String) getValue(&quot;cSCClient&quot;)).equals(&quot;1&quot;);</span>
+<span class="nc" id="L246">        return ((String) getValue(&quot;cSCClient&quot;)).equals(&quot;1&quot;);</span>
     }
     
     public JSONObject isSparePartsClient(boolean isSparePartsClient){
-<span class="nc bnc" id="L234" title="All 2 branches missed.">        return setValue(&quot;isServiceCenterClient&quot;, isSparePartsClient ? &quot;1&quot; : &quot;0&quot;);</span>
+<span class="nc bnc" id="L250" title="All 2 branches missed.">        return setValue(&quot;isServiceCenterClient&quot;, isSparePartsClient ? &quot;1&quot; : &quot;0&quot;);</span>
     }
 
     public boolean isSparePartsClient(){
-<span class="nc" id="L238">        return ((String) getValue(&quot;isServiceCenterClient&quot;)).equals(&quot;1&quot;);</span>
+<span class="nc" id="L254">        return ((String) getValue(&quot;isServiceCenterClient&quot;)).equals(&quot;1&quot;);</span>
     }
     
     public JSONObject isMobilePhoneClient(boolean isMobilePhoneClient){
-<span class="nc bnc" id="L242" title="All 2 branches missed.">        return setValue(&quot;cCPClient&quot;, isMobilePhoneClient ? &quot;1&quot; : &quot;0&quot;);</span>
+<span class="nc bnc" id="L258" title="All 2 branches missed.">        return setValue(&quot;cCPClient&quot;, isMobilePhoneClient ? &quot;1&quot; : &quot;0&quot;);</span>
     }
 
     public boolean isMobilePhoneClient(){
-<span class="nc" id="L246">        return ((String) getValue(&quot;cCPClient&quot;)).equals(&quot;1&quot;);</span>
+<span class="nc" id="L262">        return ((String) getValue(&quot;cCPClient&quot;)).equals(&quot;1&quot;);</span>
     }
     
     public JSONObject setRecordStatus(String recordStatus){
-<span class="nc" id="L250">        return setValue(&quot;cRecdStat&quot;, recordStatus);</span>
+<span class="nc" id="L266">        return setValue(&quot;cRecdStat&quot;, recordStatus);</span>
     }
     
     public String getRecordStatus(){
-<span class="nc" id="L254">        return (String) getValue(&quot;cRecdStat&quot;);</span>
+<span class="nc" id="L270">        return (String) getValue(&quot;cRecdStat&quot;);</span>
     }
     
     public JSONObject setModifyingId(String modifyingId){
-<span class="nc" id="L258">        return setValue(&quot;sModified&quot;, modifyingId);</span>
+<span class="nc" id="L274">        return setValue(&quot;sModified&quot;, modifyingId);</span>
     }
     
     public String getModifyingId(){
-<span class="nc" id="L262">        return (String) getValue(&quot;sModified&quot;);</span>
+<span class="nc" id="L278">        return (String) getValue(&quot;sModified&quot;);</span>
     }
     
     public JSONObject setModifiedDate(Date modifiedDate){
-<span class="nc" id="L266">        return setValue(&quot;dModified&quot;, modifiedDate);</span>
+<span class="nc" id="L282">        return setValue(&quot;dModified&quot;, modifiedDate);</span>
     }
     
     public Date getModifiedDate(){
-<span class="nc" id="L270">        return (Date) getValue(&quot;dModified&quot;);</span>
+<span class="nc" id="L286">        return (Date) getValue(&quot;dModified&quot;);</span>
     }
     
     @Override
     public String getNextCode(){
-<span class="nc" id="L275">        return MiscUtil.getNextCode(getTable(), ID, true, poGRider.getGConnection().getConnection(), poGRider.getBranchCode()); </span>
+<span class="nc" id="L291">        return MiscUtil.getNextCode(getTable(), ID, true, poGRider.getGConnection().getConnection(), poGRider.getBranchCode()); </span>
     }
     
     public Model_TownCity BirthTown() throws SQLException, GuanzonException{
-<span class="nc bnc" id="L279" title="All 2 branches missed.">        if (poTownCity == null) {</span>
-<span class="nc" id="L280">            poTownCity = new Model_TownCity();</span>
-<span class="nc" id="L281">            poTownCity.setApplicationDriver(poGRider);</span>
-<span class="nc" id="L282">            poTownCity.setXML(&quot;Model_TownCity&quot;);</span>
-<span class="nc" id="L283">            poTownCity.setTableName(&quot;TownCity&quot;);</span>
-<span class="nc" id="L284">            poTownCity.initialize();</span>
+<span class="nc bnc" id="L295" title="All 2 branches missed.">        if (poTownCity == null) {</span>
+<span class="nc" id="L296">            poTownCity = new Model_TownCity();</span>
+<span class="nc" id="L297">            poTownCity.setApplicationDriver(poGRider);</span>
+<span class="nc" id="L298">            poTownCity.setXML(&quot;Model_TownCity&quot;);</span>
+<span class="nc" id="L299">            poTownCity.setTableName(&quot;TownCity&quot;);</span>
+<span class="nc" id="L300">            poTownCity.initialize();</span>
         }
-<span class="nc" id="L286">        return poTownCity;</span>
+<span class="nc" id="L302">        return poTownCity;</span>
     }
 
     public Model_Country Citizenship() throws SQLException, GuanzonException{
-<span class="nc bnc" id="L290" title="All 2 branches missed.">        if (poCountry == null) {</span>
-<span class="nc" id="L291">            poCountry = new Model_Country();</span>
-<span class="nc" id="L292">            poCountry.setApplicationDriver(poGRider);</span>
-<span class="nc" id="L293">            poCountry.setXML(&quot;Model_Country&quot;);</span>
-<span class="nc" id="L294">            poCountry.setTableName(&quot;Country&quot;);</span>
-<span class="nc" id="L295">            poCountry.initialize();</span>
+<span class="nc bnc" id="L306" title="All 2 branches missed.">        if (poCountry == null) {</span>
+<span class="nc" id="L307">            poCountry = new Model_Country();</span>
+<span class="nc" id="L308">            poCountry.setApplicationDriver(poGRider);</span>
+<span class="nc" id="L309">            poCountry.setXML(&quot;Model_Country&quot;);</span>
+<span class="nc" id="L310">            poCountry.setTableName(&quot;Country&quot;);</span>
+<span class="nc" id="L311">            poCountry.initialize();</span>
         }
-<span class="nc" id="L297">        return poCountry;</span>
+<span class="nc" id="L313">        return poCountry;</span>
     }
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

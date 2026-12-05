@@ -97,7 +97,7 @@ public class IndividualNewController implements Initializable {
     @FXML
     AnchorPane AnchorMain, anchorPersonal, anchorAddress, anchorMobile, anchorEmail, anchorSocMed, draggablePane;
     @FXML
-    TextField txtField01, txtField02, txtPersonal02, txtPersonal03, txtPersonal04, txtPersonal05, txtPersonal06, txtPersonal08, txtPersonal11, txtPersonal12, txtPersonal13, txtPersonal15, txtPersonal14, txtPersonal16, txtPersonal21, txtPersonal19, txtPersonal17, txtPersonal20, txtPersonal18, txtPersonal22, txtPersonal23, txtPersonal24, txtAddress03, txtAddress04, txtAddress05, txtAddress01, txtAddress02, txtAddress06, txtAddress07, txtMobile01, txtEmail01, txtSocial01;
+    TextField txtField01, txtField02, txtPersonal02, txtPersonal03, txtPersonal04, txtPersonal05, txtPersonal06, txtPersonal08, txtPersonal11, txtPersonal12, txtPersonal13, txtPersonal15, txtPersonal14, txtPersonal16, txtPersonal21, txtPersonal19, txtPersonal17, txtPersonal20, txtPersonal18, txtPersonal22, txtPersonal23, txtPersonal24, txtPersonal25, txtPersonal26, txtAddress03, txtAddress04, txtAddress05, txtAddress01, txtAddress02, txtAddress06, txtAddress07, txtMobile01, txtEmail01, txtSocial01;
     @FXML
     TextArea txtField03, txtSocial02;
     @FXML
@@ -579,6 +579,20 @@ public class IndividualNewController implements Initializable {
                     }
                     txtField.setText(String.valueOf(setIntegerValueToDecimalFormat(poClient.ClientEmployment().getGrossIncome(), false)));
                     break;
+                case 25:
+                    poJSON = poClient.getModel().setFatherName(lsValue);
+                    if (!"success".equals((String) poJSON.get("result"))) {
+                        ShowMessageFX.Error(getStage(), (String) poJSON.get("message"), "Warning", MODULE);
+                    }
+                    txtField.setText(poClient.getModel().getFatherName());
+                    break;
+                case 26:
+                    poJSON = poClient.getModel().setMotherName(lsValue);
+                    if (!"success".equals((String) poJSON.get("result"))) {
+                        ShowMessageFX.Error(getStage(), (String) poJSON.get("message"), "Warning", MODULE);
+                    }
+                    txtField.setText(poClient.getModel().getMotherName());
+                    break;
             }
         } else {//got focus
             txtField.selectAll();
@@ -733,6 +747,8 @@ public class IndividualNewController implements Initializable {
         txtPersonal22.focusedProperty().addListener(txtPersonal_Focus);
         txtPersonal23.focusedProperty().addListener(txtPersonal_Focus);
         txtPersonal24.focusedProperty().addListener(txtPersonal_Focus);
+        txtPersonal25.focusedProperty().addListener(txtPersonal_Focus);
+        txtPersonal26.focusedProperty().addListener(txtPersonal_Focus);
 
         txtPersonal02.setOnKeyPressed(this::txtPersonal_KeyPressed);
         txtPersonal03.setOnKeyPressed(this::txtPersonal_KeyPressed);
@@ -929,6 +945,8 @@ public class IndividualNewController implements Initializable {
         txtPersonal22.setText("");
         txtPersonal23.setText("");
         txtPersonal24.setText("");
+        txtPersonal25.setText("");
+        txtPersonal26.setText("");
 
         txtAddress01.setText("");
         txtAddress02.setText("");
@@ -1019,16 +1037,21 @@ public class IndividualNewController implements Initializable {
             poClient.getModel().setCivilStatus(String.valueOf(cmbPersonal10.getSelectionModel().getSelectedIndex()));
 
             cmbMobile01.getSelectionModel().selectFirst();
-            poClient.Mobile(pnMobile).setOwnershipType(String.valueOf(cmbMobile01.getSelectionModel().getSelectedIndex()));
-
             cmbMobile02.getSelectionModel().selectFirst();
-            poClient.Mobile(pnMobile).setMobileType(String.valueOf(cmbMobile02.getSelectionModel().getSelectedIndex()));
+            if (poClient.Mobile(pnMobile) != null) {
+                poClient.Mobile(pnMobile).setOwnershipType(String.valueOf(cmbMobile01.getSelectionModel().getSelectedIndex()));
+                poClient.Mobile(pnMobile).setMobileType(String.valueOf(cmbMobile02.getSelectionModel().getSelectedIndex()));
+            }
 
             cmbEmail01.getSelectionModel().selectFirst();
-            poClient.Mail(pnEmail).setOwnershipType(String.valueOf(cmbEmail01.getSelectionModel().getSelectedIndex()));
+            if (poClient.Mail(pnEmail) != null) {
+                poClient.Mail(pnEmail).setOwnershipType(String.valueOf(cmbEmail01.getSelectionModel().getSelectedIndex()));
+            }
 
             cmbSocMed01.getSelectionModel().selectFirst();
-            poClient.SocMed(pnSocmed).setSocMedType(String.valueOf(cmbSocMed01.getSelectionModel().getSelectedIndex()));
+            if (poClient.SocMed(pnSocmed) != null) {
+                poClient.SocMed(pnSocmed).setSocMedType(String.valueOf(cmbSocMed01.getSelectionModel().getSelectedIndex()));
+            }
 
             loadRecordPersonalInfo();
             addressTab().loadRecordAddress();
@@ -1089,7 +1112,7 @@ public class IndividualNewController implements Initializable {
                 }
             }
 
-            if (!poClient.getModel().getBirthPlaceId().equals("")) {
+            if (poClient.getModel().getBirthPlaceId() != null && !poClient.getModel().getBirthPlaceId().equals("")) {
 
                 TownCity loTownCity = new TownCity();
                 loTownCity.setApplicationDriver(poGRider);
@@ -1126,6 +1149,9 @@ public class IndividualNewController implements Initializable {
             txtPersonal22.setText(String.valueOf(poClient.ClientEmployment().getOfficeEmail()));
             txtPersonal23.setText(String.valueOf(poClient.ClientEmployment().getWorkYears()));
             txtPersonal24.setText(String.valueOf(setIntegerValueToDecimalFormat(poClient.ClientEmployment().getGrossIncome(), false)));
+
+            txtPersonal25.setText(poClient.getModel().getFatherName());
+            txtPersonal26.setText(poClient.getModel().getMotherName());
         } catch (SQLException | GuanzonException e) {
             e.printStackTrace();
         }

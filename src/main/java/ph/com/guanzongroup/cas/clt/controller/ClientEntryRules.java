@@ -59,7 +59,7 @@ final class ClientEntryRules {
             poJSON = c.poClient.setClientType(c.psClientTp);
             
             //remove empty address
-            if (c.paAddress.get(c.paAddress.size() - 1).getAddress().isEmpty()
+            if (!c.paAddress.isEmpty() && c.paAddress.get(c.paAddress.size() - 1).getAddress().isEmpty()
                 && c.paAddress.get(c.paAddress.size() - 1).getTownId().isEmpty() ) {
                 c.paAddress.remove(c.paAddress.size() - 1);
             }
@@ -103,7 +103,7 @@ final class ClientEntryRules {
                 c.poClient.setCompanyName(lsName);
                 
                 //remove empty mobile
-                if (c.paMobile.get(c.paMobile.size() - 1).getMobileNo().isEmpty()) {
+                if (!c.paMobile.isEmpty() && c.paMobile.get(c.paMobile.size() - 1).getMobileNo().isEmpty()) {
                     c.paMobile.remove(c.paMobile.size() - 1);
                 }
 
@@ -121,7 +121,7 @@ final class ClientEntryRules {
                 }
                 
                 //remove empty email address
-                if (c.paMail.get(c.paMail.size() - 1).getMailAddress().isEmpty()) {
+                if (!c.paMail.isEmpty() && c.paMail.get(c.paMail.size() - 1).getMailAddress().isEmpty()) {
                     c.paMail.remove(c.paMail.size() - 1);
                 }
                 
@@ -139,7 +139,7 @@ final class ClientEntryRules {
                }
                 
                 //remove empty social medias
-                if (c.paSocMed.get(c.paSocMed.size() - 1).getAccount().isEmpty()) {
+                if (!c.paSocMed.isEmpty() && c.paSocMed.get(c.paSocMed.size() - 1).getAccount().isEmpty()) {
                     c.paSocMed.remove(c.paSocMed.size() - 1);
                 }
                 

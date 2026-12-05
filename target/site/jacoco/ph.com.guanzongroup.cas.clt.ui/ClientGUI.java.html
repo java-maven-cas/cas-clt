@@ -42,225 +42,234 @@ import org.json.simple.JSONObject;
     private static boolean pbCancelled;
     
     private static String psCategory;
+    private static boolean pbRequired;
     
     public void setGRider(GRiderCAS griderCAS){
-<span class="nc" id="L47">        poGRider = griderCAS;</span>
-<span class="nc" id="L48">    }</span>
+<span class="nc" id="L48">        poGRider = griderCAS;</span>
+<span class="nc" id="L49">    }</span>
     
     public void setLogWrapper(LogWrapper wrapper){
-<span class="nc" id="L51">        poWrapper = wrapper;</span>
-<span class="nc" id="L52">    }</span>
+<span class="nc" id="L52">        poWrapper = wrapper;</span>
+<span class="nc" id="L53">    }</span>
     
     public void setClientId(String clientId){
-<span class="nc" id="L55">        psClientId = clientId;</span>
-<span class="nc" id="L56">    }</span>
+<span class="nc" id="L56">        psClientId = clientId;</span>
+<span class="nc" id="L57">    }</span>
     
     public void setRoleID(String roleId){
-<span class="nc" id="L59">        psRoleId = roleId;</span>
-<span class="nc" id="L60">    }</span>
+<span class="nc" id="L60">        psRoleId = roleId;</span>
+<span class="nc" id="L61">    }</span>
     
     public void setByCode(boolean byCode){
-<span class="nc" id="L63">        pbByCode = byCode;</span>
-<span class="nc" id="L64">    }</span>
+<span class="nc" id="L64">        pbByCode = byCode;</span>
+<span class="nc" id="L65">    }</span>
     public void setClientType(String clientType){
-<span class="nc" id="L66">        psClientTp = clientType;</span>
-<span class="nc" id="L67">    }</span>
+<span class="nc" id="L67">        psClientTp = clientType;</span>
+<span class="nc" id="L68">    }</span>
     
     public void setStagePosition(double X, double Y){
-<span class="nc" id="L70">        xOffset = X;</span>
-<span class="nc" id="L71">        yOffset = Y;</span>
-<span class="nc" id="L72">    }</span>
+<span class="nc" id="L71">        xOffset = X;</span>
+<span class="nc" id="L72">        yOffset = Y;</span>
+<span class="nc" id="L73">    }</span>
     
     public String getClientId() {
-<span class="nc" id="L75">        return psClientId;</span>
+<span class="nc" id="L76">        return psClientId;</span>
     }
     
     public ClientInfo getClient(){
-<span class="nc" id="L79">        return poClient;</span>
+<span class="nc" id="L80">        return poClient;</span>
     }
     
     public Client_Role getRole(){
-<span class="nc" id="L83">        return poRole;</span>
+<span class="nc" id="L84">        return poRole;</span>
     }
     
     public boolean isCancelled(){
-<span class="nc" id="L87">        return pbCancelled;</span>
+<span class="nc" id="L88">        return pbCancelled;</span>
     }
     
+    /** Require at least one institution contact person flagged as payee on save. */
+    public void setRequiredPayeee(boolean requiredPayment) {
+<span class="nc" id="L93">        pbRequired = requiredPayment;</span>
+<span class="nc" id="L94">    }</span>
+    
     public void setCategoryCode(String categoryCd){
-<span class="nc" id="L91">        psCategory = categoryCd;</span>
-<span class="nc" id="L92">    }</span>
+<span class="nc" id="L97">        psCategory = categoryCd;</span>
+<span class="nc" id="L98">    }</span>
     
     @Override
     public void start(Stage primaryStage) throws Exception {
         
         //search client record by id
-<span class="nc bnc" id="L98" title="All 4 branches missed.">        if(psClientId != null &amp;&amp; !psClientId.isEmpty()){</span>
+<span class="nc bnc" id="L104" title="All 4 branches missed.">        if(psClientId != null &amp;&amp; !psClientId.isEmpty()){</span>
             
-<span class="nc bnc" id="L100" title="All 2 branches missed.">            if (pbByCode) {</span>
-<span class="nc bnc" id="L101" title="All 2 branches missed.">                JSONObject loJSON = searchRecord(psClientId != null ? psClientId : &quot;&quot;, true);</span>
+<span class="nc bnc" id="L106" title="All 2 branches missed.">            if (pbByCode) {</span>
+<span class="nc bnc" id="L107" title="All 2 branches missed.">                JSONObject loJSON = searchRecord(psClientId != null ? psClientId : &quot;&quot;, true);</span>
 
-<span class="nc bnc" id="L103" title="All 2 branches missed.">                if (&quot;success&quot;.equals((String) loJSON.get(&quot;result&quot;))) {</span>
-<span class="nc bnc" id="L104" title="All 2 branches missed.">                    psClientId = (String) loJSON.get(&quot;clientId&quot;) != null ? (String) loJSON.get(&quot;clientId&quot;) : &quot;&quot;;</span>
+<span class="nc bnc" id="L109" title="All 2 branches missed.">                if (&quot;success&quot;.equals((String) loJSON.get(&quot;result&quot;))) {</span>
+<span class="nc bnc" id="L110" title="All 2 branches missed.">                    psClientId = (String) loJSON.get(&quot;clientId&quot;) != null ? (String) loJSON.get(&quot;clientId&quot;) : &quot;&quot;;</span>
                 }
-<span class="nc" id="L106">            } else {</span>
-<span class="nc bnc" id="L107" title="All 2 branches missed.">                JSONObject loJSON = searchRecord(psClientId != null ? psClientId : &quot;&quot;, false);</span>
-<span class="nc bnc" id="L108" title="All 2 branches missed.">                if (&quot;success&quot;.equals((String) loJSON.get(&quot;result&quot;))) {</span>
-<span class="nc bnc" id="L109" title="All 2 branches missed.">                    psClientId = (String) loJSON.get(&quot;clientId&quot;) != null ? (String) loJSON.get(&quot;clientId&quot;) : &quot;&quot;;</span>
+<span class="nc" id="L112">            } else {</span>
+<span class="nc bnc" id="L113" title="All 2 branches missed.">                JSONObject loJSON = searchRecord(psClientId != null ? psClientId : &quot;&quot;, false);</span>
+<span class="nc bnc" id="L114" title="All 2 branches missed.">                if (&quot;success&quot;.equals((String) loJSON.get(&quot;result&quot;))) {</span>
+<span class="nc bnc" id="L115" title="All 2 branches missed.">                    psClientId = (String) loJSON.get(&quot;clientId&quot;) != null ? (String) loJSON.get(&quot;clientId&quot;) : &quot;&quot;;</span>
                 }
 
             }
         }
         
-<span class="nc bnc" id="L115" title="All 2 branches missed.">        if (psClientTp.equals(ClientType.INDIVIDUAL)) {</span>
-<span class="nc" id="L116">            FXMLLoader loader = new FXMLLoader(getClass().getResource(&quot;/ph/com/guanzongroup/cas/clt/ui/IndividualNew.fxml&quot;));</span>
+<span class="nc bnc" id="L121" title="All 2 branches missed.">        if (psClientTp.equals(ClientType.INDIVIDUAL)) {</span>
+<span class="nc" id="L122">            FXMLLoader loader = new FXMLLoader(getClass().getResource(&quot;/ph/com/guanzongroup/cas/clt/ui/IndividualNew.fxml&quot;));</span>
 
-<span class="nc" id="L118">            IndividualNewController controller = new IndividualNewController();</span>
-<span class="nc" id="L119">            controller.setGRider(poGRider);</span>
-<span class="nc" id="L120">            controller.setLogWrapper(poWrapper);</span>
-<span class="nc" id="L121">            controller.setClientId(psClientId);</span>
+<span class="nc" id="L124">            IndividualNewController controller = new IndividualNewController();</span>
+<span class="nc" id="L125">            controller.setGRider(poGRider);</span>
+<span class="nc" id="L126">            controller.setLogWrapper(poWrapper);</span>
+<span class="nc" id="L127">            controller.setClientId(psClientId);</span>
 
-<span class="nc" id="L123">            loader.setController(controller);</span>
+<span class="nc" id="L129">            loader.setController(controller);</span>
 
-<span class="nc" id="L125">            Parent parent = loader.load();</span>
+<span class="nc" id="L131">            Parent parent = loader.load();</span>
 
-<span class="nc" id="L127">            parent.setOnMousePressed(new EventHandler&lt;MouseEvent&gt;() {</span>
+<span class="nc" id="L133">            parent.setOnMousePressed(new EventHandler&lt;MouseEvent&gt;() {</span>
                 @Override
                 public void handle(MouseEvent event) {
-<span class="nc" id="L130">                    xOffset = event.getSceneX();</span>
-<span class="nc" id="L131">                    yOffset = event.getSceneY();</span>
-<span class="nc" id="L132">                }</span>
+<span class="nc" id="L136">                    xOffset = event.getSceneX();</span>
+<span class="nc" id="L137">                    yOffset = event.getSceneY();</span>
+<span class="nc" id="L138">                }</span>
             });
-<span class="nc" id="L134">            parent.setOnMouseDragged(new EventHandler&lt;MouseEvent&gt;() {</span>
+<span class="nc" id="L140">            parent.setOnMouseDragged(new EventHandler&lt;MouseEvent&gt;() {</span>
                 @Override
                 public void handle(MouseEvent event) {
-<span class="nc" id="L137">                    primaryStage.setX(event.getScreenX() - xOffset);</span>
-<span class="nc" id="L138">                    primaryStage.setY(event.getScreenY() - yOffset);</span>
-<span class="nc" id="L139">                }</span>
+<span class="nc" id="L143">                    primaryStage.setX(event.getScreenX() - xOffset);</span>
+<span class="nc" id="L144">                    primaryStage.setY(event.getScreenY() - yOffset);</span>
+<span class="nc" id="L145">                }</span>
             });
 
-<span class="nc" id="L142">            Scene scene = new Scene(parent);</span>
-<span class="nc" id="L143">            primaryStage.setScene(scene);</span>
-<span class="nc" id="L144">            primaryStage.initStyle(StageStyle.TRANSPARENT);</span>
-<span class="nc" id="L145">            primaryStage.initModality(Modality.APPLICATION_MODAL);</span>
-<span class="nc" id="L146">            primaryStage.setTitle(&quot;Client Info&quot;);</span>
-<span class="nc" id="L147">            primaryStage.centerOnScreen();</span>
+<span class="nc" id="L148">            Scene scene = new Scene(parent);</span>
+<span class="nc" id="L149">            primaryStage.setScene(scene);</span>
+<span class="nc" id="L150">            primaryStage.initStyle(StageStyle.TRANSPARENT);</span>
+<span class="nc" id="L151">            primaryStage.initModality(Modality.APPLICATION_MODAL);</span>
+<span class="nc" id="L152">            primaryStage.setTitle(&quot;Client Info&quot;);</span>
+<span class="nc" id="L153">            primaryStage.centerOnScreen();</span>
             
-<span class="nc bnc" id="L149" title="All 2 branches missed.">            if (xOffset &gt; 0) primaryStage.setX((xOffset));</span>
-<span class="nc bnc" id="L150" title="All 2 branches missed.">            if (yOffset &gt; 0) primaryStage.setY((yOffset));</span>
+<span class="nc bnc" id="L155" title="All 2 branches missed.">            if (xOffset &gt; 0) primaryStage.setX((xOffset));</span>
+<span class="nc bnc" id="L156" title="All 2 branches missed.">            if (yOffset &gt; 0) primaryStage.setY((yOffset));</span>
             
-<span class="nc" id="L152">            primaryStage.showAndWait();</span>
+<span class="nc" id="L158">            primaryStage.showAndWait();</span>
 
-<span class="nc" id="L154">            pbCancelled = controller.isCancelled();</span>
-<span class="nc bnc" id="L155" title="All 2 branches missed.">            if (!pbCancelled) {</span>
-<span class="nc" id="L156">                poClient = controller.getClient();</span>
-<span class="nc" id="L157">                psClientId = controller.getClientId();</span>
+<span class="nc" id="L160">            pbCancelled = controller.isCancelled();</span>
+<span class="nc bnc" id="L161" title="All 2 branches missed.">            if (!pbCancelled) {</span>
+<span class="nc" id="L162">                poClient = controller.getClient();</span>
+<span class="nc" id="L163">                psClientId = controller.getClientId();</span>
             }
-<span class="nc bnc" id="L159" title="All 2 branches missed.">        } else if(psClientTp.equals(ClientType.INSTITUTION)) {</span>
+<span class="nc bnc" id="L165" title="All 2 branches missed.">        } else if(psClientTp.equals(ClientType.INSTITUTION)) {</span>
             
             //ensure category param is initialized before entry
-<span class="nc bnc" id="L162" title="All 4 branches missed.">            if (psCategory == null || psCategory.isEmpty()) {</span>
-<span class="nc" id="L163">                ShowMessageFX.Error(&quot;Please load category first!&quot;, &quot;Client Entry&quot;, null);</span>
-<span class="nc" id="L164">                pbCancelled = true;</span>
-<span class="nc" id="L165">                return;</span>
+<span class="nc bnc" id="L168" title="All 4 branches missed.">            if (psCategory == null || psCategory.isEmpty()) {</span>
+<span class="nc" id="L169">                ShowMessageFX.Error(&quot;Please load category first!&quot;, &quot;Client Entry&quot;, null);</span>
+<span class="nc" id="L170">                pbCancelled = true;</span>
+<span class="nc" id="L171">                return;</span>
             }
             
-<span class="nc" id="L168">            FXMLLoader loader = new FXMLLoader(getClass().getResource(&quot;/ph/com/guanzongroup/cas/clt/ui/InstitutionNew.fxml&quot;));</span>
+<span class="nc" id="L174">            FXMLLoader loader = new FXMLLoader(getClass().getResource(&quot;/ph/com/guanzongroup/cas/clt/ui/InstitutionNew.fxml&quot;));</span>
 
-<span class="nc" id="L170">            InstitutionNewController controller = new InstitutionNewController();</span>
-<span class="nc" id="L171">            controller.setGRider(poGRider);</span>
-<span class="nc" id="L172">            controller.setLogWrapper(poWrapper);</span>
-<span class="nc" id="L173">            controller.setClientId(psClientId);</span>
-<span class="nc" id="L174">            controller.setCategoryCode(psCategory);</span>
+<span class="nc" id="L176">            InstitutionNewController controller = new InstitutionNewController();</span>
+<span class="nc" id="L177">            controller.setGRider(poGRider);</span>
+<span class="nc" id="L178">            controller.setLogWrapper(poWrapper);</span>
+<span class="nc" id="L179">            controller.setClientId(psClientId);</span>
+<span class="nc" id="L180">            controller.setCategoryCode(psCategory);</span>
+<span class="nc" id="L181">            controller.setRequiredPayeee(pbRequired);</span>
+            //static flag: reset so a later ClientGUI that does not set it is not affected
+<span class="nc" id="L183">            pbRequired = false;</span>
 
-<span class="nc" id="L176">            loader.setController(controller);</span>
+<span class="nc" id="L185">            loader.setController(controller);</span>
 
-<span class="nc" id="L178">            Parent parent = loader.load();</span>
+<span class="nc" id="L187">            Parent parent = loader.load();</span>
 
-<span class="nc" id="L180">            parent.setOnMousePressed(new EventHandler&lt;MouseEvent&gt;() {</span>
+<span class="nc" id="L189">            parent.setOnMousePressed(new EventHandler&lt;MouseEvent&gt;() {</span>
                 @Override
                 public void handle(MouseEvent event) {
-<span class="nc" id="L183">                    xOffset = event.getSceneX();</span>
-<span class="nc" id="L184">                    yOffset = event.getSceneY();</span>
-<span class="nc" id="L185">                }</span>
+<span class="nc" id="L192">                    xOffset = event.getSceneX();</span>
+<span class="nc" id="L193">                    yOffset = event.getSceneY();</span>
+<span class="nc" id="L194">                }</span>
             });
-<span class="nc" id="L187">            parent.setOnMouseDragged(new EventHandler&lt;MouseEvent&gt;() {</span>
+<span class="nc" id="L196">            parent.setOnMouseDragged(new EventHandler&lt;MouseEvent&gt;() {</span>
                 @Override
                 public void handle(MouseEvent event) {
-<span class="nc" id="L190">                    primaryStage.setX(event.getScreenX() - xOffset);</span>
-<span class="nc" id="L191">                    primaryStage.setY(event.getScreenY() - yOffset);</span>
-<span class="nc" id="L192">                }</span>
+<span class="nc" id="L199">                    primaryStage.setX(event.getScreenX() - xOffset);</span>
+<span class="nc" id="L200">                    primaryStage.setY(event.getScreenY() - yOffset);</span>
+<span class="nc" id="L201">                }</span>
             });
 
-<span class="nc" id="L195">            Scene scene = new Scene(parent);</span>
-<span class="nc" id="L196">            primaryStage.setScene(scene);</span>
-<span class="nc" id="L197">            primaryStage.initStyle(StageStyle.TRANSPARENT);</span>
-<span class="nc" id="L198">            primaryStage.initModality(Modality.APPLICATION_MODAL);</span>
-<span class="nc" id="L199">            primaryStage.setTitle(&quot;Institution Info&quot;);</span>
-<span class="nc" id="L200">            primaryStage.centerOnScreen();</span>
+<span class="nc" id="L204">            Scene scene = new Scene(parent);</span>
+<span class="nc" id="L205">            primaryStage.setScene(scene);</span>
+<span class="nc" id="L206">            primaryStage.initStyle(StageStyle.TRANSPARENT);</span>
+<span class="nc" id="L207">            primaryStage.initModality(Modality.APPLICATION_MODAL);</span>
+<span class="nc" id="L208">            primaryStage.setTitle(&quot;Institution Info&quot;);</span>
+<span class="nc" id="L209">            primaryStage.centerOnScreen();</span>
             
-<span class="nc bnc" id="L202" title="All 2 branches missed.">            if (xOffset &gt; 0) primaryStage.setX((xOffset ));</span>
-<span class="nc bnc" id="L203" title="All 2 branches missed.">            if (yOffset &gt; 0) primaryStage.setY((yOffset));</span>
+<span class="nc bnc" id="L211" title="All 2 branches missed.">            if (xOffset &gt; 0) primaryStage.setX((xOffset ));</span>
+<span class="nc bnc" id="L212" title="All 2 branches missed.">            if (yOffset &gt; 0) primaryStage.setY((yOffset));</span>
             
-<span class="nc" id="L205">            primaryStage.showAndWait();</span>
+<span class="nc" id="L214">            primaryStage.showAndWait();</span>
 
-<span class="nc" id="L207">            pbCancelled = controller.isCancelled();</span>
-<span class="nc bnc" id="L208" title="All 2 branches missed.">            if (!pbCancelled) {</span>
-<span class="nc" id="L209">                poClient = controller.getClient();</span>
-<span class="nc" id="L210">                psClientId = controller.getClientId();</span>
+<span class="nc" id="L216">            pbCancelled = controller.isCancelled();</span>
+<span class="nc bnc" id="L217" title="All 2 branches missed.">            if (!pbCancelled) {</span>
+<span class="nc" id="L218">                poClient = controller.getClient();</span>
+<span class="nc" id="L219">                psClientId = controller.getClientId();</span>
             }
-<span class="nc" id="L212">        }else{</span>
+<span class="nc" id="L221">        }else{</span>
             
-<span class="nc" id="L214">            FXMLLoader loader = new FXMLLoader(getClass().getResource(&quot;/ph/com/guanzongroup/cas/clt/ui/ClientRole.fxml&quot;));</span>
+<span class="nc" id="L223">            FXMLLoader loader = new FXMLLoader(getClass().getResource(&quot;/ph/com/guanzongroup/cas/clt/ui/ClientRole.fxml&quot;));</span>
             
-<span class="nc" id="L216">            ClientRoleController controller = new ClientRoleController();</span>
-<span class="nc" id="L217">            controller.setGRider(poGRider);</span>
-<span class="nc" id="L218">            controller.setLogWrapper(poWrapper);</span>
-<span class="nc" id="L219">            controller.setRoleIDxx(psRoleId);</span>
+<span class="nc" id="L225">            ClientRoleController controller = new ClientRoleController();</span>
+<span class="nc" id="L226">            controller.setGRider(poGRider);</span>
+<span class="nc" id="L227">            controller.setLogWrapper(poWrapper);</span>
+<span class="nc" id="L228">            controller.setRoleIDxx(psRoleId);</span>
 
-<span class="nc" id="L221">            loader.setController(controller);</span>
+<span class="nc" id="L230">            loader.setController(controller);</span>
 
-<span class="nc" id="L223">            Parent parent = loader.load();</span>
+<span class="nc" id="L232">            Parent parent = loader.load();</span>
 
-<span class="nc" id="L225">            parent.setOnMousePressed(new EventHandler&lt;MouseEvent&gt;() {</span>
+<span class="nc" id="L234">            parent.setOnMousePressed(new EventHandler&lt;MouseEvent&gt;() {</span>
                 @Override
                 public void handle(MouseEvent event) {
-<span class="nc" id="L228">                    xOffset = event.getSceneX();</span>
-<span class="nc" id="L229">                    yOffset = event.getSceneY();</span>
-<span class="nc" id="L230">                }</span>
+<span class="nc" id="L237">                    xOffset = event.getSceneX();</span>
+<span class="nc" id="L238">                    yOffset = event.getSceneY();</span>
+<span class="nc" id="L239">                }</span>
             });
-<span class="nc" id="L232">            parent.setOnMouseDragged(new EventHandler&lt;MouseEvent&gt;() {</span>
+<span class="nc" id="L241">            parent.setOnMouseDragged(new EventHandler&lt;MouseEvent&gt;() {</span>
                 @Override
                 public void handle(MouseEvent event) {
-<span class="nc" id="L235">                    primaryStage.setX(event.getScreenX() - xOffset);</span>
-<span class="nc" id="L236">                    primaryStage.setY(event.getScreenY() - yOffset);</span>
-<span class="nc" id="L237">                }</span>
+<span class="nc" id="L244">                    primaryStage.setX(event.getScreenX() - xOffset);</span>
+<span class="nc" id="L245">                    primaryStage.setY(event.getScreenY() - yOffset);</span>
+<span class="nc" id="L246">                }</span>
             });
 
-<span class="nc" id="L240">            Scene scene = new Scene(parent);</span>
-<span class="nc" id="L241">            primaryStage.setScene(scene);</span>
-<span class="nc" id="L242">            primaryStage.initStyle(StageStyle.TRANSPARENT);</span>
-<span class="nc" id="L243">            primaryStage.initModality(Modality.APPLICATION_MODAL);</span>
-<span class="nc" id="L244">            primaryStage.setTitle(&quot;Client Role&quot;);</span>
-<span class="nc" id="L245">            primaryStage.centerOnScreen();</span>
+<span class="nc" id="L249">            Scene scene = new Scene(parent);</span>
+<span class="nc" id="L250">            primaryStage.setScene(scene);</span>
+<span class="nc" id="L251">            primaryStage.initStyle(StageStyle.TRANSPARENT);</span>
+<span class="nc" id="L252">            primaryStage.initModality(Modality.APPLICATION_MODAL);</span>
+<span class="nc" id="L253">            primaryStage.setTitle(&quot;Client Role&quot;);</span>
+<span class="nc" id="L254">            primaryStage.centerOnScreen();</span>
             
-<span class="nc bnc" id="L247" title="All 2 branches missed.">            if (xOffset &gt; 0) primaryStage.setX((xOffset ));</span>
-<span class="nc bnc" id="L248" title="All 2 branches missed.">            if (yOffset &gt; 0) primaryStage.setY((yOffset));</span>
+<span class="nc bnc" id="L256" title="All 2 branches missed.">            if (xOffset &gt; 0) primaryStage.setX((xOffset ));</span>
+<span class="nc bnc" id="L257" title="All 2 branches missed.">            if (yOffset &gt; 0) primaryStage.setY((yOffset));</span>
             
-<span class="nc" id="L250">            primaryStage.showAndWait();</span>
+<span class="nc" id="L259">            primaryStage.showAndWait();</span>
 
-<span class="nc" id="L252">            pbCancelled = controller.isCancelled();</span>
-<span class="nc bnc" id="L253" title="All 2 branches missed.">            if (!pbCancelled) {</span>
-<span class="nc" id="L254">                poRole = controller.getRole();</span>
+<span class="nc" id="L261">            pbCancelled = controller.isCancelled();</span>
+<span class="nc bnc" id="L262" title="All 2 branches missed.">            if (!pbCancelled) {</span>
+<span class="nc" id="L263">                poRole = controller.getRole();</span>
             }
         }
 
-<span class="nc" id="L258">    }</span>
+<span class="nc" id="L267">    }</span>
 
     public JSONObject searchRecord(String value, boolean byCode) throws SQLException, GuanzonException{
-<span class="nc" id="L261">        String lsSQL = getSQ_Browse();</span>
+<span class="nc" id="L270">        String lsSQL = getSQ_Browse();</span>
         
-<span class="nc bnc" id="L263" title="All 2 branches missed.">        JSONObject loJSON = ShowDialogFX.Search(poGRider,</span>
+<span class="nc bnc" id="L272" title="All 2 branches missed.">        JSONObject loJSON = ShowDialogFX.Search(poGRider,</span>
                 lsSQL,
                 value,
                 &quot;Birthday»Name»Mobile»Email&quot;,
@@ -268,29 +277,29 @@ import org.json.simple.JSONObject;
                 &quot;a.dBirthDte»TRIM(CONCAT(a.sLastName, ', ', a.sFrstName, IF(a.sSuffixNm &lt;&gt; '', CONCAT(' ', a.sSuffixNm, ''), ''), ' ', a.sMiddName))»IFNULL(c.sMobileNo, '')»IFNULL(d.sEMailAdd, '')&quot;,
                 byCode ? 0 : 1);
 
-<span class="nc bnc" id="L271" title="All 2 branches missed.">        if (loJSON != null) {</span>
+<span class="nc bnc" id="L280" title="All 2 branches missed.">        if (loJSON != null) {</span>
 
-<span class="nc" id="L273">            lsSQL = (String) loJSON.get(&quot;sClientID&quot;);</span>
-<span class="nc bnc" id="L274" title="All 2 branches missed.">            if (lsSQL == null) {</span>
-<span class="nc" id="L275">                loJSON = new JSONObject();</span>
-<span class="nc" id="L276">                loJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
-<span class="nc" id="L277">                loJSON.put(&quot;message&quot;, &quot;No record loaded.&quot;);</span>
-<span class="nc" id="L278">                return loJSON;</span>
+<span class="nc" id="L282">            lsSQL = (String) loJSON.get(&quot;sClientID&quot;);</span>
+<span class="nc bnc" id="L283" title="All 2 branches missed.">            if (lsSQL == null) {</span>
+<span class="nc" id="L284">                loJSON = new JSONObject();</span>
+<span class="nc" id="L285">                loJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L286">                loJSON.put(&quot;message&quot;, &quot;No record loaded.&quot;);</span>
+<span class="nc" id="L287">                return loJSON;</span>
             }
-<span class="nc" id="L280">            loJSON = new JSONObject();</span>
-<span class="nc" id="L281">            loJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
-<span class="nc" id="L282">            loJSON.put(&quot;clientId&quot;, lsSQL);</span>
-<span class="nc" id="L283">            return loJSON;</span>
+<span class="nc" id="L289">            loJSON = new JSONObject();</span>
+<span class="nc" id="L290">            loJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+<span class="nc" id="L291">            loJSON.put(&quot;clientId&quot;, lsSQL);</span>
+<span class="nc" id="L292">            return loJSON;</span>
         } else {
-<span class="nc" id="L285">            loJSON = new JSONObject();</span>
-<span class="nc" id="L286">            loJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
-<span class="nc" id="L287">            loJSON.put(&quot;message&quot;, &quot;No record loaded.&quot;);</span>
-<span class="nc" id="L288">            return loJSON;</span>
+<span class="nc" id="L294">            loJSON = new JSONObject();</span>
+<span class="nc" id="L295">            loJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L296">            loJSON.put(&quot;message&quot;, &quot;No record loaded.&quot;);</span>
+<span class="nc" id="L297">            return loJSON;</span>
         }
     }
     
     private String getSQ_Browse(){      
-<span class="nc" id="L293">        String lsSQL = &quot;SELECT&quot; +</span>
+<span class="nc" id="L302">        String lsSQL = &quot;SELECT&quot; +</span>
                             &quot;  a.sClientID&quot; +
                             &quot;, a.cClientTp&quot; +
                             &quot;, a.sLastName&quot; +
@@ -327,23 +336,23 @@ import org.json.simple.JSONObject;
                                 &quot; AND d.cPrimaryx = '1'&quot; +
                         &quot; WHERE a.cRecdStat = '1'&quot;;
 
-<span class="nc" id="L330">        String lsCondition = &quot;&quot;;</span>
+<span class="nc" id="L339">        String lsCondition = &quot;&quot;;</span>
         
-<span class="nc bnc" id="L332" title="All 2 branches missed.">        if (psClientTp.length() &gt; 1) {</span>
-<span class="nc bnc" id="L333" title="All 2 branches missed.">            for (int lnCtr = 0; lnCtr &lt;= psClientTp.length() - 1; lnCtr++) {</span>
-<span class="nc" id="L334">                lsCondition += &quot;, &quot; + SQLUtil.toSQL(Character.toString(psClientTp.charAt(lnCtr)));</span>
+<span class="nc bnc" id="L341" title="All 2 branches missed.">        if (psClientTp.length() &gt; 1) {</span>
+<span class="nc bnc" id="L342" title="All 2 branches missed.">            for (int lnCtr = 0; lnCtr &lt;= psClientTp.length() - 1; lnCtr++) {</span>
+<span class="nc" id="L343">                lsCondition += &quot;, &quot; + SQLUtil.toSQL(Character.toString(psClientTp.charAt(lnCtr)));</span>
             }
 
-<span class="nc" id="L337">            lsCondition = &quot;a.cClientTp IN (&quot; + lsCondition.substring(2) + &quot;)&quot;;</span>
+<span class="nc" id="L346">            lsCondition = &quot;a.cClientTp IN (&quot; + lsCondition.substring(2) + &quot;)&quot;;</span>
         } else {
-<span class="nc" id="L339">            lsCondition = &quot;a.cClientTp = &quot; + SQLUtil.toSQL(psClientTp);</span>
+<span class="nc" id="L348">            lsCondition = &quot;a.cClientTp = &quot; + SQLUtil.toSQL(psClientTp);</span>
         }      
         
-<span class="nc" id="L342">        return MiscUtil.addCondition(lsSQL, lsCondition);</span>
+<span class="nc" id="L351">        return MiscUtil.addCondition(lsSQL, lsCondition);</span>
     }
 
     public static void main(String[] args) {
-<span class="nc" id="L346">        launch(args);</span>
-<span class="nc" id="L347">    }</span>
+<span class="nc" id="L355">        launch(args);</span>
+<span class="nc" id="L356">    }</span>
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>
