@@ -3,7 +3,7 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>ph.com.guanzongroup</groupId>
     <artifactId>cas-clt</artifactId>
-    <version>0.2-SNAPSHOT</version>
+    <version>0.3-SNAPSHOT</version>
     <packaging>jar</packaging>
     <name>cas-clt</name>
     <description>Clients (ph.com.guanzongroup.cas.clt): client records, supplier (AP client) accounts and accreditation, and their screens. Replaces cas-client step by step. Depends on cas-param, not on cas-cashflow: cas-fund adds payees through ClientAccreditationListener.</description>
@@ -16,14 +16,14 @@
 
     <dependencies>
         <dependency>
-            <groupId>org.guanzon</groupId>
+            <groupId>ph.com.guanzongroup</groupId>
             <artifactId>appdriver-agent</artifactId>
-            <version>0.2-SNAPSHOT</version>
+            <version>0.3-SNAPSHOT</version>
         </dependency>
         <dependency>
             <groupId>ph.com.guanzongroup</groupId>
             <artifactId>cas-param</artifactId>
-            <version>0.2-SNAPSHOT</version>
+            <version>0.3-SNAPSHOT</version>
         </dependency>
         <!-- Base64 for the accreditation attachments (as cas-client) -->
         <dependency>

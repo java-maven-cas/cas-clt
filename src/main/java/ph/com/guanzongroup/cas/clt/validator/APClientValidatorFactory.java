@@ -1,6 +1,6 @@
 package ph.com.guanzongroup.cas.clt.validator;
 
-import org.guanzon.appdriver.iface.GValidator;
+import ph.com.guanzongroup.appdriver.iface.GValidator;
 
 /** The supplier account rules for an industry: the same for all (the nine cas-client copies were identical). */
 public final class APClientValidatorFactory {
