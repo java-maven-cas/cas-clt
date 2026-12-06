@@ -47,7 +47,7 @@ import org.json.simple.JSONObject;
     @Override
     public String getSQ_Browse() {
 <span class="nc" id="L49">        return </span>
-                &quot;SELECT &quot; +
+<span class="nc" id="L50">                &quot;SELECT &quot; +</span>
                     &quot;sRoleIDxx, &quot; +
                     &quot;sRoleDesc &quot; +
                    &quot;FROM &quot; +
@@ -77,12 +77,12 @@ import org.json.simple.JSONObject;
 <span class="nc bnc" id="L77" title="All 2 branches missed.">        if (!byCode) {</span>
             
 <span class="nc" id="L79">            poJSON = ShowDialogFX.Search(poGRider,</span>
-<span class="nc bnc" id="L80" title="All 2 branches missed.">                            getSQ_Browse(),</span>
-                            value,
-                            &quot;ID»Role&quot;,
-                            &quot;sRoleIDxx»sRoleDesc&quot;,
-                            &quot;sRoleIDxx»sRoleDesc&quot;,
-                            byCode ? 0 : 1);
+<span class="nc" id="L80">                            getSQ_Browse(),</span>
+<span class="nc" id="L81">                            value,</span>
+<span class="nc" id="L82">                            &quot;ID»Role&quot;,</span>
+<span class="nc" id="L83">                            &quot;sRoleIDxx»sRoleDesc&quot;,</span>
+<span class="nc" id="L84">                            &quot;sRoleIDxx»sRoleDesc&quot;,</span>
+<span class="nc bnc" id="L85" title="All 2 branches missed.">                            byCode ? 0 : 1);</span>
             
 <span class="nc bnc" id="L87" title="All 2 branches missed.">            if (poJSON == null) {</span>
 <span class="nc" id="L88">                poJSON = new JSONObject();</span>

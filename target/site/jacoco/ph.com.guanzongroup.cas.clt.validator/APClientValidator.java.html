@@ -57,18 +57,18 @@ import ph.com.guanzongroup.cas.clt.model.Model_AP_Client_Master;
 <span class="nc" id="L57">                lsError = &quot;Client must not be empty.&quot;;</span>
 <span class="pc bpc" id="L58" title="1 of 2 branches missed.">            } else if (isEmpty(poMaster.getContactId())) {</span>
 <span class="nc" id="L59">                lsError = &quot;Contact person not be empty.&quot;;</span>
-<span class="fc bfc" id="L60" title="All 2 branches covered.">            } else if (isEmpty(poMaster.getCategoryCode())) {</span>
+<span class="pc bfc" id="L60" title="All 2 branches covered.">            } else if (isEmpty(poMaster.getCategoryCode())) {</span>
 <span class="fc" id="L61">                lsError = &quot;Category not be empty.&quot;;</span>
             }
 <span class="fc bfc" id="L63" title="All 2 branches covered.">            loJSON.put(&quot;result&quot;, lsError == null ? &quot;success&quot; : &quot;error&quot;);</span>
 <span class="fc bfc" id="L64" title="All 2 branches covered.">            if (lsError != null) {</span>
 <span class="fc" id="L65">                loJSON.put(&quot;message&quot;, lsError);</span>
             }
-<span class="nc" id="L67">        } catch (Exception ex) {</span>
+<span class="pc" id="L67">        } catch (Exception ex) {</span>
 <span class="nc" id="L68">            LOG.log(Level.SEVERE, &quot;AP client validation failed.&quot;, ex);</span>
 <span class="nc" id="L69">            loJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L70">            loJSON.put(&quot;message&quot;, ex.getMessage());</span>
-<span class="fc" id="L71">        }</span>
+        }
 <span class="fc" id="L72">        return loJSON;</span>
     }
 

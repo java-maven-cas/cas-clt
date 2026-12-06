@@ -307,7 +307,7 @@ import ph.com.guanzongroup.cas.clt.ui.model.ModelContactPerson;
 <span class="nc" id="L307">        } catch (SQLException | GuanzonException e) {</span>
 <span class="nc" id="L308">            ShowMessageFX.Error(getStage(), e.getMessage(), &quot;Error&quot;, MODULE);</span>
 <span class="nc" id="L309">            getStage().close();</span>
-<span class="nc" id="L310">        }</span>
+        }
 <span class="nc" id="L311">    }</span>
 
     void cmdButton_Click(ActionEvent event) {
@@ -325,14 +325,14 @@ import ph.com.guanzongroup.cas.clt.ui.model.ModelContactPerson;
 <span class="nc" id="L325">                        poJSON = poClient.saveRecord();</span>
 <span class="nc bnc" id="L326" title="All 2 branches missed.">                        if (!&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
 <span class="nc" id="L327">                            ShowMessageFX.Warning(getStage(), (String) poJSON.get(&quot;message&quot;), &quot;Warning&quot;, MODULE);</span>
-                        } else {
+<span class="nc" id="L328">                        } else {</span>
 <span class="nc" id="L329">                            ShowMessageFX.Information(getStage(), (String) poJSON.get(&quot;message&quot;), &quot;Success&quot;, MODULE);</span>
 <span class="nc" id="L330">                            psClientID = poClient.getModel().getClientId();</span>
 <span class="nc" id="L331">                            pbCancelled = false;</span>
 <span class="nc" id="L332">                            getStage().close();</span>
                         }
                     }
-                    break;
+<span class="nc" id="L335">                    break;</span>
                 case &quot;btnAddAddress&quot;:
 
                     JSONObject addObjAddress;
@@ -352,7 +352,7 @@ import ph.com.guanzongroup.cas.clt.ui.model.ModelContactPerson;
                     }
 <span class="nc" id="L353">                    break;</span>
                 case &quot;btnDelMobile&quot;:
-<span class="nc" id="L355">                    break;</span>
+                    break;
                 case &quot;btnAddClient&quot;:
 <span class="nc" id="L357">                    contactTab().addContactPerson();</span>
 <span class="nc" id="L358">                    break;</span>
@@ -388,7 +388,7 @@ import ph.com.guanzongroup.cas.clt.ui.model.ModelContactPerson;
 <span class="nc" id="L388">        } catch (Exception e) {</span>
 <span class="nc" id="L389">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(e), e);</span>
 <span class="nc" id="L390">            ShowMessageFX.Error(getStage(), MiscUtil.getException(e), &quot;Warning&quot;, MODULE);</span>
-<span class="nc" id="L391">        }</span>
+        }
 
 <span class="nc" id="L393">    }</span>
 
@@ -520,7 +520,7 @@ import ph.com.guanzongroup.cas.clt.ui.model.ModelContactPerson;
 //                txtField02.setText(psClientID);
 //                txtAddress00.setText(psClientID);
 <span class="nc" id="L522">                lblClientStatus.setText(&quot;***NEW INSTITUTION&quot;);</span>
-            } else {
+<span class="nc" id="L523">            } else {</span>
 <span class="nc" id="L524">                poJSON = poClient.openClientRecord(psClientID);</span>
 <span class="nc bnc" id="L525" title="All 2 branches missed.">                if (!&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
 <span class="nc" id="L526">                    ShowMessageFX.Error(getStage(), (String) poJSON.get(&quot;message&quot;), &quot;Warning&quot;, MODULE);</span>
@@ -556,14 +556,14 @@ import ph.com.guanzongroup.cas.clt.ui.model.ModelContactPerson;
 <span class="nc bnc" id="L556" title="All 4 branches missed.">            if (pnEditMode == EditMode.ADDNEW || pnEditMode == EditMode.UPDATE) {</span>
 <span class="nc" id="L557">                txtAddress00.requestFocus();</span>
 <span class="nc" id="L558">                txtAddress00.selectAll();</span>
-            } else {
+<span class="nc" id="L559">            } else {</span>
 <span class="nc" id="L560">                btnSave.requestFocus();</span>
             }
 <span class="nc" id="L562">        } catch (SQLException | GuanzonException | CloneNotSupportedException e) {</span>
 <span class="nc" id="L563">            e.printStackTrace();</span>
 <span class="nc" id="L564">            ShowMessageFX.Error(getStage(), e.getMessage(), &quot;Error&quot;, MODULE);</span>
 <span class="nc" id="L565">            getStage().close();</span>
-<span class="nc" id="L566">        }</span>
+        }
 <span class="nc" id="L567">    }</span>
 
 

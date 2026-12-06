@@ -265,7 +265,7 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L265">                    paAddress.add(object);                    </span>
 <span class="nc" id="L266">                } else </span>
 <span class="nc" id="L267">                    return loJSON;</span>
-<span class="nc" id="L268">            }</span>
+            }
             
             //load mobile nos
 <span class="nc" id="L271">            lsSQL = &quot;SELECT * FROM Client_Mobile&quot; +</span>
@@ -285,7 +285,7 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L285">                    paMobile.add(object);</span>
                 else 
 <span class="nc" id="L287">                    return loJSON;</span>
-<span class="nc" id="L288">            }</span>
+            }
             
             //load email addresses
 <span class="nc" id="L291">            lsSQL = &quot;SELECT * FROM Client_eMail_Address&quot; +</span>
@@ -305,7 +305,7 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L305">                    paMail.add(object);</span>
                 else 
 <span class="nc" id="L307">                    return loJSON;</span>
-<span class="nc" id="L308">            }</span>
+            }
             
             //load social media accounts
 <span class="nc" id="L311">            lsSQL = &quot;SELECT * FROM Client_Social_Media&quot; +</span>
@@ -325,7 +325,7 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L325">                    paSocMed.add(object);</span>
                 else 
 <span class="nc" id="L327">                    return loJSON;</span>
-<span class="nc" id="L328">            }</span>
+            }
          
             //load institution contact person
 <span class="nc" id="L331">            lsSQL = &quot;SELECT * FROM Client_Institution_Contact_Person&quot;</span>
@@ -344,10 +344,10 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L344">                JSONObject loJSON = object.openRecord(loRS.getString(&quot;sContctID&quot;));</span>
 <span class="nc bnc" id="L345" title="All 2 branches missed.">                if (&quot;success&quot;.equals((String) loJSON.get(&quot;result&quot;))) {</span>
 <span class="nc" id="L346">                    paContact.add(object);</span>
-                } else {
+<span class="nc" id="L347">                } else {</span>
 <span class="nc" id="L348">                    return loJSON;</span>
                 }
-<span class="nc" id="L350">            }</span>
+            }
             
 <span class="nc bnc" id="L352" title="All 2 branches missed.">            if(!lbHasContact){</span>
 <span class="nc" id="L353">                object = (Model_Client_Institution_Contact) poContact.clone();</span>
@@ -457,7 +457,7 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L457">                        loContact.setFaxNo(object.getMobileNo());</span>
                     }
                 }
-<span class="nc" id="L460">            }</span>
+            }
             
             //load email addresses
 <span class="nc" id="L463">            lsSQL = &quot;SELECT * FROM Client_eMail_Address&quot; +</span>
@@ -475,7 +475,7 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L475">                JSONObject loJSON = object.openRecord(loRS.getString(&quot;sEmailIDx&quot;));</span>
 <span class="nc bnc" id="L476" title="All 2 branches missed.">                if (&quot;success&quot;.equals((String) loJSON.get(&quot;result&quot;))) loContact.setMailAddress(object.getMailAddress());</span>
 
-<span class="nc" id="L478">            }</span>
+            }
             
             //load social media accounts
 <span class="nc" id="L481">            lsSQL = &quot;SELECT * FROM Client_Social_Media&quot; +</span>
@@ -500,15 +500,15 @@ import org.json.simple.JSONObject;
                     
                     case 1:
 <span class="nc bnc" id="L502" title="All 2 branches missed.">                        if (&quot;success&quot;.equals((String) loJSON.get(&quot;result&quot;))) loContact.setSocMedAccount1(object.getAccount());</span>
-                        break;
+<span class="nc" id="L503">                        break;</span>
                     case 2:
 <span class="nc bnc" id="L505" title="All 2 branches missed.">                        if (&quot;success&quot;.equals((String) loJSON.get(&quot;result&quot;))) loContact.setSocMedAccount2(object.getAccount());</span>
-                    break;
+<span class="nc" id="L506">                    break;</span>
                     case 3:
 <span class="nc bnc" id="L508" title="All 2 branches missed.">                        if (&quot;success&quot;.equals((String) loJSON.get(&quot;result&quot;))) loContact.setSocMedAccount3(object.getAccount());</span>
                     break;
                 }
-<span class="nc" id="L511">            }</span>
+            }
         }
 
 <span class="nc" id="L514">        return poJSON;</span>
@@ -913,7 +913,7 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L913">                    return poJSON;</span>
                  }
 
-<span class="nc" id="L916">            }else{</span>
+            }else{
                 
                 //MOBILE NUMBER
                 Model_Client_Mobile loMobile;
@@ -1086,7 +1086,7 @@ import org.json.simple.JSONObject;
                     }
                 }
             }
-        }else {
+<span class="nc" id="L1089">        }else {</span>
             
 <span class="nc bnc" id="L1091" title="All 2 branches missed.">            if (!paMobile.isEmpty()){</span>
 <span class="nc bnc" id="L1092" title="All 2 branches missed.">                for (lnCtr = 0; lnCtr &lt;= paMobile.size() - 1; lnCtr++){</span>
@@ -1197,13 +1197,13 @@ import org.json.simple.JSONObject;
             
 <span class="nc" id="L1198">            String lsSQL = getSQ_Browse();</span>
         
-<span class="nc bnc" id="L1200" title="All 2 branches missed.">            poJSON = ShowDialogFX.Search(poGRider,</span>
-                    lsSQL,
-                    value,
-                    &quot;Birthday»Name»Mobile»Email&quot;,
-                    &quot;dBirthDte»xFullName»xMobileNo»xEMailAdd&quot;,
-                    &quot;a.dBirthDte»TRIM(CONCAT(a.sLastName, ', ', a.sFrstName, IF(a.sSuffixNm &lt;&gt; '', CONCAT(' ', a.sSuffixNm, ''), ''), ' ', a.sMiddName))»IFNULL(c.sMobileNo, '')»IFNULL(d.sEMailAdd, '')&quot;,
-                    byCode ? 0 : 1);
+<span class="nc" id="L1200">            poJSON = ShowDialogFX.Search(poGRider,</span>
+<span class="nc" id="L1201">                    lsSQL,</span>
+<span class="nc" id="L1202">                    value,</span>
+<span class="nc" id="L1203">                    &quot;Birthday»Name»Mobile»Email&quot;,</span>
+<span class="nc" id="L1204">                    &quot;dBirthDte»xFullName»xMobileNo»xEMailAdd&quot;,</span>
+<span class="nc" id="L1205">                    &quot;a.dBirthDte»TRIM(CONCAT(a.sLastName, ', ', a.sFrstName, IF(a.sSuffixNm &lt;&gt; '', CONCAT(' ', a.sSuffixNm, ''), ''), ' ', a.sMiddName))»IFNULL(c.sMobileNo, '')»IFNULL(d.sEMailAdd, '')&quot;,</span>
+<span class="nc bnc" id="L1206" title="All 2 branches missed.">                    byCode ? 0 : 1);</span>
 
 <span class="nc bnc" id="L1208" title="All 2 branches missed.">            if (poJSON != null) {</span>
 <span class="nc" id="L1209">                return poClient.openRecord((String) poJSON.get(&quot;sClientID&quot;));</span>
@@ -1234,7 +1234,7 @@ import org.json.simple.JSONObject;
             }
 
 <span class="nc" id="L1236">            lsCondition = &quot;a.cRecdStat IN (&quot; + lsCondition.substring(2) + &quot;)&quot;;</span>
-        } else {
+<span class="nc" id="L1237">        } else {</span>
 <span class="nc" id="L1238">            lsCondition = &quot;a.cRecdStat = &quot; + SQLUtil.toSQL(psRecdStat);</span>
         }               
         
@@ -1280,7 +1280,7 @@ import org.json.simple.JSONObject;
             }
 
 <span class="nc" id="L1282">            lsCondition = &quot;a.cClientTp IN (&quot; + lsCondition.substring(2) + &quot;)&quot;;</span>
-        } else {
+<span class="nc" id="L1283">        } else {</span>
 <span class="nc" id="L1284">            lsCondition = &quot;a.cClientTp = &quot; + SQLUtil.toSQL(psClientTp);</span>
         }      
         

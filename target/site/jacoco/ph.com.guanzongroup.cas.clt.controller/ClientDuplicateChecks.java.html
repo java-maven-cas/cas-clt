@@ -121,17 +121,17 @@ final class ClientDuplicateChecks {
 <span class="nc" id="L121">                        poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc bnc" id="L122" title="All 2 branches missed.">                        if(ClientType.INDIVIDUAL.equals(c.poClient.getClientType())){</span>
 <span class="nc" id="L123">                            poJSON.put(&quot;message&quot;, &quot;Client name already exist.&quot;);</span>
-                        } else {
+<span class="nc" id="L124">                        } else {</span>
 <span class="nc" id="L125">                            poJSON.put(&quot;message&quot;, &quot;Company name already exist.&quot;);</span>
                         }
                     }
                 }
             }
 <span class="fc" id="L130">            MiscUtil.close(loRS);</span>
-<span class="nc" id="L131">        } catch (SQLException e) {</span>
+<span class="pc" id="L131">        } catch (SQLException e) {</span>
             //fix 2026-11-27: a failed check was ignored and the save went on
 <span class="nc" id="L133">            return sqlError(e);</span>
-<span class="fc" id="L134">        }</span>
+        }
 <span class="fc" id="L135">        return poJSON;</span>
     }
 
@@ -188,35 +188,35 @@ final class ClientDuplicateChecks {
 <span class="nc bnc" id="L188" title="All 2 branches missed.">        if(!lsAddress.isEmpty()){</span>
 <span class="nc bnc" id="L189" title="All 2 branches missed.">            if(!lsFullAddress.isEmpty()){</span>
 <span class="nc" id="L190">                lsFullAddress = lsFullAddress + &quot; &quot; + lsAddress;</span>
-            } else {
+<span class="nc" id="L191">            } else {</span>
 <span class="nc" id="L192">                lsFullAddress = lsAddress;</span>
             }
         }
 <span class="nc bnc" id="L195" title="All 2 branches missed.">        if(!lsBrgy.isEmpty()){</span>
 <span class="nc bnc" id="L196" title="All 2 branches missed.">            if(!lsFullAddress.isEmpty()){</span>
 <span class="nc" id="L197">                lsFullAddress = lsFullAddress + &quot; &quot; + lsBrgy;</span>
-            } else {
+<span class="nc" id="L198">            } else {</span>
 <span class="nc" id="L199">                lsFullAddress = lsBrgy;</span>
             }
         }
 <span class="nc bnc" id="L202" title="All 2 branches missed.">        if(!lsTown.isEmpty()){</span>
 <span class="nc bnc" id="L203" title="All 2 branches missed.">            if(!lsFullAddress.isEmpty()){</span>
 <span class="nc" id="L204">                lsFullAddress = lsFullAddress + &quot; &quot; + lsTown;</span>
-            } else {
+<span class="nc" id="L205">            } else {</span>
 <span class="nc" id="L206">                lsFullAddress = lsTown;</span>
             }
         }
 <span class="nc bnc" id="L209" title="All 2 branches missed.">        if(!lsProvince.isEmpty()){</span>
 <span class="nc bnc" id="L210" title="All 2 branches missed.">            if(!lsFullAddress.isEmpty()){</span>
 <span class="nc" id="L211">                lsFullAddress = lsFullAddress + &quot;, &quot; + lsProvince;</span>
-            } else {
+<span class="nc" id="L212">            } else {</span>
 <span class="nc" id="L213">                lsFullAddress = lsProvince;</span>
             }
         }
         
 <span class="nc bnc" id="L217" title="All 2 branches missed.">        if(lsFullAddress == null){</span>
 <span class="nc" id="L218">            lsFullAddress = &quot;&quot;;</span>
-        } else {
+<span class="nc" id="L219">        } else {</span>
 <span class="nc" id="L220">            lsFullAddress = lsFullAddress.trim();</span>
         }
 <span class="nc" id="L222">        return lsFullAddress;</span>
@@ -300,7 +300,7 @@ final class ClientDuplicateChecks {
 <span class="fc" id="L300">                    poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="pc bpc" id="L301" title="2 of 4 branches missed.">                    if(fsClientId != null &amp;&amp; !&quot;&quot;.equals(fsClientId)){</span>
 <span class="fc" id="L302">                        poJSON.put(&quot;message&quot;, &quot;Contact person already exist at row &quot; +(lnCtr+1)+&quot;.&quot;);</span>
-                    } else {
+<span class="fc" id="L303">                    } else {</span>
 <span class="nc" id="L304">                        poJSON.put(&quot;message&quot;, &quot;Duplicate contact person at row &quot; +(lnCtr+1)+&quot;.&quot;);</span>
                     }
 <span class="fc" id="L306">                    return poJSON;</span>
@@ -349,16 +349,16 @@ final class ClientDuplicateChecks {
 <span class="fc" id="L349">        } catch (SQLException e) {</span>
             //fix 2026-11-27: a failed check now stops instead of passing
 <span class="fc" id="L351">            return sqlError(e);</span>
-<span class="fc" id="L352">        }</span>
+        }
 <span class="fc bfc" id="L353" title="All 2 branches covered.">        if(lbSuccess){</span>
 <span class="fc" id="L354">            poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
 <span class="fc" id="L355">            poJSON.put(&quot;message&quot;, &quot;success&quot;);</span>
-        } else {
+<span class="fc" id="L356">        } else {</span>
 <span class="fc" id="L357">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="pc bpc" id="L358" title="1 of 2 branches missed.">            if(loClient.getEditMode() == EditMode.READY){</span>
 <span class="fc" id="L359">                poJSON.put(&quot;message&quot;, &quot;Select contact person already connected to the supplier.\n&quot;</span>
 <span class="fc" id="L360">                                        + &quot;&lt;&quot; + loClient.getCompanyName() + &quot;&gt; Contact system administrator for assistance.&quot;);</span>
-            } else { 
+<span class="fc" id="L361">            } else { </span>
 <span class="nc" id="L362">                poJSON.put(&quot;message&quot;, &quot;Select contact person already connected to the supplier&quot;);</span>
             }
         }

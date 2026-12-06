@@ -200,7 +200,7 @@ import ph.com.guanzongroup.cas.clt.ui.utility.JFXUtil;
 <span class="nc" id="L200">        } catch (SQLException | GuanzonException ex) {</span>
 <span class="nc" id="L201">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, null, ex);</span>
 <span class="nc" id="L202">            ShowMessageFX.Error(null, pxeModuleName, MiscUtil.getException(ex));</span>
-<span class="nc" id="L203">        }</span>
+        }
 <span class="nc" id="L204">    }</span>
 
     public void initTabPane() {
@@ -214,7 +214,7 @@ import ph.com.guanzongroup.cas.clt.ui.utility.JFXUtil;
 <span class="nc" id="L214">                        } catch (GuanzonException | SQLException ex) {</span>
 <span class="nc" id="L215">                            Logger.getLogger(getClass().getName()).log(Level.SEVERE, null, ex);</span>
 <span class="nc" id="L216">                            ShowMessageFX.Error(null, pxeModuleName, MiscUtil.getException(ex));</span>
-<span class="nc" id="L217">                        }</span>
+                        }
                     }
 <span class="nc" id="L219">                    loadTableAttachment.reload();</span>
                     break;
@@ -285,7 +285,7 @@ import ph.com.guanzongroup.cas.clt.ui.utility.JFXUtil;
                         //reset data to avoid transaction errors
 <span class="nc" id="L286">                        isJSONSuccess(poController.openRecord(poController.getModel().getTransactionNo()), &quot;Initialize Open Transaction&quot;);</span>
 <span class="nc" id="L287">                        pnEditMode = poController.getEditMode();</span>
-                    } else {
+<span class="nc" id="L288">                    } else {</span>
 <span class="nc" id="L289">                        return;</span>
                     }
                     break;
@@ -348,18 +348,18 @@ import ph.com.guanzongroup.cas.clt.ui.utility.JFXUtil;
 <span class="nc" id="L348">                    } catch (Exception ex) {</span>
 <span class="nc" id="L349">                        Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(ex), ex);</span>
 <span class="nc" id="L350">                        ShowMessageFX.Error(null, pxeModuleName, MiscUtil.getException(ex));</span>
-<span class="nc" id="L351">                    }</span>
+                    }
 <span class="nc" id="L352">                    return;</span>
                 case &quot;btnClose&quot;:
 <span class="nc bnc" id="L354" title="All 2 branches missed.">                    if (ShowMessageFX.YesNo(&quot;Are you sure you want to close this form?&quot;, pxeModuleName, null)) {</span>
 <span class="nc" id="L355">                        closeScreen(apMainAnchor);</span>
                     }
-                    break;
+<span class="nc" id="L357">                    break;</span>
                 case &quot;btnAddAttachment&quot;:
 <span class="nc" id="L359">                    fileChooser = new FileChooser();</span>
 <span class="nc" id="L360">                    fileChooser.setTitle(&quot;Choose Image&quot;);</span>
 <span class="nc" id="L361">                    fileChooser.getExtensionFilters().addAll(</span>
-                            new FileChooser.ExtensionFilter(&quot;Image Files&quot;, &quot;*.png&quot;, &quot;*.jpg&quot;, &quot;*.gif&quot;, &quot;*.pdf&quot;)
+<span class="nc" id="L362">                            new FileChooser.ExtensionFilter(&quot;Image Files&quot;, &quot;*.png&quot;, &quot;*.jpg&quot;, &quot;*.gif&quot;, &quot;*.pdf&quot;)</span>
                     );
 <span class="nc" id="L364">                    java.io.File selectedFile = fileChooser.showOpenDialog((Stage) btnAddAttachment.getScene().getWindow());</span>
 
@@ -391,7 +391,7 @@ import ph.com.guanzongroup.cas.clt.ui.utility.JFXUtil;
                                 }
 <span class="nc" id="L392">                            } catch (IOException ex) {</span>
 <span class="nc" id="L393">                                Logger.getLogger(getClass().getName()).log(Level.SEVERE, null, ex);</span>
-<span class="nc" id="L394">                            }</span>
+                            }
                         }
 
 <span class="nc" id="L397">                        pnAttachment = poController.addAttachment(imgPath2);</span>
@@ -400,8 +400,8 @@ import ph.com.guanzongroup.cas.clt.ui.utility.JFXUtil;
 <span class="nc" id="L400">                        loadTableAttachment.reload();</span>
 <span class="nc" id="L401">                        tblAttachments.getFocusModel().focus(pnAttachment);</span>
 <span class="nc" id="L402">                        tblAttachments.getSelectionModel().select(pnAttachment);</span>
-<span class="nc" id="L403">                    }</span>
-                    break;
+                    }
+<span class="nc" id="L404">                    break;</span>
                 case &quot;btnRemoveAttachment&quot;:
 <span class="nc bnc" id="L406" title="All 2 branches missed.">                    if (poController.getTransactionAttachmentCount() &lt;= 0) {</span>
 <span class="nc" id="L407">                        return;</span>
@@ -452,7 +452,7 @@ import ph.com.guanzongroup.cas.clt.ui.utility.JFXUtil;
 <span class="nc" id="L452">        } catch (Exception ex) {</span>
 <span class="nc" id="L453">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(ex), ex);</span>
 <span class="nc" id="L454">            ShowMessageFX.Error(null, pxeModuleName, MiscUtil.getException(ex));</span>
-<span class="nc" id="L455">        }</span>
+        }
 <span class="nc" id="L456">    }</span>
 
     private void txtField_KeyPressed(KeyEvent event) {
@@ -461,7 +461,7 @@ import ph.com.guanzongroup.cas.clt.ui.utility.JFXUtil;
 <span class="nc" id="L461">        String lsValue = &quot;&quot;;</span>
 <span class="nc bnc" id="L462" title="All 2 branches missed.">        if (loTxtField.getText() == null) {</span>
 <span class="nc" id="L463">            lsValue = &quot;&quot;;</span>
-        } else {
+<span class="nc" id="L464">        } else {</span>
 <span class="nc" id="L465">            lsValue = loTxtField.getText();</span>
         }
         try {
@@ -480,8 +480,8 @@ import ph.com.guanzongroup.cas.clt.ui.utility.JFXUtil;
 <span class="nc" id="L480">                                        return;</span>
                                     }
                                 }
-<span class="nc bnc" id="L483" title="All 2 branches missed.">                                if (!isJSONSuccess(poController.searchRecord(tfSearchCompany.getText(), false),</span>
-                                        &quot;&quot;)) {
+<span class="nc" id="L483">                                if (!isJSONSuccess(poController.searchRecord(tfSearchCompany.getText(), false),</span>
+<span class="nc bnc" id="L484" title="All 2 branches missed.">                                        &quot;&quot;)) {</span>
 <span class="nc" id="L485">                                    return;</span>
                                 }
 <span class="nc" id="L487">                                pnEditMode = poController.getEditMode();</span>
@@ -492,8 +492,8 @@ import ph.com.guanzongroup.cas.clt.ui.utility.JFXUtil;
 <span class="nc" id="L492">                                break;</span>
 
                             case &quot;tfCategory&quot;:
-<span class="nc bnc" id="L495" title="All 4 branches missed.">                                if (!isJSONSuccess(poController.searchCategory(tfCategory.getText() == null ? &quot;&quot; : tfCategory.getText(), false),</span>
-                                        &quot;Initialize Search Category! &quot;)) {
+<span class="nc bnc" id="L495" title="All 2 branches missed.">                                if (!isJSONSuccess(poController.searchCategory(tfCategory.getText() == null ? &quot;&quot; : tfCategory.getText(), false),</span>
+<span class="nc bnc" id="L496" title="All 2 branches missed.">                                        &quot;Initialize Search Category! &quot;)) {</span>
 <span class="nc" id="L497">                                    return;</span>
                                 } else {
 <span class="nc" id="L499">                                    JFXUtil.textFieldMoveNext(tfCompany);</span>
@@ -501,8 +501,8 @@ import ph.com.guanzongroup.cas.clt.ui.utility.JFXUtil;
 <span class="nc" id="L501">                                loadRecordMaster();</span>
 <span class="nc" id="L502">                                break;</span>
                             case &quot;tfCompany&quot;:
-<span class="nc bnc" id="L504" title="All 2 branches missed.">                                if (!isJSONSuccess(poController.searchCompany(tfCompany.getText(), false),</span>
-                                        &quot;Initialize Search Client! &quot;)) {
+<span class="nc" id="L504">                                if (!isJSONSuccess(poController.searchCompany(tfCompany.getText(), false),</span>
+<span class="nc bnc" id="L505" title="All 2 branches missed.">                                        &quot;Initialize Search Client! &quot;)) {</span>
 <span class="nc" id="L506">                                    return;</span>
                                 } else {
 <span class="nc" id="L508">                                    JFXUtil.textFieldMoveNext(taRemarks);</span>
@@ -517,7 +517,7 @@ import ph.com.guanzongroup.cas.clt.ui.utility.JFXUtil;
 <span class="nc" id="L517">        } catch (Exception ex) {</span>
 <span class="nc" id="L518">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(ex), ex);</span>
 <span class="nc" id="L519">            ShowMessageFX.Error(null, pxeModuleName, MiscUtil.getException(ex));</span>
-<span class="nc" id="L520">        }</span>
+        }
 <span class="nc" id="L521">    }</span>
 <span class="nc" id="L522">    final ChangeListener&lt;? super Boolean&gt; dPicker_Focus = (o, ov, nv) -&gt; {</span>
 <span class="nc" id="L523">        DatePicker loDatePicker = (DatePicker) ((ReadOnlyBooleanPropertyBase) o).getBean();</span>
@@ -541,7 +541,7 @@ import ph.com.guanzongroup.cas.clt.ui.utility.JFXUtil;
         }
 <span class="nc" id="L542">    };</span>
 <span class="nc" id="L543">    ChangeListener&lt;Boolean&gt; txtArea_Focus = JFXUtil.FocusListener(TextArea.class,</span>
-            (lsID, lsValue) -&gt; {
+<span class="nc" id="L544">            (lsID, lsValue) -&gt; {</span>
                 try {
 <span class="nc bnc" id="L546" title="All 2 branches missed.">                    switch (lsID) {</span>
                         case &quot;taRemarks&quot;:
@@ -555,14 +555,14 @@ import ph.com.guanzongroup.cas.clt.ui.utility.JFXUtil;
 <span class="nc" id="L555">                } catch (Exception ex) {</span>
 <span class="nc" id="L556">                    Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(ex), ex);</span>
 <span class="nc" id="L557">                    ShowMessageFX.Error(null, pxeModuleName, MiscUtil.getException(ex));</span>
-<span class="nc" id="L558">                }</span>
+                }
 <span class="nc" id="L559">            });</span>
 
     private void initLoadTable() {
 <span class="nc" id="L562">        loadTableAttachment = new JFXUtil.ReloadableTableTask(</span>
-                tblAttachments,
-                attachment_data,
-                () -&gt; {
+<span class="nc" id="L563">                tblAttachments,</span>
+<span class="nc" id="L564">                attachment_data,</span>
+<span class="nc" id="L565">                () -&gt; {</span>
 <span class="nc" id="L566">                    imageviewerutil.scaleFactor = 1.0;</span>
 <span class="nc" id="L567">                    JFXUtil.resetImageBounds(imageView, stackPane1);</span>
 <span class="nc" id="L568">                    Platform.runLater(() -&gt; {</span>
@@ -590,8 +590,8 @@ import ph.com.guanzongroup.cas.clt.ui.utility.JFXUtil;
 <span class="nc" id="L590">                                    int lnRow = Integer.parseInt(attachment_data.get(0).getIndex03());</span>
 <span class="nc" id="L591">                                    pnAttachment = lnRow;</span>
 <span class="nc" id="L592">                                    loadRecordAttachment(true);</span>
-<span class="nc" id="L593">                                }</span>
-                            } else {
+                                }
+<span class="nc" id="L594">                            } else {</span>
                                 /* FOCUS ON THE ROW THAT pnRowDetail POINTS TO */
 <span class="nc" id="L596">                                JFXUtil.selectAndFocusRow(tblAttachments, lnTempRow);</span>
 <span class="nc" id="L597">                                int lnRow = Integer.parseInt(attachment_data.get(tblAttachments.getSelectionModel().getSelectedIndex()).getIndex03());</span>
@@ -602,7 +602,7 @@ import ph.com.guanzongroup.cas.clt.ui.utility.JFXUtil;
 <span class="nc" id="L602">                                loadRecordAttachment(false);</span>
                             }
 <span class="nc" id="L604">                        } catch (Exception e) {</span>
-<span class="nc" id="L605">                        }</span>
+                        }
 <span class="nc" id="L606">                    });</span>
 <span class="nc" id="L607">                });</span>
 <span class="nc" id="L608">    }</span>
@@ -615,7 +615,7 @@ import ph.com.guanzongroup.cas.clt.ui.utility.JFXUtil;
 
 <span class="nc bnc" id="L616" title="All 2 branches missed.">            if (lbShow2) {</span>
 <span class="nc" id="L617">                JFXUtil.applyHoverTooltip(&quot;Update company info&quot;, btnAddClompany);</span>
-            } else {
+<span class="nc" id="L618">            } else {</span>
 <span class="nc" id="L619">                JFXUtil.applyHoverTooltip(&quot;Add new company&quot;, btnAddClompany);</span>
             }
 
@@ -654,7 +654,7 @@ import ph.com.guanzongroup.cas.clt.ui.utility.JFXUtil;
 <span class="nc" id="L654">        } catch (SQLException | GuanzonException ex) {</span>
 <span class="nc" id="L655">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(ex), ex);</span>
 <span class="nc" id="L656">            ShowMessageFX.Error(null, pxeModuleName, MiscUtil.getException(ex));</span>
-<span class="nc" id="L657">        }</span>
+        }
 <span class="nc" id="L658">    }</span>
 
     private void initControlEvents() {
@@ -664,7 +664,7 @@ import ph.com.guanzongroup.cas.clt.ui.utility.JFXUtil;
 <span class="nc" id="L664">        clearAllInputs();</span>
 <span class="nc" id="L665">    }</span>
 <span class="nc" id="L666">    EventHandler&lt;ActionEvent&gt; comboBoxActionListener = JFXUtil.CmbActionListener(</span>
-            (cmbId, selectedIndex, selectedValue) -&gt; {
+<span class="nc" id="L667">            (cmbId, selectedIndex, selectedValue) -&gt; {</span>
 <span class="nc bnc" id="L668" title="All 3 branches missed.">                switch (cmbId) {</span>
                     case &quot;cmbAccountType&quot;:
 <span class="nc" id="L670">                        poController.getModel().setAccountType(String.valueOf(selectedIndex));</span>
@@ -695,7 +695,7 @@ import ph.com.guanzongroup.cas.clt.ui.utility.JFXUtil;
                         // in server
 <span class="nc bnc" id="L696" title="All 4 branches missed.">                        if (poController.TransactionAttachmentList(pnAttachment).getModel().getImagePath() != null &amp;&amp; !&quot;&quot;.equals(poController.TransactionAttachmentList(pnAttachment).getModel().getImagePath())) {</span>
 <span class="nc" id="L697">                            filePath2 = poController.TransactionAttachmentList(pnAttachment).getModel().getImagePath() + &quot;/&quot; + (String) attachment_data.get(tblAttachments.getSelectionModel().getSelectedIndex()).getIndex02();</span>
-                        } else {
+<span class="nc" id="L698">                        } else {</span>
 <span class="nc" id="L699">                            filePath2 = System.getProperty(&quot;sys.default.path.temp.attachments&quot;) + &quot;/&quot; + (String) attachment_data.get(tblAttachments.getSelectionModel().getSelectedIndex()).getIndex02();</span>
                         }
 
@@ -742,7 +742,7 @@ import ph.com.guanzongroup.cas.clt.ui.utility.JFXUtil;
 
 <span class="nc" id="L743">                    } catch (Exception e) {</span>
 <span class="nc" id="L744">                        imageView.setImage(null);</span>
-<span class="nc" id="L745">                    }</span>
+                    }
                 }
 <span class="nc" id="L747">            } else {</span>
 <span class="nc bnc" id="L748" title="All 2 branches missed.">                if (!lbloadImage) {</span>
@@ -757,7 +757,7 @@ import ph.com.guanzongroup.cas.clt.ui.utility.JFXUtil;
                 }
             }
 <span class="nc" id="L759">        } catch (Exception ex) {</span>
-<span class="nc" id="L760">        }</span>
+        }
 <span class="nc" id="L761">    }</span>
 
     private void initComboboxes() {
@@ -866,7 +866,7 @@ import ph.com.guanzongroup.cas.clt.ui.utility.JFXUtil;
 <span class="nc bnc" id="L866" title="All 4 branches missed.">            if (message != null &amp;&amp; !message.trim().isEmpty()) {</span>
 <span class="nc bnc" id="L867" title="All 2 branches missed.">                if (Platform.isFxApplicationThread()) {</span>
 <span class="nc" id="L868">                    ShowMessageFX.Warning(null, pxeModuleName, message);</span>
-                } else {
+<span class="nc" id="L869">                } else {</span>
 <span class="nc" id="L870">                    Platform.runLater(() -&gt; ShowMessageFX.Warning(null, pxeModuleName, message));</span>
                 }
             }

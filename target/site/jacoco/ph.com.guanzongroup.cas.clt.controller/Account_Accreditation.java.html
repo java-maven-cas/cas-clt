@@ -138,13 +138,13 @@ import ph.com.guanzongroup.cas.clt.hook.ClientAccreditationListener;
     @Override
     public JSONObject searchRecord(String value, boolean byCode) throws SQLException, GuanzonException {
 <span class="nc" id="L140">        String lsSQL = getSQ_Browse();</span>
-<span class="nc bnc" id="L141" title="All 2 branches missed.">        poJSON = ShowDialogFX.Search(poGRider,</span>
-                lsSQL,
-                value,
-                &quot;Transaction No»Date»Name&quot;,
-                &quot;sTransNox»dTransact»sCompnyNm&quot;,
-                &quot;sTransNox»sCompnyNm&quot;,
-                byCode ? 0 : 1);
+<span class="nc" id="L141">        poJSON = ShowDialogFX.Search(poGRider,</span>
+<span class="nc" id="L142">                lsSQL,</span>
+<span class="nc" id="L143">                value,</span>
+<span class="nc" id="L144">                &quot;Transaction No»Date»Name&quot;,</span>
+<span class="nc" id="L145">                &quot;sTransNox»dTransact»sCompnyNm&quot;,</span>
+<span class="nc" id="L146">                &quot;sTransNox»sCompnyNm&quot;,</span>
+<span class="nc bnc" id="L147" title="All 2 branches missed.">                byCode ? 0 : 1);</span>
 
 <span class="nc bnc" id="L149" title="All 2 branches missed.">        if (poJSON != null) {</span>
 <span class="nc" id="L150">            return poModel.openRecord((String) poJSON.get(&quot;sTransNox&quot;));</span>
@@ -167,7 +167,7 @@ import ph.com.guanzongroup.cas.clt.hook.ClientAccreditationListener;
             }
 
 <span class="nc" id="L169">            lsCondition = &quot;a.cTranStat IN (&quot; + lsCondition.substring(2) + &quot;)&quot;;</span>
-        } else {
+<span class="nc" id="L170">        } else {</span>
 <span class="nc" id="L171">            lsCondition = &quot;a.cTranStat = &quot; + SQLUtil.toSQL(psRecdStat);</span>
         }
 
@@ -236,10 +236,10 @@ import ph.com.guanzongroup.cas.clt.hook.ClientAccreditationListener;
 <span class="nc" id="L236">                    int dotIndex = TransactionAttachmentList(lnCtr).getModel().getFileName().lastIndexOf(&quot;.&quot;);</span>
 <span class="nc bnc" id="L237" title="All 2 branches missed.">                    if (dotIndex == -1) {</span>
 <span class="nc" id="L238">                        lsNewFileName = TransactionAttachmentList(lnCtr).getModel().getFileName() +&quot;_&quot;+lnCopies;</span>
-                    } else {
+<span class="nc" id="L239">                    } else {</span>
 <span class="nc" id="L240">                        lsNewFileName = TransactionAttachmentList(lnCtr).getModel().getFileName().substring(0, dotIndex) +&quot;_&quot;+ lnCopies +TransactionAttachmentList(lnCtr).getModel().getFileName().substring(dotIndex);</span>
                     }
-<span class="nc" id="L242">                }</span>
+                }
 
 <span class="nc bnc" id="L244" title="All 2 branches missed.">                if(lnCopies &gt; 0){</span>
 <span class="nc" id="L245">                    Path source = Paths.get(fsFilePath);</span>
@@ -257,7 +257,7 @@ import ph.com.guanzongroup.cas.clt.hook.ClientAccreditationListener;
 <span class="nc" id="L257">                        TransactionAttachmentList(lnCtr).getModel().setFileName(lsNewFileName);</span>
 <span class="nc" id="L258">                    } catch (Exception e) {</span>
 <span class="nc" id="L259">                        e.printStackTrace();</span>
-<span class="nc" id="L260">                    }</span>
+                    }
                 }
             }
 
@@ -273,7 +273,7 @@ import ph.com.guanzongroup.cas.clt.hook.ClientAccreditationListener;
 <span class="nc" id="L273">                Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(ex), ex);</span>
 <span class="nc" id="L274">                poJSON = setJSON(&quot;error&quot;, MiscUtil.getException(ex));</span>
 <span class="nc" id="L275">                return poJSON;</span>
-<span class="nc" id="L276">            }</span>
+            }
         }
         
 <span class="nc" id="L279">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
@@ -301,7 +301,7 @@ import ph.com.guanzongroup.cas.clt.hook.ClientAccreditationListener;
 <span class="nc" id="L301">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(ex), ex);</span>
 <span class="nc" id="L302">        } catch (Exception ex) {</span>
 <span class="nc" id="L303">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(ex), ex);</span>
-<span class="nc" id="L304">        }</span>
+        }
         
 <span class="nc" id="L306">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
 <span class="nc" id="L307">        return poJSON;</span>
@@ -340,19 +340,19 @@ import ph.com.guanzongroup.cas.clt.hook.ClientAccreditationListener;
             
             //Download Attachments
 <span class="nc" id="L342">            poJSON = WebFile.DownloadFile(WebFile.getAccessToken(System.getProperty(&quot;sys.default.access.token&quot;))</span>
-                    , &quot;0032&quot; //Constant
-                    , &quot;&quot; //Empty
+<span class="nc" id="L343">                    , &quot;0032&quot; //Constant</span>
+<span class="nc" id="L344">                    , &quot;&quot; //Empty</span>
 <span class="nc" id="L345">                    , paAttachments.get(getTransactionAttachmentCount() - 1).getModel().getFileName()</span>
-                    , lsSourceCode
+<span class="nc" id="L346">                    , lsSourceCode</span>
 <span class="nc" id="L347">                    , paAttachments.get(getTransactionAttachmentCount() - 1).getModel().getSourceNo()</span>
-                    , &quot;&quot;);
+<span class="nc" id="L348">                    , &quot;&quot;);</span>
 <span class="nc bnc" id="L349" title="All 2 branches missed.">            if (isJSONSuccess(poJSON)) {</span>
                 
 <span class="nc" id="L351">                poJSON = (JSONObject) poJSON.get(&quot;payload&quot;);</span>
-<span class="nc bnc" id="L352" title="All 2 branches missed.">                if(WebFile.Base64ToFile((String) poJSON.get(&quot;data&quot;)</span>
+<span class="nc" id="L352">                if(WebFile.Base64ToFile((String) poJSON.get(&quot;data&quot;)</span>
 <span class="nc" id="L353">                        , (String) poJSON.get(&quot;hash&quot;)</span>
 <span class="nc" id="L354">                        , System.getProperty(&quot;sys.default.path.temp.attachments&quot;) + &quot;/&quot;</span>
-<span class="nc" id="L355">                        , (String) poJSON.get(&quot;filename&quot;))){</span>
+<span class="nc bnc" id="L355" title="All 2 branches missed.">                        , (String) poJSON.get(&quot;filename&quot;))){</span>
                 } else {
 <span class="nc" id="L357">                    poJSON = (JSONObject) poJSON.get(&quot;error&quot;);</span>
 <span class="nc" id="L358">                    poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
@@ -403,10 +403,10 @@ import ph.com.guanzongroup.cas.clt.hook.ClientAccreditationListener;
 <span class="nc bnc" id="L403" title="All 2 branches missed.">        if (paAttachments.isEmpty()) {</span>
 <span class="nc" id="L404">            paAttachments.add(TransactionAttachment());</span>
 <span class="nc" id="L405">            poJSON = paAttachments.get(getTransactionAttachmentCount() - 1).newRecord();</span>
-        } else {
+<span class="nc" id="L406">        } else {</span>
 <span class="nc bnc" id="L407" title="All 2 branches missed.">            if (!paAttachments.get(paAttachments.size() - 1).getModel().getTransactionNo().isEmpty()) {</span>
 <span class="nc" id="L408">                paAttachments.add(TransactionAttachment());</span>
-            } else {
+<span class="nc" id="L409">            } else {</span>
 <span class="nc" id="L410">                poJSON = setJSON(&quot;error&quot;, &quot;Unable to add transaction attachment.&quot;);</span>
 <span class="nc" id="L411">                return poJSON;</span>
             }
@@ -428,7 +428,7 @@ import ph.com.guanzongroup.cas.clt.hook.ClientAccreditationListener;
         
 <span class="nc bnc" id="L429" title="All 2 branches missed.">        if(paAttachments.get(fnRow).getEditMode() == EditMode.ADDNEW){</span>
 <span class="nc" id="L430">            paAttachments.remove(fnRow);</span>
-        } else {
+<span class="nc" id="L431">        } else {</span>
 <span class="nc" id="L432">            paAttachments.get(fnRow).getModel().setRecordStatus(RecordStatus.INACTIVE);</span>
         }
         
@@ -476,7 +476,7 @@ import ph.com.guanzongroup.cas.clt.hook.ClientAccreditationListener;
 
             // Copy file into the target directory
 <span class="nc" id="L478">            Files.copy(source, targetDir.resolve(source.getFileName()),</span>
-                       StandardCopyOption.REPLACE_EXISTING);
+<span class="nc" id="L479">                       StandardCopyOption.REPLACE_EXISTING);</span>
 
             //check if file is existing
 <span class="nc" id="L482">            int lnChecker = 0;</span>
@@ -493,7 +493,7 @@ import ph.com.guanzongroup.cas.clt.hook.ClientAccreditationListener;
             
 <span class="nc" id="L494">        } catch (Exception e) {</span>
 <span class="nc" id="L495">            e.printStackTrace();</span>
-<span class="nc" id="L496">        }</span>
+        }
 <span class="nc" id="L497">    }</span>
     
     /**
@@ -521,7 +521,7 @@ import ph.com.guanzongroup.cas.clt.hook.ClientAccreditationListener;
             }
 <span class="nc" id="L522">            MiscUtil.close(loRS);</span>
 <span class="nc" id="L523">        } catch (SQLException e) {</span>
-<span class="nc" id="L524">        }</span>
+        }
 <span class="nc" id="L525">        return poJSON;</span>
     }
     
@@ -571,15 +571,15 @@ import ph.com.guanzongroup.cas.clt.hook.ClientAccreditationListener;
         }
 
 <span class="nc" id="L573">        JSONObject result = WebFile.UploadFile(getAccessToken(access)</span>
-                                , &quot;0032&quot;
-                                , &quot;&quot;
+<span class="nc" id="L574">                                , &quot;0032&quot;</span>
+<span class="nc" id="L575">                                , &quot;&quot;</span>
 <span class="nc" id="L576">                                , paAttachments.get(fnRow).getModel().getFileName()</span>
 <span class="nc" id="L577">                                , instance.getBranchCode()</span>
-                                , hash
+<span class="nc" id="L578">                                , hash</span>
 <span class="nc" id="L579">                                , encodeFileToBase64Binary(file)</span>
 <span class="nc" id="L580">                                , paAttachments.get(fnRow).getModel().getSourceCode()</span>
 <span class="nc" id="L581">                                , paAttachments.get(fnRow).getModel().getSourceNo()</span>
-                                , &quot;&quot;);
+<span class="nc" id="L582">                                , &quot;&quot;);</span>
 
 <span class="nc bnc" id="L584" title="All 2 branches missed.">        if(&quot;error&quot;.equalsIgnoreCase((String) result.get(&quot;result&quot;))){</span>
 <span class="nc" id="L585">                poJSON = setJSON(&quot;error&quot;, &quot;System error while uploading file &quot;+ paAttachments.get(fnRow).getModel().getFileName()</span>
@@ -653,7 +653,7 @@ import ph.com.guanzongroup.cas.clt.hook.ClientAccreditationListener;
         //if error, initialize as new record (no record found). else, update the retrieved record
 <span class="nc bnc" id="L654" title="All 2 branches missed.">        if (&quot;error&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
 <span class="nc" id="L655">            loObject.newRecord();</span>
-        }else{
+<span class="nc" id="L656">        }else{</span>
 <span class="nc" id="L657">            loObject.updateRecord();</span>
         }
 <span class="nc" id="L659">        loObject.setWithParentClass(true);</span>
@@ -678,23 +678,23 @@ import ph.com.guanzongroup.cas.clt.hook.ClientAccreditationListener;
 
 <span class="nc bnc" id="L679" title="All 2 branches missed.">        if (fbByCode) {</span>
 <span class="nc" id="L680">            lsSQL = MiscUtil.addCondition(lsSQL, &quot;sCategrCd = &quot; + SQLUtil.toSQL(fsValue));</span>
-        } else {
+<span class="nc" id="L681">        } else {</span>
 <span class="nc" id="L682">            lsSQL = MiscUtil.addCondition(lsSQL, &quot;sDescript LIKE &quot; + SQLUtil.toSQL(fsValue + &quot;%&quot;));</span>
         }
 
-<span class="nc bnc" id="L685" title="All 2 branches missed.">        loJSON = ShowDialogFX.Search(</span>
-                poGRider,
-                lsSQL,
-                fsValue,
-                &quot;Code»Description&quot;,
-                &quot;sCategrCd»sDescript&quot;,
-                &quot;sCategrCd»sDescript&quot;,
-                fbByCode ? 0 : 1);
+<span class="nc" id="L685">        loJSON = ShowDialogFX.Search(</span>
+<span class="nc" id="L686">                poGRider,</span>
+<span class="nc" id="L687">                lsSQL,</span>
+<span class="nc" id="L688">                fsValue,</span>
+<span class="nc" id="L689">                &quot;Code»Description&quot;,</span>
+<span class="nc" id="L690">                &quot;sCategrCd»sDescript&quot;,</span>
+<span class="nc" id="L691">                &quot;sCategrCd»sDescript&quot;,</span>
+<span class="nc bnc" id="L692" title="All 2 branches missed.">                fbByCode ? 0 : 1);</span>
         
 <span class="nc bnc" id="L694" title="All 2 branches missed.">        if (loJSON != null) {</span>
 <span class="nc" id="L695">            loJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
 <span class="nc" id="L696">            getModel().setCategoryCode((String) loJSON.get(&quot;sCategrCd&quot;));</span>
-        } else {
+<span class="nc" id="L697">        } else {</span>
 <span class="nc" id="L698">            loJSON = new JSONObject();</span>
 <span class="nc" id="L699">            loJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L700">            loJSON.put(&quot;message&quot;, &quot;No record selected.&quot;);</span>
@@ -713,13 +713,13 @@ import ph.com.guanzongroup.cas.clt.hook.ClientAccreditationListener;
 <span class="nc" id="L713">                    + &quot; WHERE cRecdStat = &quot; + SQLUtil.toSQL(RecordStatus.ACTIVE)</span>
 <span class="nc" id="L714">                    + &quot; AND cClientTp = &quot; + SQLUtil.toSQL(Logical.YES);</span>
 
-<span class="nc bnc" id="L716" title="All 2 branches missed.">        loJSON = ShowDialogFX.Search(poGRider, </span>
-                lsSQL, 
-                fsValue, 
-                &quot;Client ID»Client Name&quot;, 
-                &quot;sClientID»sCompnyNm&quot;,
-                &quot;sClientID»sCompnyNm&quot;,
-                fbByCode ? 0 : 1);
+<span class="nc" id="L716">        loJSON = ShowDialogFX.Search(poGRider, </span>
+<span class="nc" id="L717">                lsSQL, </span>
+<span class="nc" id="L718">                fsValue, </span>
+<span class="nc" id="L719">                &quot;Client ID»Client Name&quot;, </span>
+<span class="nc" id="L720">                &quot;sClientID»sCompnyNm&quot;,</span>
+<span class="nc" id="L721">                &quot;sClientID»sCompnyNm&quot;,</span>
+<span class="nc bnc" id="L722" title="All 2 branches missed.">                fbByCode ? 0 : 1);</span>
 
 <span class="nc bnc" id="L724" title="All 2 branches missed.">        if (loJSON == null) {</span>
 <span class="nc" id="L725">            loJSON = new JSONObject();</span>
@@ -808,7 +808,7 @@ import ph.com.guanzongroup.cas.clt.hook.ClientAccreditationListener;
 <span class="nc" id="L808">                    getModel().ClientAddress().setTownId(loAddr.getTownId());</span>
 <span class="nc" id="L809">                    break;</span>
                 }
-<span class="nc" id="L811">            }</span>
+            }
 
             //get contact
 <span class="nc bnc" id="L814" title="All 2 branches missed.">            for(Model_Client_Institution_Contact loContact : loClient.getClient().InstiContactList()){</span>
@@ -818,7 +818,7 @@ import ph.com.guanzongroup.cas.clt.hook.ClientAccreditationListener;
 <span class="nc bnc" id="L818" title="All 2 branches missed.">                    getModel().setContactId(loContact.getContactPId()!= null ? loContact.getContactPId() : &quot;&quot;);</span>
 <span class="nc" id="L819">                    break;</span>
                 }
-<span class="nc" id="L821">            }</span>
+            }
         }
 <span class="nc" id="L823">        loResult.put(&quot;result&quot;, &quot;success&quot;);</span>
 <span class="nc" id="L824">        return loResult;</span>
@@ -879,7 +879,7 @@ import ph.com.guanzongroup.cas.clt.hook.ClientAccreditationListener;
 <span class="nc" id="L879">                    getModel().ClientAddress().setTownId(loAddr.getTownId());</span>
 <span class="nc" id="L880">                    break;</span>
                 }
-<span class="nc" id="L882">            }</span>
+            }
 
             //get contact
 <span class="nc bnc" id="L885" title="All 2 branches missed.">            for(Model_Client_Institution_Contact loContact : loClient.getClient().InstiContactList()){</span>
@@ -889,7 +889,7 @@ import ph.com.guanzongroup.cas.clt.hook.ClientAccreditationListener;
 <span class="nc bnc" id="L889" title="All 2 branches missed.">                    getModel().setContactId(loContact.getContactPId()!= null ? loContact.getContactPId() : &quot;&quot;);</span>
 <span class="nc" id="L890">                    break;</span>
                 }
-<span class="nc" id="L892">            }</span>
+            }
         }
 <span class="nc" id="L894">        loResult.put(&quot;result&quot;, &quot;success&quot;);</span>
 <span class="nc" id="L895">        return loResult;</span>
@@ -903,8 +903,8 @@ import ph.com.guanzongroup.cas.clt.hook.ClientAccreditationListener;
                        &quot;FROM &quot; +
                         &quot;Account_Client_Accreditation&quot;;
 
-<span class="nc bnc" id="L906" title="All 2 branches missed.">        lsSQL = MiscUtil.addCondition(lsSQL, </span>
-<span class="nc" id="L907">                                 &quot;sClientID = &quot; + SQLUtil.toSQL(fsClientId != null ? fsClientId: &quot;&quot; + &quot; &quot;) +</span>
+<span class="nc" id="L906">        lsSQL = MiscUtil.addCondition(lsSQL, </span>
+<span class="nc bnc" id="L907" title="All 2 branches missed.">                                 &quot;sClientID = &quot; + SQLUtil.toSQL(fsClientId != null ? fsClientId: &quot;&quot; + &quot; &quot;) +</span>
                                 &quot;AND &quot; +
 <span class="nc" id="L909">                                 &quot;(sTransNox &lt;&gt; &quot; + SQLUtil.toSQL(poModel.getTransactionNo()) +</span>
                                 &quot;AND &quot; +
@@ -1247,7 +1247,7 @@ import ph.com.guanzongroup.cas.clt.hook.ClientAccreditationListener;
 <span class="nc bnc" id="L1247" title="All 4 branches missed.">                if(loRS.getString(&quot;sModified&quot;) != null &amp;&amp; !&quot;&quot;.equals(loRS.getString(&quot;sModified&quot;))){</span>
 <span class="nc bnc" id="L1248" title="All 2 branches missed.">                    if(loRS.getString(&quot;sModified&quot;).length() &gt; 10){</span>
 <span class="nc" id="L1249">                        lsEntry = getSysUser(poGRider.Decrypt(loRS.getString(&quot;sModified&quot;))); </span>
-                    } else {
+<span class="nc" id="L1250">                    } else {</span>
 <span class="nc" id="L1251">                        lsEntry = getSysUser(loRS.getString(&quot;sModified&quot;)); </span>
                     }
                     // Get the LocalDateTime from your result set
@@ -1262,7 +1262,7 @@ import ph.com.guanzongroup.cas.clt.hook.ClientAccreditationListener;
 <span class="nc" id="L1262">          poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L1263">          poJSON.put(&quot;message&quot;, e.getMessage());</span>
 <span class="nc" id="L1264">          return poJSON;</span>
-<span class="nc" id="L1265">        } </span>
+        } 
         
 <span class="nc" id="L1267">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
 <span class="nc" id="L1268">        poJSON.put(&quot;sCompnyNm&quot;, lsEntry);</span>
@@ -1286,7 +1286,7 @@ import ph.com.guanzongroup.cas.clt.hook.ClientAccreditationListener;
 <span class="nc" id="L1286">        } catch (SQLException e) {</span>
 <span class="nc" id="L1287">          poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L1288">          poJSON.put(&quot;message&quot;, e.getMessage());</span>
-<span class="nc" id="L1289">        } </span>
+        } 
 <span class="nc" id="L1290">        return lsEntry;</span>
     }
     

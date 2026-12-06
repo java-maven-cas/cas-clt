@@ -114,7 +114,7 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L114">        } catch (SQLException | GuanzonException e) {</span>
 <span class="nc" id="L115">            ShowMessageFX.Error(getStage(), e.getMessage(), &quot;Error&quot;, MODULE);</span>
 <span class="nc" id="L116">            getStage().close();</span>
-<span class="nc" id="L117">        }</span>
+        }
         
 <span class="nc" id="L119">    }</span>
     
@@ -141,9 +141,9 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L141">                        ShowMessageFX.Error(getStage(), (String) poJSON.get(&quot;message&quot;), &quot;Warning&quot;, MODULE);</span>
                     }
 <span class="nc" id="L143">                    txtField.setText(poRole.getModel().getsRoleDesc());</span>
-<span class="nc" id="L144">                    break;</span>
+                    break;
             }
-        } else {//got focus
+<span class="nc" id="L146">        } else {//got focus</span>
 <span class="nc" id="L147">            txtField.selectAll();</span>
         }
 <span class="nc" id="L149">    };</span>
@@ -187,7 +187,7 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L187">        } catch (Exception e) {</span>
 <span class="nc" id="L188">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(e), e);</span>
 <span class="nc" id="L189">            ShowMessageFX.Error(getStage(),MiscUtil.getException(e), &quot;Warning&quot;, MODULE);</span>
-<span class="nc" id="L190">        }</span>
+        }
 <span class="nc" id="L191">    }</span>
     
     private void initFields(){
@@ -232,7 +232,7 @@ import org.json.simple.JSONObject;
 <span class="nc bnc" id="L232" title="All 2 branches missed.">            if (poJSON.get(&quot;result&quot;).toString().equalsIgnoreCase(&quot;success&quot;)) {</span>
 <span class="nc" id="L233">                poRole.getModel().setcRecdStat(&quot;1&quot;);</span>
 <span class="nc" id="L234">                lblRoleStatus.setText(&quot;***New Role***&quot;);</span>
-            }else{
+<span class="nc" id="L235">            }else{</span>
 <span class="nc" id="L236">                disableFields(true);</span>
 <span class="nc" id="L237">                return;</span>
             }
@@ -246,7 +246,7 @@ import org.json.simple.JSONObject;
 <span class="nc bnc" id="L246" title="All 2 branches missed.">                if (poJSON.get(&quot;result&quot;).toString().equalsIgnoreCase(&quot;error&quot;)) {</span>
 <span class="nc" id="L247">                    btnSave.setDisable(true);</span>
                 }
-            }else{
+<span class="nc" id="L249">            }else{</span>
 <span class="nc" id="L250">                disableFields(true);</span>
 <span class="nc" id="L251">                return;</span>
             }
