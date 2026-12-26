@@ -2,9 +2,9 @@
 
 import java.util.ArrayList;
 import java.util.List;
-import org.guanzon.appdriver.agent.screen.ScreenAction;
-import org.guanzon.appdriver.agent.screen.ScreenEntry;
-import org.guanzon.appdriver.agent.screen.ScreenProvider;
+import ph.com.guanzongroup.appdriver.agent.screen.ScreenAction;
+import ph.com.guanzongroup.appdriver.agent.screen.ScreenEntry;
+import ph.com.guanzongroup.appdriver.agent.screen.ScreenProvider;
 
 /**
  * The client screens cas-app opens, by the integsys menu objects
@@ -36,15 +36,15 @@ import org.guanzon.appdriver.agent.screen.ScreenProvider;
     public List&lt;ScreenEntry&gt; getScreens() {
 <span class="fc" id="L37">        List&lt;ScreenEntry&gt; laScreens = new ArrayList&lt;&gt;();</span>
 <span class="fc" id="L38">        laScreens.add(ScreenEntry.of(AccountsAccreditation_EntryController.class,</span>
-                FXML + &quot;AccountsAccreditation_Entry.fxml&quot;, INTEGSYS + &quot;AccountsAccreditation_EntryController&quot;)
+<span class="fc" id="L39">                FXML + &quot;AccountsAccreditation_Entry.fxml&quot;, INTEGSYS + &quot;AccountsAccreditation_EntryController&quot;)</span>
 <span class="fc" id="L40">                .withActions(NEW, UPDATE, ADDCLIENT, ATTACH));</span>
 <span class="fc" id="L41">        laScreens.add(ScreenEntry.of(AccountsAccreditation_ConfirmationController.class,</span>
-                FXML + &quot;AccountsAccreditation_Confirmation.fxml&quot;, INTEGSYS + &quot;AccountsAccreditation_ConfirmationController&quot;)
+<span class="fc" id="L42">                FXML + &quot;AccountsAccreditation_Confirmation.fxml&quot;, INTEGSYS + &quot;AccountsAccreditation_ConfirmationController&quot;)</span>
 <span class="fc" id="L43">                .withActions(UPDATE, CONFIRM, VOID, ADDCLIENT, ATTACH));</span>
 <span class="fc" id="L44">        laScreens.add(ScreenEntry.of(AccountsAccreditation_HistoryController.class,</span>
-                FXML + &quot;AccountsAccreditation_History.fxml&quot;, INTEGSYS + &quot;AccountsAccreditation_HistoryController&quot;));
+<span class="fc" id="L45">                FXML + &quot;AccountsAccreditation_History.fxml&quot;, INTEGSYS + &quot;AccountsAccreditation_HistoryController&quot;));</span>
 <span class="fc" id="L46">        laScreens.add(ScreenEntry.of(AccountsPayablexController.class,</span>
-                FXML + &quot;AccountsPayablex.fxml&quot;, INTEGSYS + &quot;AccountsPayablexController&quot;)
+<span class="fc" id="L47">                FXML + &quot;AccountsPayablex.fxml&quot;, INTEGSYS + &quot;AccountsPayablexController&quot;)</span>
 <span class="fc" id="L48">                .withActions(UPDATE, ATTACH));</span>
 <span class="fc" id="L49">        return laScreens;</span>
     }

@@ -6,15 +6,15 @@ import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
-import org.guanzon.appdriver.agent.ShowDialogFX;
-import org.guanzon.appdriver.agent.services.Parameter;
-import org.guanzon.appdriver.base.CommonUtils;
-import org.guanzon.appdriver.base.GuanzonException;
-import org.guanzon.appdriver.base.MiscUtil;
-import org.guanzon.appdriver.base.SQLUtil;
-import org.guanzon.appdriver.constant.ClientType;
-import org.guanzon.appdriver.constant.EditMode;
-import org.guanzon.appdriver.constant.Logical;
+import ph.com.guanzongroup.appdriver.agent.ShowDialogFX;
+import ph.com.guanzongroup.appdriver.agent.services.Parameter;
+import ph.com.guanzongroup.appdriver.base.CommonUtils;
+import ph.com.guanzongroup.appdriver.base.GuanzonException;
+import ph.com.guanzongroup.appdriver.base.MiscUtil;
+import ph.com.guanzongroup.appdriver.base.SQLUtil;
+import ph.com.guanzongroup.appdriver.constant.ClientType;
+import ph.com.guanzongroup.appdriver.constant.EditMode;
+import ph.com.guanzongroup.appdriver.constant.Logical;
 import ph.com.guanzongroup.cas.clt.model.Model_Client_Address;
 import ph.com.guanzongroup.cas.clt.model.Model_Client_Employment;
 import ph.com.guanzongroup.cas.clt.model.Model_Client_Institution_Contact;
@@ -46,11 +46,11 @@ final class ClientLookups {
 <span class="nc" id="L46">        c = foOwner;</span>
 <span class="nc" id="L47">    }</span>
 
-    private org.guanzon.appdriver.base.GRiderCAS app() {
+    private ph.com.guanzongroup.appdriver.base.GRiderCAS app() {
 <span class="nc" id="L50">        return c.app();</span>
     }
 
-    private org.guanzon.appdriver.base.LogWrapper log() {
+    private ph.com.guanzongroup.appdriver.base.LogWrapper log() {
 <span class="nc" id="L54">        return c.log();</span>
     }
 
@@ -65,7 +65,7 @@ final class ClientLookups {
 <span class="nc" id="L65">            c.poClient.setBirthPlaceId(loParam.getModel().getTownId());</span>
 <span class="nc" id="L66">            c.poClient.BirthTown().setTownId(loParam.getModel().getTownId());</span>
 <span class="nc" id="L67">            c.poClient.BirthTown().setDescription(loParam.getModel().getDescription());</span>
-        } else {
+<span class="nc" id="L68">        } else {</span>
 <span class="nc" id="L69">            c.poClient.setBirthPlaceId(&quot;&quot;);</span>
 <span class="nc" id="L70">            c.poClient.BirthTown().setTownId(&quot;&quot;);</span>
 <span class="nc" id="L71">            c.poClient.BirthTown().setDescription(&quot;&quot;);</span>
@@ -87,7 +87,7 @@ final class ClientLookups {
 <span class="nc" id="L87">            c.poClient.setCitizenshipId(loParam.getModel().getCountryId());</span>
 <span class="nc" id="L88">            c.poClient.Citizenship().setCountryId(loParam.getModel().getCountryId());</span>
 <span class="nc" id="L89">            c.poClient.Citizenship().setDescription(loParam.getModel().getDescription());</span>
-        } else {
+<span class="nc" id="L90">        } else {</span>
 <span class="nc" id="L91">            c.poClient.setCitizenshipId(&quot;&quot;);</span>
 <span class="nc" id="L92">            c.poClient.Citizenship().setCountryId(&quot;&quot;);</span>
 <span class="nc" id="L93">            c.poClient.Citizenship().setDescription(&quot;&quot;);</span>
@@ -106,7 +106,7 @@ final class ClientLookups {
 <span class="nc" id="L106">        poJSON = loParam.searchRecord(lsValue, false);</span>
 <span class="nc bnc" id="L107" title="All 2 branches missed.">        if (&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))){</span>
 <span class="nc" id="L108">            c.poClient.setSpouseId(loParam.getModel().getClientId());</span>
-        } else {
+<span class="nc" id="L109">        } else {</span>
 <span class="nc" id="L110">            c.poClient.setSpouseId(&quot;&quot;);</span>
         }
 <span class="nc" id="L112">        poJSON = new JSONObject();</span>
@@ -129,13 +129,13 @@ final class ClientLookups {
 <span class="nc" id="L129">        String lsSql = &quot;SELECT sCntryIDx, sNational, sDescript FROM Country WHERE cRecdStat = '1' AND (sNational IS NOT NULL and trim(sNational) &lt;&gt; '')&quot;;</span>
  
 <span class="nc" id="L131">        poJSON = ShowDialogFX.Search(</span>
-<span class="nc bnc" id="L132" title="All 2 branches missed.">                app(),</span>
-                lsSql, 
-                lsValue, 
-                &quot;ID»Nationality»Country&quot;,
-                &quot;sCntryIDx»sNational»sDescript&quot;,
-                &quot;sCntryIDx»sNational»sDescript&quot;,
-                byCode ? 0 : 1);
+<span class="nc" id="L132">                app(),</span>
+<span class="nc" id="L133">                lsSql, </span>
+<span class="nc" id="L134">                lsValue, </span>
+<span class="nc" id="L135">                &quot;ID»Nationality»Country&quot;,</span>
+<span class="nc" id="L136">                &quot;sCntryIDx»sNational»sDescript&quot;,</span>
+<span class="nc" id="L137">                &quot;sCntryIDx»sNational»sDescript&quot;,</span>
+<span class="nc bnc" id="L138" title="All 2 branches missed.">                byCode ? 0 : 1);</span>
         
 <span class="nc bnc" id="L140" title="All 2 branches missed.">        if (poJSON == null) {</span>
 <span class="nc" id="L141">            poJSON = new JSONObject();</span>
@@ -151,7 +151,7 @@ final class ClientLookups {
 <span class="nc" id="L151">            c.poClient.Citizenship().setCountryId(loParam.getModel().getCountryId());</span>
 <span class="nc" id="L152">            c.poClient.Citizenship().setDescription(loParam.getModel().getDescription());</span>
 <span class="nc" id="L153">            c.poClient.Citizenship().setNationality(loParam.getModel().getNationality());</span>
-        } else {
+<span class="nc" id="L154">        } else {</span>
 <span class="nc" id="L155">            c.poClient.setCitizenshipId(&quot;&quot;);</span>
 <span class="nc" id="L156">            c.poClient.Citizenship().setCountryId(&quot;&quot;);</span>
 <span class="nc" id="L157">            c.poClient.Citizenship().setDescription(&quot;&quot;);</span>
@@ -180,7 +180,7 @@ final class ClientLookups {
 <span class="nc" id="L180">            c.paAddress.get(lnRow).Town().setProvinceId(loParam.getModel().getProvinceId());</span>
 <span class="nc" id="L181">            c.paAddress.get(lnRow).Town().Province().setProvinceId(loParam.getModel().getProvinceId());</span>
 <span class="nc" id="L182">            c.paAddress.get(lnRow).Town().Province().setDescription(loParam.getModel().getDescription());</span>
-        } else {
+<span class="nc" id="L183">        } else {</span>
 <span class="nc" id="L184">            c.paAddress.get(lnRow).setTownId(&quot;&quot;);</span>
 <span class="nc" id="L185">            c.paAddress.get(lnRow).setBarangayId(&quot;&quot;);</span>
             //Reset town model
@@ -200,7 +200,7 @@ final class ClientLookups {
 <span class="nc bnc" id="L200" title="All 2 branches missed.">        if (c.paAddress.get(lnRow).Town().getProvinceId() == null ||</span>
 <span class="nc bnc" id="L201" title="All 2 branches missed.">            c.paAddress.get(lnRow).Town().getProvinceId().isEmpty()){</span>
 <span class="nc" id="L202">            poJSON = loParam.searchRecord(lsValue, lbByCode);</span>
-        } else {
+<span class="nc" id="L203">        } else {</span>
 <span class="nc" id="L204">            poJSON = loParam.searchRecord(lsValue, lbByCode, c.paAddress.get(lnRow).Town().getProvinceId());</span>
         }
         
@@ -214,7 +214,7 @@ final class ClientLookups {
 <span class="nc" id="L214">            c.paAddress.get(lnRow).Town().setProvinceId(loParam.getModel().getProvinceId());</span>
 <span class="nc" id="L215">            c.paAddress.get(lnRow).Town().Province().setProvinceId(loParam.getModel().getProvinceId());  </span>
 <span class="nc" id="L216">            c.paAddress.get(lnRow).Town().Province().setDescription(loParam.getModel().Province().getDescription());</span>
-        } else {
+<span class="nc" id="L217">        } else {</span>
 <span class="nc" id="L218">            c.paAddress.get(lnRow).setTownId(&quot;&quot;);</span>
 <span class="nc" id="L219">            c.paAddress.get(lnRow).Town().setTownId(&quot;&quot;);</span>
 <span class="nc" id="L220">            c.paAddress.get(lnRow).Town().setDescription(&quot;&quot;);</span>
@@ -232,7 +232,7 @@ final class ClientLookups {
 <span class="nc bnc" id="L232" title="All 2 branches missed.">        if (c.paAddress.get(lnRow).Town().getTownId() == null ||</span>
 <span class="nc bnc" id="L233" title="All 2 branches missed.">            c.paAddress.get(lnRow).Town().getTownId().isEmpty()){</span>
 <span class="nc" id="L234">            poJSON = loParam.searchRecord(lsValue, lbByCode);</span>
-        } else {
+<span class="nc" id="L235">        } else {</span>
 <span class="nc" id="L236">            poJSON = loParam.searchRecord(lsValue, lbByCode, c.paAddress.get(lnRow).Town().getTownId());</span>
         }
         
@@ -246,7 +246,7 @@ final class ClientLookups {
 <span class="nc" id="L246">            c.paAddress.get(lnRow).Town().setProvinceId(loParam.getModel().Town().getProvinceId());              </span>
 <span class="nc" id="L247">            c.paAddress.get(lnRow).Town().Province().setProvinceId(loParam.getModel().Town().Province().getProvinceId());     </span>
 <span class="nc" id="L248">            c.paAddress.get(lnRow).Town().Province().setDescription(loParam.getModel().Town().Province().getDescription());               </span>
-        } else {
+<span class="nc" id="L249">        } else {</span>
 <span class="nc" id="L250">            c.paAddress.get(lnRow).setBarangayId(&quot;&quot;);</span>
 <span class="nc" id="L251">            c.paAddress.get(lnRow).Barangay().setBarangayId(&quot;&quot;);</span>
 <span class="nc" id="L252">            c.paAddress.get(lnRow).Barangay().setBarangayName(&quot;&quot;);        </span>
@@ -265,13 +265,13 @@ final class ClientLookups {
                                     + &quot;AND a.sClientID IN (SELECT e.sClientID FROM Client_Address e WHERE e.cRecdStat = '1' AND e.cPrimaryx = '1') &quot;
                                     + &quot;AND a.sClientID IN (SELECT f.sClientID FROM Client_Social_Media f WHERE f.cRecdStat = '1')&quot;;
 <span class="nc" id="L267">            lsSQL = MiscUtil.addCondition(lsSQL, lsCondition);</span>
-<span class="nc bnc" id="L268" title="All 2 branches missed.">            poJSON = ShowDialogFX.Search(app(),</span>
-                    lsSQL,
-                    value,
-                    &quot;Birthday»Name»Mobile»Email&quot;,
-                    &quot;dBirthDte»xFullName»xMobileNo»xEMailAdd&quot;,
-                    &quot;a.dBirthDte»TRIM(CONCAT(a.sLastName, ', ', a.sFrstName, IF(a.sSuffixNm &lt;&gt; '', CONCAT(' ', a.sSuffixNm, ''), ''), ' ', a.sMiddName))»IFNULL(c.sMobileNo, '')»IFNULL(d.sEMailAdd, '')&quot;,
-                    byCode ? 0 : 1);
+<span class="nc" id="L268">            poJSON = ShowDialogFX.Search(app(),</span>
+<span class="nc" id="L269">                    lsSQL,</span>
+<span class="nc" id="L270">                    value,</span>
+<span class="nc" id="L271">                    &quot;Birthday»Name»Mobile»Email&quot;,</span>
+<span class="nc" id="L272">                    &quot;dBirthDte»xFullName»xMobileNo»xEMailAdd&quot;,</span>
+<span class="nc" id="L273">                    &quot;a.dBirthDte»TRIM(CONCAT(a.sLastName, ', ', a.sFrstName, IF(a.sSuffixNm &lt;&gt; '', CONCAT(' ', a.sSuffixNm, ''), ''), ' ', a.sMiddName))»IFNULL(c.sMobileNo, '')»IFNULL(d.sEMailAdd, '')&quot;,</span>
+<span class="nc bnc" id="L274" title="All 2 branches missed.">                    byCode ? 0 : 1);</span>
 
 <span class="nc bnc" id="L276" title="All 2 branches missed.">            if (poJSON != null) {</span>
 <span class="nc" id="L277">                String lsClientID = (String) poJSON.get(&quot;sClientID&quot;);</span>

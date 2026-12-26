@@ -19,25 +19,25 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.sql.rowset.CachedRowSet;
 import org.apache.commons.codec.binary.Base64;
-import org.guanzon.appdriver.agent.ShowDialogFX;
-import org.guanzon.appdriver.agent.services.Parameter;
-import org.guanzon.appdriver.agent.systables.SysTableContollers;
-import org.guanzon.appdriver.agent.systables.TransactionAttachment;
-import org.guanzon.appdriver.base.CommonUtils;
-import org.guanzon.appdriver.base.GRiderCAS;
-import org.guanzon.appdriver.base.GuanzonException;
-import org.guanzon.appdriver.base.MiscReplUtil;
-import org.guanzon.appdriver.base.MiscUtil;
-import org.guanzon.appdriver.base.SQLUtil;
-import org.guanzon.appdriver.base.WebFile;
-import org.guanzon.appdriver.constant.ClientType;
-import org.guanzon.appdriver.constant.EditMode;
-import org.guanzon.appdriver.constant.Logical;
-import org.guanzon.appdriver.constant.RecordStatus;
-import org.guanzon.appdriver.constant.TransactionStatus;
-import org.guanzon.appdriver.constant.UserRight;
-import org.guanzon.appdriver.iface.GValidator;
-import org.guanzon.appdriver.token.RequestAccess;
+import ph.com.guanzongroup.appdriver.agent.ShowDialogFX;
+import ph.com.guanzongroup.appdriver.agent.services.Parameter;
+import ph.com.guanzongroup.appdriver.agent.systables.SysTableContollers;
+import ph.com.guanzongroup.appdriver.agent.systables.TransactionAttachment;
+import ph.com.guanzongroup.appdriver.base.CommonUtils;
+import ph.com.guanzongroup.appdriver.base.GRiderCAS;
+import ph.com.guanzongroup.appdriver.base.GuanzonException;
+import ph.com.guanzongroup.appdriver.base.MiscReplUtil;
+import ph.com.guanzongroup.appdriver.base.MiscUtil;
+import ph.com.guanzongroup.appdriver.base.SQLUtil;
+import ph.com.guanzongroup.appdriver.base.WebFile;
+import ph.com.guanzongroup.appdriver.constant.ClientType;
+import ph.com.guanzongroup.appdriver.constant.EditMode;
+import ph.com.guanzongroup.appdriver.constant.Logical;
+import ph.com.guanzongroup.appdriver.constant.RecordStatus;
+import ph.com.guanzongroup.appdriver.constant.TransactionStatus;
+import ph.com.guanzongroup.appdriver.constant.UserRight;
+import ph.com.guanzongroup.appdriver.iface.GValidator;
+import ph.com.guanzongroup.appdriver.token.RequestAccess;
 import ph.com.guanzongroup.cas.clt.ui.ClientGUI;
 import ph.com.guanzongroup.cas.clt.controller.ClientInfo;
 import ph.com.guanzongroup.cas.clt.status.AccountAccreditationStatus;
@@ -211,7 +211,7 @@ public class Account_Accreditation extends Parameter {
      * @return A {@link JSONObject} indicating success or detailing validation/upload errors.
      * @throws SQLException, GuanzonException, CloneNotSupportedException 
      *          If an error occurs during data processing, file operations, or validation.
-     * @throws org.guanzon.appdriver.base.GuanzonException
+     * @throws ph.com.guanzongroup.appdriver.base.GuanzonException
      */
     @Override
     protected JSONObject willSave() throws SQLException, GuanzonException {

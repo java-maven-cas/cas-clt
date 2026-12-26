@@ -16,21 +16,21 @@ import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.apache.commons.codec.binary.Base64;
-import org.guanzon.appdriver.agent.ShowDialogFX;
-import org.guanzon.appdriver.agent.services.Parameter;
-import org.guanzon.appdriver.agent.systables.SysTableContollers;
-import org.guanzon.appdriver.agent.systables.TransactionAttachment;
-import org.guanzon.appdriver.base.GRiderCAS;
-import org.guanzon.appdriver.base.GuanzonException;
-import org.guanzon.appdriver.base.MiscReplUtil;
-import org.guanzon.appdriver.base.MiscUtil;
-import org.guanzon.appdriver.base.SQLUtil;
-import org.guanzon.appdriver.base.WebFile;
-import org.guanzon.appdriver.constant.EditMode;
-import org.guanzon.appdriver.constant.RecordStatus;
-import org.guanzon.appdriver.constant.TransactionStatus;
-import org.guanzon.appdriver.iface.GValidator;
-import org.guanzon.appdriver.token.RequestAccess;
+import ph.com.guanzongroup.appdriver.agent.ShowDialogFX;
+import ph.com.guanzongroup.appdriver.agent.services.Parameter;
+import ph.com.guanzongroup.appdriver.agent.systables.SysTableContollers;
+import ph.com.guanzongroup.appdriver.agent.systables.TransactionAttachment;
+import ph.com.guanzongroup.appdriver.base.GRiderCAS;
+import ph.com.guanzongroup.appdriver.base.GuanzonException;
+import ph.com.guanzongroup.appdriver.base.MiscReplUtil;
+import ph.com.guanzongroup.appdriver.base.MiscUtil;
+import ph.com.guanzongroup.appdriver.base.SQLUtil;
+import ph.com.guanzongroup.appdriver.base.WebFile;
+import ph.com.guanzongroup.appdriver.constant.EditMode;
+import ph.com.guanzongroup.appdriver.constant.RecordStatus;
+import ph.com.guanzongroup.appdriver.constant.TransactionStatus;
+import ph.com.guanzongroup.appdriver.iface.GValidator;
+import ph.com.guanzongroup.appdriver.token.RequestAccess;
 import ph.com.guanzongroup.cas.clt.model.Model_AP_Client_Ledger;
 import ph.com.guanzongroup.cas.clt.model.Model_AP_Client_Master;
 import ph.com.guanzongroup.cas.clt.model.Model_AP_Client_Bank_Account;
@@ -198,10 +198,10 @@ import org.json.simple.parser.ParseException;
 <span class="nc" id="L198">                    int dotIndex = TransactionAttachmentList(lnCtr).getModel().getFileName().lastIndexOf(&quot;.&quot;);</span>
 <span class="nc bnc" id="L199" title="All 2 branches missed.">                    if (dotIndex == -1) {</span>
 <span class="nc" id="L200">                        lsNewFileName = TransactionAttachmentList(lnCtr).getModel().getFileName() +&quot;_&quot;+lnCopies;</span>
-                    } else {
+<span class="nc" id="L201">                    } else {</span>
 <span class="nc" id="L202">                        lsNewFileName = TransactionAttachmentList(lnCtr).getModel().getFileName().substring(0, dotIndex) +&quot;_&quot;+ lnCopies +TransactionAttachmentList(lnCtr).getModel().getFileName().substring(dotIndex);</span>
                     }
-<span class="nc" id="L204">                }</span>
+                }
 
 <span class="nc bnc" id="L206" title="All 2 branches missed.">                if(lnCopies &gt; 0){</span>
 <span class="nc" id="L207">                    Path source = Paths.get(fsFilePath);</span>
@@ -219,7 +219,7 @@ import org.json.simple.parser.ParseException;
 <span class="nc" id="L219">                        TransactionAttachmentList(lnCtr).getModel().setFileName(lsNewFileName);</span>
 <span class="nc" id="L220">                    } catch (Exception e) {</span>
 <span class="nc" id="L221">                        e.printStackTrace();</span>
-<span class="nc" id="L222">                    }</span>
+                    }
                 }
             }
 
@@ -235,7 +235,7 @@ import org.json.simple.parser.ParseException;
 <span class="nc" id="L235">                Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(ex), ex);</span>
 <span class="nc" id="L236">                poJSON = setJSON(&quot;error&quot;, MiscUtil.getException(ex));</span>
 <span class="nc" id="L237">                return poJSON;</span>
-<span class="nc" id="L238">            }</span>
+            }
         }
         
 <span class="nc" id="L241">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
@@ -281,7 +281,7 @@ import org.json.simple.parser.ParseException;
 <span class="nc" id="L281">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(ex), ex);</span>
 <span class="nc" id="L282">        } catch (Exception ex) {</span>
 <span class="nc" id="L283">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(ex), ex);</span>
-<span class="nc" id="L284">        }</span>
+        }
         
 <span class="nc" id="L286">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
 <span class="nc" id="L287">        return poJSON;</span>
@@ -301,35 +301,35 @@ import org.json.simple.parser.ParseException;
 <span class="nc bnc" id="L301" title="All 2 branches missed.">        if(!lsAddress.isEmpty()){</span>
 <span class="nc bnc" id="L302" title="All 2 branches missed.">            if(!lsFullAddress.isEmpty()){</span>
 <span class="nc" id="L303">                lsFullAddress = lsFullAddress + &quot; &quot; + lsAddress;</span>
-            } else {
+<span class="nc" id="L304">            } else {</span>
 <span class="nc" id="L305">                lsFullAddress = lsAddress;</span>
             }
         }
 <span class="nc bnc" id="L308" title="All 2 branches missed.">        if(!lsBrgy.isEmpty()){</span>
 <span class="nc bnc" id="L309" title="All 2 branches missed.">            if(!lsFullAddress.isEmpty()){</span>
 <span class="nc" id="L310">                lsFullAddress = lsFullAddress + &quot; &quot; + lsBrgy;</span>
-            } else {
+<span class="nc" id="L311">            } else {</span>
 <span class="nc" id="L312">                lsFullAddress = lsBrgy;</span>
             }
         }
 <span class="nc bnc" id="L315" title="All 2 branches missed.">        if(!lsTown.isEmpty()){</span>
 <span class="nc bnc" id="L316" title="All 2 branches missed.">            if(!lsFullAddress.isEmpty()){</span>
 <span class="nc" id="L317">                lsFullAddress = lsFullAddress + &quot; &quot; + lsTown;</span>
-            } else {
+<span class="nc" id="L318">            } else {</span>
 <span class="nc" id="L319">                lsFullAddress = lsTown;</span>
             }
         }
 <span class="nc bnc" id="L322" title="All 2 branches missed.">        if(!lsProvince.isEmpty()){</span>
 <span class="nc bnc" id="L323" title="All 2 branches missed.">            if(!lsFullAddress.isEmpty()){</span>
 <span class="nc" id="L324">                lsFullAddress = lsFullAddress + &quot;, &quot; + lsProvince;</span>
-            } else {
+<span class="nc" id="L325">            } else {</span>
 <span class="nc" id="L326">                lsFullAddress = lsProvince;</span>
             }
         }
         
 <span class="nc bnc" id="L330" title="All 2 branches missed.">        if(lsFullAddress == null){</span>
 <span class="nc" id="L331">            lsFullAddress = &quot;&quot;;</span>
-        } else {
+<span class="nc" id="L332">        } else {</span>
 <span class="nc" id="L333">            lsFullAddress = lsFullAddress.trim();</span>
         }
 <span class="nc" id="L335">        return lsFullAddress;</span>
@@ -343,13 +343,13 @@ import org.json.simple.parser.ParseException;
     @Override
     public JSONObject searchRecord(String value, boolean byCode) throws SQLException, GuanzonException {
 <span class="nc" id="L345">        String lsSQL = getSQ_Browse();</span>
-<span class="nc bnc" id="L346" title="All 2 branches missed.">        poJSON = ShowDialogFX.Search(poGRider,</span>
-                lsSQL,
-                value,
-                &quot;Client ID»Name»Address»Contact Person&quot;,
-                &quot;sClientID»sCompnyNm»xAddressx»xContactP&quot;,
-                &quot;a.sClientID»IFNULL(b.sCompnyNm,'')»TRIM(CONCAT(c.sHouseNox, ', ', c.sAddressx, ', ', c.sBrgyIDxx, ', ', c.sTownIDxx))»d.sCPerson1&quot;,
-                byCode ? 0 : 1);
+<span class="nc" id="L346">        poJSON = ShowDialogFX.Search(poGRider,</span>
+<span class="nc" id="L347">                lsSQL,</span>
+<span class="nc" id="L348">                value,</span>
+<span class="nc" id="L349">                &quot;Client ID»Name»Address»Contact Person&quot;,</span>
+<span class="nc" id="L350">                &quot;sClientID»sCompnyNm»xAddressx»xContactP&quot;,</span>
+<span class="nc" id="L351">                &quot;a.sClientID»IFNULL(b.sCompnyNm,'')»TRIM(CONCAT(c.sHouseNox, ', ', c.sAddressx, ', ', c.sBrgyIDxx, ', ', c.sTownIDxx))»d.sCPerson1&quot;,</span>
+<span class="nc bnc" id="L352" title="All 2 branches missed.">                byCode ? 0 : 1);</span>
 
 <span class="nc bnc" id="L354" title="All 2 branches missed.">        if (poJSON != null) {</span>
 <span class="nc" id="L355">            poJSON = poModel.openRecord((String) poJSON.get(&quot;sClientID&quot;));</span>
@@ -378,7 +378,7 @@ import org.json.simple.parser.ParseException;
 <span class="nc bnc" id="L378" title="All 2 branches missed.">                    while (loRS.next()) {</span>
 <span class="nc bnc" id="L379" title="All 2 branches missed.">                        poModel.setdateClientSince(loRS.getDate(&quot;dApproved&quot;) == null ? poGRider.getServerDate() : loRS.getDate(&quot;dApproved&quot;));</span>
                     }
-                }else{
+<span class="nc" id="L381">                }else{</span>
 <span class="nc" id="L382">                    poModel.setdateClientSince(poGRider.getServerDate());</span>
                 }
 <span class="nc" id="L384">                MiscUtil.close(loRS);</span>
@@ -405,7 +405,7 @@ import org.json.simple.parser.ParseException;
             }
 
 <span class="nc" id="L407">            lsCondition = &quot;a.cRecdStat IN (&quot; + lsCondition.substring(2) + &quot;)&quot;;</span>
-        } else {
+<span class="nc" id="L408">        } else {</span>
 <span class="nc" id="L409">            lsCondition = &quot;a.cRecdStat = &quot; + SQLUtil.toSQL(psRecdStat);</span>
         }
 
@@ -457,23 +457,23 @@ import org.json.simple.parser.ParseException;
 
 <span class="nc bnc" id="L458" title="All 2 branches missed.">        if (fbByCode) {</span>
 <span class="nc" id="L459">            lsSQL = MiscUtil.addCondition(lsSQL, &quot;sTermCode = &quot; + SQLUtil.toSQL(fsValue));</span>
-        } else {
+<span class="nc" id="L460">        } else {</span>
 <span class="nc" id="L461">            lsSQL = MiscUtil.addCondition(lsSQL, &quot;sDescript LIKE &quot; + SQLUtil.toSQL(fsValue + &quot;%&quot;));</span>
         }
 
-<span class="nc bnc" id="L464" title="All 2 branches missed.">        loJSON = ShowDialogFX.Search(</span>
-                poGRider,
-                lsSQL,
-                fsValue,
-                &quot;Code»Description&quot;,
-                &quot;sTermCode»sDescript&quot;,
-                &quot;sTermCode»sDescript&quot;,
-                fbByCode ? 0 : 1);
+<span class="nc" id="L464">        loJSON = ShowDialogFX.Search(</span>
+<span class="nc" id="L465">                poGRider,</span>
+<span class="nc" id="L466">                lsSQL,</span>
+<span class="nc" id="L467">                fsValue,</span>
+<span class="nc" id="L468">                &quot;Code»Description&quot;,</span>
+<span class="nc" id="L469">                &quot;sTermCode»sDescript&quot;,</span>
+<span class="nc" id="L470">                &quot;sTermCode»sDescript&quot;,</span>
+<span class="nc bnc" id="L471" title="All 2 branches missed.">                fbByCode ? 0 : 1);</span>
 
 <span class="nc bnc" id="L473" title="All 2 branches missed.">        if (loJSON != null) {</span>
 <span class="nc" id="L474">            loJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
 <span class="nc" id="L475">            getModel().setTermId((String) loJSON.get(&quot;sTermCode&quot;));</span>
-        } else {
+<span class="nc" id="L476">        } else {</span>
 <span class="nc" id="L477">            loJSON = new JSONObject();</span>
 <span class="nc" id="L478">            loJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L479">            loJSON.put(&quot;message&quot;, &quot;No record selected.&quot;);</span>
@@ -504,22 +504,22 @@ import org.json.simple.parser.ParseException;
 
 <span class="nc bnc" id="L505" title="All 2 branches missed.">        if (fbByCode) {</span>
 <span class="nc" id="L506">            lsSQL = MiscUtil.addCondition(lsSQL, &quot;sCategrCd = &quot; + SQLUtil.toSQL(fsValue));</span>
-        } else {
+<span class="nc" id="L507">        } else {</span>
 <span class="nc" id="L508">            lsSQL = MiscUtil.addCondition(lsSQL, &quot;sDescript LIKE &quot; + SQLUtil.toSQL(fsValue + &quot;%&quot;));</span>
         }
-<span class="nc bnc" id="L510" title="All 2 branches missed.">        loJSON = ShowDialogFX.Search(</span>
-                poGRider,
-                lsSQL,
-                fsValue,
-                &quot;Code»Description&quot;,
-                &quot;sCategrCd»sDescript&quot;,
-                &quot;sCategrCd»sDescript&quot;,
-                fbByCode ? 0 : 1);
+<span class="nc" id="L510">        loJSON = ShowDialogFX.Search(</span>
+<span class="nc" id="L511">                poGRider,</span>
+<span class="nc" id="L512">                lsSQL,</span>
+<span class="nc" id="L513">                fsValue,</span>
+<span class="nc" id="L514">                &quot;Code»Description&quot;,</span>
+<span class="nc" id="L515">                &quot;sCategrCd»sDescript&quot;,</span>
+<span class="nc" id="L516">                &quot;sCategrCd»sDescript&quot;,</span>
+<span class="nc bnc" id="L517" title="All 2 branches missed.">                fbByCode ? 0 : 1);</span>
 
 <span class="nc bnc" id="L519" title="All 2 branches missed.">        if (loJSON != null) {</span>
 <span class="nc" id="L520">            loJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
 <span class="nc" id="L521">            getModel().setCategoryCode((String) loJSON.get(&quot;sCategrCd&quot;));</span>
-        } else {
+<span class="nc" id="L522">        } else {</span>
 <span class="nc" id="L523">            loJSON = new JSONObject();</span>
 <span class="nc" id="L524">            loJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
 <span class="nc" id="L525">            loJSON.put(&quot;message&quot;, &quot;No record selected.&quot;);</span>
@@ -557,10 +557,10 @@ import org.json.simple.parser.ParseException;
 <span class="nc" id="L557">                poJSON = loLedger.openRecord(loRS.getString(&quot;sClientID&quot;), loRS.getString(&quot;nLedgerNo&quot;));</span>
 <span class="nc bnc" id="L558" title="All 2 branches missed.">                if (&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
 <span class="nc" id="L559">                    paLedger.add(loLedger);</span>
-                } else {
+<span class="nc" id="L560">                } else {</span>
 <span class="nc" id="L561">                    return poJSON;</span>
                 }
-<span class="nc" id="L563">            }</span>
+            }
         }
 
 <span class="nc" id="L566">        poJSON = new JSONObject();</span>
@@ -657,19 +657,19 @@ import org.json.simple.parser.ParseException;
             
             //Download Attachments
 <span class="nc" id="L659">            poJSON = WebFile.DownloadFile(WebFile.getAccessToken(System.getProperty(&quot;sys.default.access.token&quot;))</span>
-                    , &quot;0032&quot; //Constant
-                    , &quot;&quot; //Empty
+<span class="nc" id="L660">                    , &quot;0032&quot; //Constant</span>
+<span class="nc" id="L661">                    , &quot;&quot; //Empty</span>
 <span class="nc" id="L662">                    , paAttachments.get(getTransactionAttachmentCount() - 1).getModel().getFileName()</span>
-                    , lsSourceCode
+<span class="nc" id="L663">                    , lsSourceCode</span>
 <span class="nc" id="L664">                    , paAttachments.get(getTransactionAttachmentCount() - 1).getModel().getSourceNo()</span>
-                    , &quot;&quot;);
+<span class="nc" id="L665">                    , &quot;&quot;);</span>
 <span class="nc bnc" id="L666" title="All 2 branches missed.">            if (isJSONSuccess(poJSON)) {</span>
                 
 <span class="nc" id="L668">                poJSON = (JSONObject) poJSON.get(&quot;payload&quot;);</span>
-<span class="nc bnc" id="L669" title="All 2 branches missed.">                if(WebFile.Base64ToFile((String) poJSON.get(&quot;data&quot;)</span>
+<span class="nc" id="L669">                if(WebFile.Base64ToFile((String) poJSON.get(&quot;data&quot;)</span>
 <span class="nc" id="L670">                        , (String) poJSON.get(&quot;hash&quot;)</span>
 <span class="nc" id="L671">                        , System.getProperty(&quot;sys.default.path.temp.attachments&quot;) + &quot;/&quot;</span>
-<span class="nc" id="L672">                        , (String) poJSON.get(&quot;filename&quot;))){</span>
+<span class="nc bnc" id="L672" title="All 2 branches missed.">                        , (String) poJSON.get(&quot;filename&quot;))){</span>
                 } else {
 <span class="nc" id="L674">                    poJSON = (JSONObject) poJSON.get(&quot;error&quot;);</span>
 <span class="nc" id="L675">                    poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
@@ -720,10 +720,10 @@ import org.json.simple.parser.ParseException;
 <span class="nc bnc" id="L720" title="All 2 branches missed.">        if (paAttachments.isEmpty()) {</span>
 <span class="nc" id="L721">            paAttachments.add(TransactionAttachment());</span>
 <span class="nc" id="L722">            poJSON = paAttachments.get(getTransactionAttachmentCount() - 1).newRecord();</span>
-        } else {
+<span class="nc" id="L723">        } else {</span>
 <span class="nc bnc" id="L724" title="All 2 branches missed.">            if (!paAttachments.get(paAttachments.size() - 1).getModel().getTransactionNo().isEmpty()) {</span>
 <span class="nc" id="L725">                paAttachments.add(TransactionAttachment());</span>
-            } else {
+<span class="nc" id="L726">            } else {</span>
 <span class="nc" id="L727">                poJSON = setJSON(&quot;error&quot;, &quot;Unable to add transaction attachment.&quot;);</span>
 <span class="nc" id="L728">                return poJSON;</span>
             }
@@ -745,7 +745,7 @@ import org.json.simple.parser.ParseException;
         
 <span class="nc bnc" id="L746" title="All 2 branches missed.">        if(paAttachments.get(fnRow).getEditMode() == EditMode.ADDNEW){</span>
 <span class="nc" id="L747">            paAttachments.remove(fnRow);</span>
-        } else {
+<span class="nc" id="L748">        } else {</span>
 <span class="nc" id="L749">            paAttachments.get(fnRow).getModel().setRecordStatus(RecordStatus.INACTIVE);</span>
         }
         
@@ -793,7 +793,7 @@ import org.json.simple.parser.ParseException;
 
             // Copy file into the target directory
 <span class="nc" id="L795">            Files.copy(source, targetDir.resolve(source.getFileName()),</span>
-                       StandardCopyOption.REPLACE_EXISTING);
+<span class="nc" id="L796">                       StandardCopyOption.REPLACE_EXISTING);</span>
 
             //check if file is existing
 <span class="nc" id="L799">            int lnChecker = 0;</span>
@@ -810,7 +810,7 @@ import org.json.simple.parser.ParseException;
             
 <span class="nc" id="L811">        } catch (Exception e) {</span>
 <span class="nc" id="L812">            e.printStackTrace();</span>
-<span class="nc" id="L813">        }</span>
+        }
 <span class="nc" id="L814">    }</span>
     
     /**
@@ -838,7 +838,7 @@ import org.json.simple.parser.ParseException;
             }
 <span class="nc" id="L839">            MiscUtil.close(loRS);</span>
 <span class="nc" id="L840">        } catch (SQLException e) {</span>
-<span class="nc" id="L841">        }</span>
+        }
 <span class="nc" id="L842">        return poJSON;</span>
     }
     
@@ -888,15 +888,15 @@ import org.json.simple.parser.ParseException;
         }
 
 <span class="nc" id="L890">        JSONObject result = WebFile.UploadFile(getAccessToken(access)</span>
-                                , &quot;0032&quot;
-                                , &quot;&quot;
+<span class="nc" id="L891">                                , &quot;0032&quot;</span>
+<span class="nc" id="L892">                                , &quot;&quot;</span>
 <span class="nc" id="L893">                                , paAttachments.get(fnRow).getModel().getFileName()</span>
 <span class="nc" id="L894">                                , instance.getBranchCode()</span>
-                                , hash
+<span class="nc" id="L895">                                , hash</span>
 <span class="nc" id="L896">                                , encodeFileToBase64Binary(file)</span>
 <span class="nc" id="L897">                                , paAttachments.get(fnRow).getModel().getSourceCode()</span>
 <span class="nc" id="L898">                                , paAttachments.get(fnRow).getModel().getSourceNo()</span>
-                                , &quot;&quot;);
+<span class="nc" id="L899">                                , &quot;&quot;);</span>
 
 <span class="nc bnc" id="L901" title="All 2 branches missed.">        if(&quot;error&quot;.equalsIgnoreCase((String) result.get(&quot;result&quot;))){</span>
 <span class="nc" id="L902">                poJSON = setJSON(&quot;error&quot;, &quot;System error while uploading file &quot;+ paAttachments.get(fnRow).getModel().getFileName()</span>

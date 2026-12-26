@@ -12,14 +12,14 @@ import javafx.scene.input.MouseEvent;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
-import org.guanzon.appdriver.agent.ShowDialogFX;
-import org.guanzon.appdriver.agent.ShowMessageFX;
-import org.guanzon.appdriver.base.GRiderCAS;
-import org.guanzon.appdriver.base.GuanzonException;
-import org.guanzon.appdriver.base.LogWrapper;
-import org.guanzon.appdriver.base.MiscUtil;
-import org.guanzon.appdriver.base.SQLUtil;
-import org.guanzon.appdriver.constant.ClientType;
+import ph.com.guanzongroup.appdriver.agent.ShowDialogFX;
+import ph.com.guanzongroup.appdriver.agent.ShowMessageFX;
+import ph.com.guanzongroup.appdriver.base.GRiderCAS;
+import ph.com.guanzongroup.appdriver.base.GuanzonException;
+import ph.com.guanzongroup.appdriver.base.LogWrapper;
+import ph.com.guanzongroup.appdriver.base.MiscUtil;
+import ph.com.guanzongroup.appdriver.base.SQLUtil;
+import ph.com.guanzongroup.appdriver.constant.ClientType;
 import ph.com.guanzongroup.cas.clt.ui.ClientRoleController;
 import ph.com.guanzongroup.cas.clt.ui.IndividualNewController;
 import ph.com.guanzongroup.cas.clt.ui.InstitutionNewController;
@@ -269,13 +269,13 @@ import org.json.simple.JSONObject;
     public JSONObject searchRecord(String value, boolean byCode) throws SQLException, GuanzonException{
 <span class="nc" id="L270">        String lsSQL = getSQ_Browse();</span>
         
-<span class="nc bnc" id="L272" title="All 2 branches missed.">        JSONObject loJSON = ShowDialogFX.Search(poGRider,</span>
-                lsSQL,
-                value,
-                &quot;Birthday»Name»Mobile»Email&quot;,
-                &quot;dBirthDte»xFullName»xMobileNo»xEMailAdd&quot;,
-                &quot;a.dBirthDte»TRIM(CONCAT(a.sLastName, ', ', a.sFrstName, IF(a.sSuffixNm &lt;&gt; '', CONCAT(' ', a.sSuffixNm, ''), ''), ' ', a.sMiddName))»IFNULL(c.sMobileNo, '')»IFNULL(d.sEMailAdd, '')&quot;,
-                byCode ? 0 : 1);
+<span class="nc" id="L272">        JSONObject loJSON = ShowDialogFX.Search(poGRider,</span>
+<span class="nc" id="L273">                lsSQL,</span>
+<span class="nc" id="L274">                value,</span>
+<span class="nc" id="L275">                &quot;Birthday»Name»Mobile»Email&quot;,</span>
+<span class="nc" id="L276">                &quot;dBirthDte»xFullName»xMobileNo»xEMailAdd&quot;,</span>
+<span class="nc" id="L277">                &quot;a.dBirthDte»TRIM(CONCAT(a.sLastName, ', ', a.sFrstName, IF(a.sSuffixNm &lt;&gt; '', CONCAT(' ', a.sSuffixNm, ''), ''), ' ', a.sMiddName))»IFNULL(c.sMobileNo, '')»IFNULL(d.sEMailAdd, '')&quot;,</span>
+<span class="nc bnc" id="L278" title="All 2 branches missed.">                byCode ? 0 : 1);</span>
 
 <span class="nc bnc" id="L280" title="All 2 branches missed.">        if (loJSON != null) {</span>
 
@@ -344,7 +344,7 @@ import org.json.simple.JSONObject;
             }
 
 <span class="nc" id="L346">            lsCondition = &quot;a.cClientTp IN (&quot; + lsCondition.substring(2) + &quot;)&quot;;</span>
-        } else {
+<span class="nc" id="L347">        } else {</span>
 <span class="nc" id="L348">            lsCondition = &quot;a.cClientTp = &quot; + SQLUtil.toSQL(psClientTp);</span>
         }      
         

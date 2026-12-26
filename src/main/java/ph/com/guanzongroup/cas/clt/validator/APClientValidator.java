@@ -3,8 +3,8 @@ package ph.com.guanzongroup.cas.clt.validator;
 import java.util.ArrayList;
 import java.util.logging.Level;
 import java.util.logging.Logger;
-import org.guanzon.appdriver.base.GRiderCAS;
-import org.guanzon.appdriver.iface.GValidator;
+import ph.com.guanzongroup.appdriver.base.GRiderCAS;
+import ph.com.guanzongroup.appdriver.iface.GValidator;
 import org.json.simple.JSONObject;
 import ph.com.guanzongroup.cas.clt.model.Model_AP_Client_Master;
 

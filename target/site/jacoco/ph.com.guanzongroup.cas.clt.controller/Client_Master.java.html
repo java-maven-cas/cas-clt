@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Client_Master.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">cas-clt</a> &gt; <a href="index.source.html" class="el_package">ph.com.guanzongroup.cas.clt.controller</a> &gt; <span class="el_source">Client_Master.java</span></div><h1>Client_Master.java</h1><pre class="source lang-java linenums">package ph.com.guanzongroup.cas.clt.controller;
 
 import java.sql.SQLException;
-import org.guanzon.appdriver.agent.ShowDialogFX;
-import org.guanzon.appdriver.agent.services.Parameter;
-import org.guanzon.appdriver.agent.services.ReferenceCache;
-import org.guanzon.appdriver.base.GuanzonException;
-import org.guanzon.appdriver.base.MiscUtil;
-import org.guanzon.appdriver.base.SQLUtil;
-import org.guanzon.appdriver.constant.ClientType;
-import org.guanzon.appdriver.constant.EditMode;
-import org.guanzon.appdriver.constant.Logical;
+import ph.com.guanzongroup.appdriver.agent.ShowDialogFX;
+import ph.com.guanzongroup.appdriver.agent.services.Parameter;
+import ph.com.guanzongroup.appdriver.agent.services.ReferenceCache;
+import ph.com.guanzongroup.appdriver.base.GuanzonException;
+import ph.com.guanzongroup.appdriver.base.MiscUtil;
+import ph.com.guanzongroup.appdriver.base.SQLUtil;
+import ph.com.guanzongroup.appdriver.constant.ClientType;
+import ph.com.guanzongroup.appdriver.constant.EditMode;
+import ph.com.guanzongroup.appdriver.constant.Logical;
 import ph.com.guanzongroup.cas.clt.model.Model_Client_Master;
 import org.json.simple.JSONObject;
 
@@ -90,12 +90,12 @@ import org.json.simple.JSONObject;
     @Override
     public JSONObject searchRecord(String value, boolean byCode) throws SQLException, GuanzonException{
 <span class="nc" id="L92">        poJSON = ShowDialogFX.Search(poGRider,</span>
-<span class="nc bnc" id="L93" title="All 2 branches missed.">                getSQ_Browse(),</span>
-                value,
-                &quot;ID»Name»Birthday»Birth Place&quot;,
-                &quot;sClientID»sCompnyNm»dBirthDte»xBirthPlc&quot;,
-                &quot;a.sClientID»TRIM(IF(a.cClientTp = '0', CONCAT(a.sLastName, ', ', a.sFrstName, IF(TRIM(IFNull(a.sSuffixNm, '')) = '', ' ', CONCAT(' ', a.sSuffixNm, ' ')), a.sMiddName), a.sCompnyNm))»a.dBirthDte»CONCAT(IF(IFNULL(b.sTownName, '') = '', '', CONCAT(b.sTownName, ', ', c.sDescript, ' ', b.sZippCode)))&quot;,
-                        byCode ? 0 : 1);
+<span class="nc" id="L93">                getSQ_Browse(),</span>
+<span class="nc" id="L94">                value,</span>
+<span class="nc" id="L95">                &quot;ID»Name»Birthday»Birth Place&quot;,</span>
+<span class="nc" id="L96">                &quot;sClientID»sCompnyNm»dBirthDte»xBirthPlc&quot;,</span>
+<span class="nc" id="L97">                &quot;a.sClientID»TRIM(IF(a.cClientTp = '0', CONCAT(a.sLastName, ', ', a.sFrstName, IF(TRIM(IFNull(a.sSuffixNm, '')) = '', ' ', CONCAT(' ', a.sSuffixNm, ' ')), a.sMiddName), a.sCompnyNm))»a.dBirthDte»CONCAT(IF(IFNULL(b.sTownName, '') = '', '', CONCAT(b.sTownName, ', ', c.sDescript, ' ', b.sZippCode)))&quot;,</span>
+<span class="nc bnc" id="L98" title="All 2 branches missed.">                        byCode ? 0 : 1);</span>
 
 <span class="nc bnc" id="L100" title="All 2 branches missed.">        if (poJSON != null) {</span>
 <span class="nc" id="L101">            return poModel.openRecord((String) poJSON.get(&quot;sClientID&quot;));</span>
@@ -138,23 +138,23 @@ import org.json.simple.JSONObject;
         
 <span class="nc bnc" id="L139" title="All 2 branches missed.">        if (fbByCode) {</span>
 <span class="nc" id="L140">            lsSQL = MiscUtil.addCondition(lsSQL, &quot;a.sTownIDxx = &quot; + SQLUtil.toSQL(fsValue));</span>
-        } else {
+<span class="nc" id="L141">        } else {</span>
 <span class="nc" id="L142">            lsSQL = MiscUtil.addCondition(lsSQL, &quot;a.sTownName LIKE &quot; + SQLUtil.toSQL(fsValue + &quot;%&quot;));</span>
         }
 
-<span class="nc bnc" id="L145" title="All 2 branches missed.">        loJSON = ShowDialogFX.Search(</span>
-                poGRider,
-                lsSQL,
-                fsValue,
-                &quot;Code»Birth Place&quot;,
-                &quot;a.sTownIDxx»xBrthPlce&quot;,
-                &quot;a.sTownIDxx»CONCAT(a.sTownName, ', ', b.sDescript)&quot;,
-                fbByCode ? 0 : 1);
+<span class="nc" id="L145">        loJSON = ShowDialogFX.Search(</span>
+<span class="nc" id="L146">                poGRider,</span>
+<span class="nc" id="L147">                lsSQL,</span>
+<span class="nc" id="L148">                fsValue,</span>
+<span class="nc" id="L149">                &quot;Code»Birth Place&quot;,</span>
+<span class="nc" id="L150">                &quot;a.sTownIDxx»xBrthPlce&quot;,</span>
+<span class="nc" id="L151">                &quot;a.sTownIDxx»CONCAT(a.sTownName, ', ', b.sDescript)&quot;,</span>
+<span class="nc bnc" id="L152" title="All 2 branches missed.">                fbByCode ? 0 : 1);</span>
 
 <span class="nc bnc" id="L154" title="All 2 branches missed.">        if (loJSON != null) {</span>
 <span class="nc" id="L155">            loJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
 <span class="nc" id="L156">            loJSON.put(&quot;message&quot;, &quot;Search birth place success.&quot;);</span>
-        } else {
+<span class="nc" id="L157">        } else {</span>
 <span class="nc" id="L158">            loJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
 <span class="nc" id="L159">            loJSON.put(&quot;message&quot;, &quot;No record selected.&quot;);</span>
         }
@@ -190,23 +190,23 @@ import org.json.simple.JSONObject;
 
 <span class="nc bnc" id="L191" title="All 2 branches missed.">        if (fbByCode) {</span>
 <span class="nc" id="L192">            lsSQL = MiscUtil.addCondition(lsSQL, &quot;sCntryIDx = &quot; + SQLUtil.toSQL(fsValue));</span>
-        } else {
+<span class="nc" id="L193">        } else {</span>
 <span class="nc" id="L194">            lsSQL = MiscUtil.addCondition(lsSQL, &quot;sNational LIKE &quot; + SQLUtil.toSQL(fsValue + &quot;%&quot;));</span>
         }
 
-<span class="nc bnc" id="L197" title="All 2 branches missed.">        loJSON = ShowDialogFX.Search(</span>
-                poGRider,
-                    lsSQL,
-                        fsValue,
-                &quot;Code»Nationality&quot;,
-                &quot;sCntryCde»sNational&quot;,
-                &quot;sCntryCde»sNational&quot;,
-                        fbByCode ? 0 : 1);
+<span class="nc" id="L197">        loJSON = ShowDialogFX.Search(</span>
+<span class="nc" id="L198">                poGRider,</span>
+<span class="nc" id="L199">                    lsSQL,</span>
+<span class="nc" id="L200">                        fsValue,</span>
+<span class="nc" id="L201">                &quot;Code»Nationality&quot;,</span>
+<span class="nc" id="L202">                &quot;sCntryCde»sNational&quot;,</span>
+<span class="nc" id="L203">                &quot;sCntryCde»sNational&quot;,</span>
+<span class="nc bnc" id="L204" title="All 2 branches missed.">                        fbByCode ? 0 : 1);</span>
 
 <span class="nc bnc" id="L206" title="All 2 branches missed.">        if (loJSON != null) {</span>
 <span class="nc" id="L207">            loJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
 <span class="nc" id="L208">            loJSON.put(&quot;message&quot;, &quot;Search citizenship success.&quot;);</span>
-        } else {
+<span class="nc" id="L209">        } else {</span>
 <span class="nc" id="L210">            loJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
 <span class="nc" id="L211">            loJSON.put(&quot;message&quot;, &quot;No record selected.&quot;);</span>
         }
@@ -261,7 +261,7 @@ import org.json.simple.JSONObject;
             }
 
 <span class="nc" id="L263">            lsRecdStat = &quot;a.cRecdStat IN (&quot; + lsRecdStat.substring(2) + &quot;)&quot;;</span>
-        } else {
+<span class="nc" id="L264">        } else {</span>
 <span class="nc" id="L265">            lsRecdStat = &quot;a.cRecdStat = &quot; + SQLUtil.toSQL(psRecdStat);</span>
         }
 
@@ -271,7 +271,7 @@ import org.json.simple.JSONObject;
             }
 
 <span class="nc" id="L273">            lsClientTp = &quot;a.cClientTp IN (&quot; + lsClientTp.substring(2) + &quot;)&quot;;</span>
-        } else {
+<span class="nc" id="L274">        } else {</span>
 <span class="nc" id="L275">            lsClientTp = &quot;a.cClientTp = &quot; + SQLUtil.toSQL(psClientTp);</span>
         }
 

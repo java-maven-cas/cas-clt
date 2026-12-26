@@ -50,14 +50,14 @@ import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.stage.Stage;
-import org.guanzon.appdriver.agent.ShowMessageFX;
-import org.guanzon.appdriver.base.CommonUtils;
-import org.guanzon.appdriver.base.GRiderCAS;
-import org.guanzon.appdriver.base.GuanzonException;
-import org.guanzon.appdriver.base.LogWrapper;
-import org.guanzon.appdriver.base.StringHelper;
-import org.guanzon.appdriver.constant.ClientType;
-import org.guanzon.appdriver.constant.EditMode;
+import ph.com.guanzongroup.appdriver.agent.ShowMessageFX;
+import ph.com.guanzongroup.appdriver.base.CommonUtils;
+import ph.com.guanzongroup.appdriver.base.GRiderCAS;
+import ph.com.guanzongroup.appdriver.base.GuanzonException;
+import ph.com.guanzongroup.appdriver.base.LogWrapper;
+import ph.com.guanzongroup.appdriver.base.StringHelper;
+import ph.com.guanzongroup.appdriver.constant.ClientType;
+import ph.com.guanzongroup.appdriver.constant.EditMode;
 import ph.com.guanzongroup.cas.clt.controller.ClientInfo;
 import ph.com.guanzongroup.cas.clt.services.ClientControllers;
 import ph.com.guanzongroup.cas.clt.ui.model.ModelAddress;
@@ -69,8 +69,8 @@ import ph.com.guanzongroup.cas.param.controller.Province;
 import ph.com.guanzongroup.cas.param.controller.TownCity;
 import org.json.simple.JSONObject;
 import javafx.util.StringConverter;
-import org.guanzon.appdriver.base.MiscUtil;
-import org.guanzon.appdriver.base.SQLUtil;
+import ph.com.guanzongroup.appdriver.base.MiscUtil;
+import ph.com.guanzongroup.appdriver.base.SQLUtil;
 
 public class IndividualNewController implements Initializable {
     //the parts split out of this screen (same package)

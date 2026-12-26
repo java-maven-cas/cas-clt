@@ -50,14 +50,14 @@ import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.stage.Stage;
-import org.guanzon.appdriver.agent.ShowMessageFX;
-import org.guanzon.appdriver.base.CommonUtils;
-import org.guanzon.appdriver.base.GRiderCAS;
-import org.guanzon.appdriver.base.GuanzonException;
-import org.guanzon.appdriver.base.LogWrapper;
-import org.guanzon.appdriver.base.StringHelper;
-import org.guanzon.appdriver.constant.ClientType;
-import org.guanzon.appdriver.constant.EditMode;
+import ph.com.guanzongroup.appdriver.agent.ShowMessageFX;
+import ph.com.guanzongroup.appdriver.base.CommonUtils;
+import ph.com.guanzongroup.appdriver.base.GRiderCAS;
+import ph.com.guanzongroup.appdriver.base.GuanzonException;
+import ph.com.guanzongroup.appdriver.base.LogWrapper;
+import ph.com.guanzongroup.appdriver.base.StringHelper;
+import ph.com.guanzongroup.appdriver.constant.ClientType;
+import ph.com.guanzongroup.appdriver.constant.EditMode;
 import ph.com.guanzongroup.cas.clt.controller.ClientInfo;
 import ph.com.guanzongroup.cas.clt.services.ClientControllers;
 import ph.com.guanzongroup.cas.clt.ui.model.ModelAddress;
@@ -69,8 +69,8 @@ import ph.com.guanzongroup.cas.param.controller.Province;
 import ph.com.guanzongroup.cas.param.controller.TownCity;
 import org.json.simple.JSONObject;
 import javafx.util.StringConverter;
-import org.guanzon.appdriver.base.MiscUtil;
-import org.guanzon.appdriver.base.SQLUtil;
+import ph.com.guanzongroup.appdriver.base.MiscUtil;
+import ph.com.guanzongroup.appdriver.base.SQLUtil;
 
 <span class="nc" id="L75">public class IndividualNewController implements Initializable {</span>
     //the parts split out of this screen (same package)
@@ -209,7 +209,7 @@ import org.guanzon.appdriver.base.SQLUtil;
 <span class="nc" id="L209">        } catch (SQLException | GuanzonException e) {</span>
 <span class="nc" id="L210">            ShowMessageFX.Error(getStage(), e.getMessage(), &quot;Error&quot;, MODULE);</span>
 <span class="nc" id="L211">            getStage().close();</span>
-<span class="nc" id="L212">        }</span>
+        }
 <span class="nc" id="L213">    }</span>
 
     void cmdButton_Click(ActionEvent event) {
@@ -226,7 +226,7 @@ import org.guanzon.appdriver.base.SQLUtil;
 <span class="nc" id="L226">                        poJSON = poClient.saveRecord();</span>
 <span class="nc bnc" id="L227" title="All 2 branches missed.">                        if (!&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
 <span class="nc" id="L228">                            ShowMessageFX.Warning(getStage(), (String) poJSON.get(&quot;message&quot;), &quot;Warning&quot;, MODULE);</span>
-                        } else {
+<span class="nc" id="L229">                        } else {</span>
 <span class="nc" id="L230">                            ShowMessageFX.Information(getStage(), (String) poJSON.get(&quot;message&quot;), &quot;Success&quot;, MODULE);</span>
 <span class="nc" id="L231">                            psClientID = poClient.getModel().getClientId();</span>
 <span class="nc" id="L232">                            pbCancelled = false;</span>
@@ -234,7 +234,7 @@ import org.guanzon.appdriver.base.SQLUtil;
                         }
                     }
 
-                    break;
+<span class="nc" id="L237">                    break;</span>
                 case &quot;btnAddAddress&quot;:
 <span class="nc" id="L239">                    JSONObject addObjAddress = poClient.addAddress();</span>
 <span class="nc bnc" id="L240" title="All 2 branches missed.">                    if (&quot;error&quot;.equals((String) addObjAddress.get(&quot;result&quot;))) {</span>
@@ -301,7 +301,7 @@ import org.guanzon.appdriver.base.SQLUtil;
 <span class="nc" id="L301">        } catch (Exception e) {</span>
 <span class="nc" id="L302">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(e), e);</span>
 <span class="nc" id="L303">            ShowMessageFX.Error(getStage(), MiscUtil.getException(e), &quot;Warning&quot;, MODULE);</span>
-<span class="nc" id="L304">        }</span>
+        }
 <span class="nc" id="L305">    }</span>
 
     void address_Clicked(MouseEvent event) {
@@ -352,7 +352,7 @@ import org.guanzon.appdriver.base.SQLUtil;
 <span class="nc" id="L352">                            CommonUtils.SetNextFocus(txtField);</span>
 <span class="nc" id="L353">                            event.consume();</span>
                         }
-                        break;
+<span class="nc" id="L355">                        break;</span>
                     case 8: //birthplace
 <span class="nc" id="L357">                        poJSON = poClient.searchBirthPlace(lsValue);</span>
 <span class="nc bnc" id="L358" title="All 2 branches missed.">                        if (&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
@@ -360,7 +360,7 @@ import org.guanzon.appdriver.base.SQLUtil;
 <span class="nc" id="L360">                            CommonUtils.SetNextFocus(txtField);</span>
 <span class="nc" id="L361">                            event.consume();</span>
                         }
-                        break;
+<span class="nc" id="L363">                        break;</span>
                     case 11: //spouse
 <span class="nc" id="L365">                        poJSON = poClient.searchSpouse(lsValue);</span>
 <span class="nc bnc" id="L366" title="All 2 branches missed.">                        if (&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
@@ -374,7 +374,7 @@ import org.guanzon.appdriver.base.SQLUtil;
 <span class="nc" id="L374">        } catch (SQLException | GuanzonException e) {</span>
 <span class="nc" id="L375">            ShowMessageFX.Error(getStage(), e.getMessage(), &quot;Error&quot;, MODULE);</span>
 <span class="nc" id="L376">            getStage().close();</span>
-<span class="nc" id="L377">        }</span>
+        }
 
 <span class="nc bnc" id="L379" title="All 3 branches missed.">        switch (event.getCode()) {</span>
             case ENTER:
@@ -459,7 +459,7 @@ import org.guanzon.appdriver.base.SQLUtil;
 
 <span class="nc" id="L460">                        txtField.setText(&quot;&quot;);</span>
                     }
-                    break;
+<span class="nc" id="L462">                    break;</span>
                 case 12:
 <span class="nc" id="L464">                    poJSON = poClient.getModel().setMothersMaidenName(lsValue);</span>
 
@@ -592,9 +592,9 @@ import org.guanzon.appdriver.base.SQLUtil;
 <span class="nc" id="L592">                        ShowMessageFX.Error(getStage(), (String) poJSON.get(&quot;message&quot;), &quot;Warning&quot;, MODULE);</span>
                     }
 <span class="nc" id="L594">                    txtField.setText(poClient.getModel().getMotherName());</span>
-<span class="nc" id="L595">                    break;</span>
+                    break;
             }
-        } else {//got focus
+<span class="nc" id="L597">        } else {//got focus</span>
 <span class="nc" id="L598">            txtField.selectAll();</span>
         }
 <span class="nc" id="L600">    };</span>
@@ -610,7 +610,7 @@ import org.guanzon.appdriver.base.SQLUtil;
 <span class="nc" id="L610">            System.err.println(&quot;Error: Invalid number format for input - &quot; + foObject);</span>
 <span class="nc" id="L611">        } catch (Exception e) {</span>
 <span class="nc" id="L612">            System.err.println(&quot;An unexpected error occurred: &quot; + e.getMessage());</span>
-<span class="nc" id="L613">        }</span>
+        }
 <span class="nc bnc" id="L614" title="All 2 branches missed.">        return fbIs4Decimal ? &quot;0.0000&quot; : &quot;0.00&quot;;</span>
     }
 
@@ -711,11 +711,11 @@ import org.guanzon.appdriver.base.SQLUtil;
 <span class="nc" id="L711">                            textField.positionCaret(data.newCaretPos);</span>
 <span class="nc" id="L712">                        });</span>
 <span class="nc" id="L713">                    } catch (Exception e) {</span>
-<span class="nc" id="L714">                    }</span>
+                    }
 <span class="nc" id="L715">                    data.isUpdating = false;</span>
 <span class="nc" id="L716">                } catch (Exception e) {</span>
 <span class="nc" id="L717">                    data.isUpdating = false;</span>
-<span class="nc" id="L718">                }</span>
+                }
 
 <span class="nc" id="L720">            });</span>
         }
@@ -824,7 +824,7 @@ import org.guanzon.appdriver.base.SQLUtil;
 <span class="nc" id="L824">                poClient.getModel().setSpouseId(&quot;&quot;);</span>
 <span class="nc" id="L825">                txtPersonal11.setText(&quot;&quot;);</span>
 <span class="nc" id="L826">                txtPersonal11.setDisable(true);</span>
-            } else {
+<span class="nc" id="L827">            } else {</span>
 <span class="nc" id="L828">                txtPersonal11.setDisable(false);</span>
             }
 <span class="nc" id="L830">        });</span>
@@ -907,7 +907,7 @@ import org.guanzon.appdriver.base.SQLUtil;
 <span class="nc" id="L907">                    txtPersonal07.setValue(localbdate);</span>
 <span class="nc" id="L908">                } catch (SQLException ex) {</span>
 <span class="nc" id="L909">                    Logger.getLogger(getClass().getName()).log(Level.SEVERE, null, ex);</span>
-<span class="nc" id="L910">                }</span>
+                }
             }
 <span class="nc" id="L912">        });</span>
 
@@ -1005,7 +1005,7 @@ import org.guanzon.appdriver.base.SQLUtil;
 <span class="nc" id="L1005">                gridSocMed.setDisable(false);</span>
 
 <span class="nc" id="L1007">                lblClientStatus.setText(&quot;***NEW CUSTOMER&quot;);</span>
-            } else {
+<span class="nc" id="L1008">            } else {</span>
 <span class="nc" id="L1009">                poJSON = poClient.openClientRecord(psClientID);</span>
 <span class="nc bnc" id="L1010" title="All 2 branches missed.">                if (!&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
 <span class="nc" id="L1011">                    ShowMessageFX.Error(getStage(), (String) poJSON.get(&quot;message&quot;), &quot;Error&quot;, MODULE);</span>
@@ -1062,14 +1062,14 @@ import org.guanzon.appdriver.base.SQLUtil;
 <span class="nc bnc" id="L1062" title="All 2 branches missed.">            if (pnEditMode == EditMode.ADDNEW) {</span>
 <span class="nc" id="L1063">                txtPersonal02.requestFocus();</span>
 <span class="nc" id="L1064">                txtPersonal02.selectAll();</span>
-            } else {
+<span class="nc" id="L1065">            } else {</span>
 <span class="nc" id="L1066">                btnSave.requestFocus();</span>
             }
 <span class="nc" id="L1068">        } catch (SQLException | GuanzonException | CloneNotSupportedException e) {</span>
 <span class="nc" id="L1069">            e.printStackTrace();</span>
 <span class="nc" id="L1070">            ShowMessageFX.Error(getStage(), e.getMessage(), &quot;Error&quot;, MODULE);</span>
 <span class="nc" id="L1071">            getStage().close();</span>
-<span class="nc" id="L1072">        }</span>
+        }
 <span class="nc" id="L1073">    }</span>
 
 
@@ -1154,7 +1154,7 @@ import org.guanzon.appdriver.base.SQLUtil;
 <span class="nc" id="L1154">            txtPersonal26.setText(poClient.getModel().getMotherName());</span>
 <span class="nc" id="L1155">        } catch (SQLException | GuanzonException e) {</span>
 <span class="nc" id="L1156">            e.printStackTrace();</span>
-<span class="nc" id="L1157">        }</span>
+        }
 <span class="nc" id="L1158">    }</span>
 
 

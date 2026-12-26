@@ -50,14 +50,14 @@ import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.stage.Stage;
-import org.guanzon.appdriver.agent.ShowMessageFX;
-import org.guanzon.appdriver.base.CommonUtils;
-import org.guanzon.appdriver.base.GRiderCAS;
-import org.guanzon.appdriver.base.GuanzonException;
-import org.guanzon.appdriver.base.LogWrapper;
-import org.guanzon.appdriver.base.StringHelper;
-import org.guanzon.appdriver.constant.ClientType;
-import org.guanzon.appdriver.constant.EditMode;
+import ph.com.guanzongroup.appdriver.agent.ShowMessageFX;
+import ph.com.guanzongroup.appdriver.base.CommonUtils;
+import ph.com.guanzongroup.appdriver.base.GRiderCAS;
+import ph.com.guanzongroup.appdriver.base.GuanzonException;
+import ph.com.guanzongroup.appdriver.base.LogWrapper;
+import ph.com.guanzongroup.appdriver.base.StringHelper;
+import ph.com.guanzongroup.appdriver.constant.ClientType;
+import ph.com.guanzongroup.appdriver.constant.EditMode;
 import ph.com.guanzongroup.cas.clt.controller.ClientInfo;
 import ph.com.guanzongroup.cas.clt.services.ClientControllers;
 import ph.com.guanzongroup.cas.clt.ui.model.ModelAddress;
@@ -69,8 +69,8 @@ import ph.com.guanzongroup.cas.param.controller.Province;
 import ph.com.guanzongroup.cas.param.controller.TownCity;
 import org.json.simple.JSONObject;
 import javafx.util.StringConverter;
-import org.guanzon.appdriver.base.MiscUtil;
-import org.guanzon.appdriver.base.SQLUtil;
+import ph.com.guanzongroup.appdriver.base.MiscUtil;
+import ph.com.guanzongroup.appdriver.base.SQLUtil;
 
 /**
  * The Address tab of the individual client window (split out of
@@ -103,7 +103,7 @@ final class IndividualAddressTab {
 <span class="nc" id="L103">                            CommonUtils.SetNextFocus(txtField);</span>
 <span class="nc" id="L104">                            event.consume();</span>
                         }
-                        break;
+<span class="nc" id="L106">                        break;</span>
                     case 4: //town
 <span class="nc" id="L108">                        v.poJSON = v.poClient.searchTown(v.pnAddress, lsValue, false);</span>
 
@@ -114,7 +114,7 @@ final class IndividualAddressTab {
 <span class="nc" id="L114">                            CommonUtils.SetNextFocus(txtField);</span>
 <span class="nc" id="L115">                            event.consume();</span>
                         }
-                        break;
+<span class="nc" id="L117">                        break;</span>
                     case 5: //barangay
 <span class="nc" id="L119">                        v.poJSON = v.poClient.searchBarangay(v.pnAddress, lsValue, false);</span>
 
@@ -132,7 +132,7 @@ final class IndividualAddressTab {
 <span class="nc" id="L132">        } catch (SQLException | GuanzonException e) {</span>
 <span class="nc" id="L133">            ShowMessageFX.Error(v.getStage(), e.getMessage(), &quot;Error&quot;, v.MODULE);</span>
 <span class="nc" id="L134">            v.getStage().close();</span>
-<span class="nc" id="L135">        }</span>
+        }
 
 <span class="nc bnc" id="L137" title="All 3 branches missed.">        switch (event.getCode()) {</span>
             case ENTER:
@@ -213,9 +213,9 @@ final class IndividualAddressTab {
 <span class="nc" id="L213">                            v.poClient.Address(v.pnAddress).Town().initialize();</span>
 <span class="nc" id="L214">                        } catch (SQLException | GuanzonException ex) {</span>
 <span class="nc" id="L215">                            Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(ex), ex);</span>
-<span class="nc" id="L216">                        }</span>
+                        }
                     }
-                    break;
+<span class="nc" id="L218">                    break;</span>
                 case 4: //town
 <span class="nc bnc" id="L220" title="All 4 branches missed.">                    if (lsValue.isEmpty() &amp;&amp; v.poClient.Address(v.pnAddress).getEditMode() == EditMode.ADDNEW) {</span>
                         try {
@@ -225,9 +225,9 @@ final class IndividualAddressTab {
 <span class="nc" id="L225">                            v.poClient.Address(v.pnAddress).Town().setDescription(&quot;&quot;);</span>
 <span class="nc" id="L226">                        } catch (SQLException | GuanzonException ex) {</span>
 <span class="nc" id="L227">                            Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(ex), ex);</span>
-<span class="nc" id="L228">                        }</span>
+                        }
                     }
-                    break;
+<span class="nc" id="L230">                    break;</span>
                 case 5: //brgy
 <span class="nc bnc" id="L232" title="All 4 branches missed.">                    if (lsValue.isEmpty() &amp;&amp; v.poClient.Address(v.pnAddress).getEditMode() == EditMode.ADDNEW) {</span>
 <span class="nc" id="L233">                        v.poClient.Address(v.pnAddress).setBarangayId(&quot;&quot;);</span>
@@ -236,7 +236,7 @@ final class IndividualAddressTab {
             }
 
 <span class="nc" id="L238">            loadRecordAddress();</span>
-        } else {//got focus
+<span class="nc" id="L239">        } else {//got focus</span>
 <span class="nc" id="L240">            txtField.selectAll();</span>
         }
 <span class="nc" id="L242">    };</span>
@@ -290,7 +290,7 @@ final class IndividualAddressTab {
 <span class="nc" id="L290">                    v.pnAddress = v.tblAddress.getSelectionModel().getSelectedIndex();</span>
 <span class="nc" id="L291">                    getSelectedAddress();</span>
                 }
-            } else {
+<span class="nc" id="L293">            } else {</span>
                 /* FOCUS ON THE ROW THAT pnRowDetail POINTS TO */
 <span class="nc" id="L295">                v.tblAddress.getSelectionModel().select(v.pnAddress);</span>
 <span class="nc" id="L296">                v.tblAddress.getFocusModel().focus(v.pnAddress);</span>
@@ -298,7 +298,7 @@ final class IndividualAddressTab {
             }
 <span class="nc" id="L299">        } catch (SQLException | GuanzonException e) {</span>
 <span class="nc" id="L300">            e.printStackTrace();</span>
-<span class="nc" id="L301">        }</span>
+        }
 <span class="nc" id="L302">    }</span>
 
     public void loadMasterAddress() throws SQLException, GuanzonException {
@@ -349,7 +349,7 @@ final class IndividualAddressTab {
             }
 <span class="nc" id="L350">        } catch (SQLException | GuanzonException e) {</span>
 <span class="nc" id="L351">            e.printStackTrace();</span>
-<span class="nc" id="L352">        }</span>
+        }
 <span class="nc" id="L353">        v.pbLoadingData = false;</span>
 <span class="nc" id="L354">    }</span>
 
@@ -376,7 +376,7 @@ final class IndividualAddressTab {
 <span class="nc bnc" id="L376" title="All 2 branches missed.">                                loJSON = v.poClient.Address(v.pnAddress).setRecordStatus(newValue ? &quot;1&quot; : &quot;0&quot;);</span>
 <span class="nc bnc" id="L377" title="All 2 branches missed.">                                if (&quot;error&quot;.equals((String) loJSON.get(&quot;result&quot;))) {</span>
 <span class="nc" id="L378">                                    ShowMessageFX.Warning(null, &quot;Client&quot;, (String) loJSON.get(&quot;message&quot;));</span>
-                                } else {
+<span class="nc" id="L379">                                } else {</span>
 <span class="nc bnc" id="L380" title="All 2 branches missed.">                                    if (!checkbox.isSelected()) {</span>
 <span class="nc" id="L381">                                        v.poClient.Address(v.pnAddress).isPrimaryAddress(false);</span>
                                     }
@@ -387,7 +387,7 @@ final class IndividualAddressTab {
 <span class="nc" id="L387">                                loJSON = v.poClient.Address(v.pnAddress).isPrimaryAddress(newValue);</span>
 <span class="nc bnc" id="L388" title="All 2 branches missed.">                                if (&quot;error&quot;.equals((String) loJSON.get(&quot;result&quot;))) {</span>
 <span class="nc" id="L389">                                    ShowMessageFX.Warning(null, &quot;Client&quot;, (String) loJSON.get(&quot;message&quot;));</span>
-                                } else {
+<span class="nc" id="L390">                                } else {</span>
 <span class="nc bnc" id="L391" title="All 2 branches missed.">                                    if (checkbox.isSelected()) {</span>
 <span class="nc" id="L392">                                        v.poClient.Address(v.pnAddress).setRecordStatus(&quot;1&quot;);</span>
                                     }
@@ -407,42 +407,42 @@ final class IndividualAddressTab {
 <span class="nc bnc" id="L407" title="All 2 branches missed.">                                if (&quot;error&quot;.equals((String) loJSON.get(&quot;result&quot;))) {</span>
 <span class="nc" id="L408">                                    ShowMessageFX.Warning(null, &quot;Client&quot;, (String) loJSON.get(&quot;message&quot;));</span>
                                 }
-                                break;
+<span class="nc" id="L410">                                break;</span>
                             case 4: // Province
 <span class="nc" id="L412">                                loJSON = v.poClient.Address(v.pnAddress).isProvinceAddress(newValue);</span>
 <span class="nc bnc" id="L413" title="All 2 branches missed.">                                if (&quot;error&quot;.equals((String) loJSON.get(&quot;result&quot;))) {</span>
 <span class="nc" id="L414">                                    ShowMessageFX.Warning(null, &quot;Client&quot;, (String) loJSON.get(&quot;message&quot;));</span>
                                 }
-                                break;
+<span class="nc" id="L416">                                break;</span>
                             case 5: // Billing
 <span class="nc" id="L418">                                loJSON = v.poClient.Address(v.pnAddress).isBillingAddress(newValue);</span>
 <span class="nc bnc" id="L419" title="All 2 branches missed.">                                if (&quot;error&quot;.equals((String) loJSON.get(&quot;result&quot;))) {</span>
 <span class="nc" id="L420">                                    ShowMessageFX.Warning(null, &quot;Client&quot;, (String) loJSON.get(&quot;message&quot;));</span>
                                 }
-                                break;
+<span class="nc" id="L422">                                break;</span>
                             case 6: // Shipping
 <span class="nc" id="L424">                                loJSON = v.poClient.Address(v.pnAddress).isShippingAddress(newValue);</span>
 <span class="nc bnc" id="L425" title="All 2 branches missed.">                                if (&quot;error&quot;.equals((String) loJSON.get(&quot;result&quot;))) {</span>
 <span class="nc" id="L426">                                    ShowMessageFX.Warning(null, &quot;Client&quot;, (String) loJSON.get(&quot;message&quot;));</span>
                                 }
-                                break;
+<span class="nc" id="L428">                                break;</span>
                             case 7: // Current
 <span class="nc" id="L430">                                loJSON = v.poClient.Address(v.pnAddress).isCurrentAddress(newValue);</span>
 <span class="nc bnc" id="L431" title="All 2 branches missed.">                                if (&quot;error&quot;.equals((String) loJSON.get(&quot;result&quot;))) {</span>
 <span class="nc" id="L432">                                    ShowMessageFX.Warning(null, &quot;Client&quot;, (String) loJSON.get(&quot;message&quot;));</span>
                                 }
-                                break;
+<span class="nc" id="L434">                                break;</span>
                             case 8: // LTMS
 <span class="nc" id="L436">                                loJSON = v.poClient.Address(v.pnAddress).isLTMSAddress(newValue);</span>
 <span class="nc bnc" id="L437" title="All 2 branches missed.">                                if (&quot;error&quot;.equals((String) loJSON.get(&quot;result&quot;))) {</span>
 <span class="nc" id="L438">                                    ShowMessageFX.Warning(null, &quot;Client&quot;, (String) loJSON.get(&quot;message&quot;));</span>
                                 }
-                                break;
+<span class="nc" id="L440">                                break;</span>
                             default:
                                 break;
                         }
 <span class="nc" id="L444">                    } catch (NumberFormatException e) {</span>
-<span class="nc" id="L445">                    }</span>
+                    }
 <span class="nc" id="L446">                }</span>
             });
         }
